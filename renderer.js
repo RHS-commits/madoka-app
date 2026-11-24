@@ -2224,11 +2224,16 @@ let isSaxPerforming = false;
 let currentSaxFrameIdx = 0;
 let activeSaxBuffer = 'idle'; // 'idle' (imgIdle) | 'half' (imgTalkHalf)
 
-// 預載入 5 張薩克斯風吹奏插圖，確保切換零延遲、不閃爍
-SAX_PERFORMANCE_FRAMES.forEach(src => {
-  const preloadImg = new Image();
-  preloadImg.src = src;
-});
+// 預載入 5 張薩克斯風吹奏插圖（改為點選吹奏時按需預載，不阻塞首屏）
+let _saxFramesPreloaded = false;
+function preloadSaxFramesIfNeeded() {
+  if (_saxFramesPreloaded) return;
+  _saxFramesPreloaded = true;
+  SAX_PERFORMANCE_FRAMES.forEach(src => {
+    const preloadImg = new Image();
+    preloadImg.src = src;
+  });
+}
 
 // 音樂留聲機狀態
 let audioLibrary = { bgm: [], ost: [] };
@@ -2400,12 +2405,18 @@ window.addEventListener('DOMContentLoaded', async () => {
     console.error('載入設定失敗:', err);
   }
 
-  // 2. 僅執行一次時段／當前造型套用，避免啟動階段重複換裝下載多套圖片
+  // 2. 僅執行一次時段／當前造型套用，確保首次必定載入目標服裝的 idle 圖片
+  let initialCostumeId = currentConfig.currentCostume || 'uniform';
+  let isAutoTimeInit = false;
   if (currentConfig.autoTimeCostume !== false) {
-    checkTimeBasedCostume(false);
-  } else {
-    applyCostume(currentConfig.currentCostume || 'uniform', false);
+    const scheduled = getScheduledCostumeSlot(new Date());
+    if (scheduled.slot !== currentConfig.lastAutoCostumeSlot || !currentConfig.currentCostume) {
+      initialCostumeId = scheduled.costumeId;
+      currentConfig.lastAutoCostumeSlot = scheduled.slot;
+      isAutoTimeInit = true;
+    }
   }
+  applyCostume(initialCostumeId, false, { isAutoTime: isAutoTimeInit });
 
   // 3. 綁定核心互動事件（非首屏彈窗內容延遲至開啟時才渲染 DOM）
   setupEventListeners();
@@ -3152,6 +3163,7 @@ function playSaxophonePerformance(audioUrl, fallbackUrl) {
   stopLipSync();
   duckBgm(true);
 
+  preloadSaxFramesIfNeeded();
   isSaxPerforming = true;
   currentSaxFrameIdx = 0;
   // 立即呈現第 1 張吹奏畫面 (夕陽窗邊水手服含吹嘴吹奏 sax_play_2.png)
