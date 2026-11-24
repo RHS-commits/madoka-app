@@ -2169,3 +2169,258 @@ html, body {
 
 
 
+
+/* ==========================================================================
+   DESIGN SYSTEM v2 — Editorial City-Pop Companion
+   ========================================================================== */
+:root {
+  --color-primary: #E04F6D;
+  --color-primary-hover: #C83E5B;
+  --color-accent: #D4A14E;
+  --bg-canvas: #12131A;
+  --bg-surface: rgba(24, 26, 35, 0.90);
+  --bg-surface-solid: #181A23;
+  --bg-bubble: #FAF8F5;
+  --text-primary: #F4F3F0;
+  --text-bubble: #1B1C22;
+  --text-secondary: #9CA0B0;
+  --text-bubble-sub: #626575;
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-bubble: rgba(27, 28, 34, 0.12);
+  --status-success: #38A169;
+  --status-warn: #D69E2E;
+  --status-danger: #E53E3E;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --shadow-surface: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html:not(.electron-env),
+html:not(.electron-env) body {
+  background: radial-gradient(circle at 50% 28%, #232638 0%, var(--bg-canvas) 75%) !important;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+html:not(.electron-env) .app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+}
+
+.top-controls {
+  background: rgba(18, 19, 26, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  opacity: 0.94;
+  padding: 6px 10px;
+}
+
+.drag-handle,
+.app-title {
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ctrl-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+/* 對話氣泡：暖象牙白編輯雜誌風格 */
+.speech-bubble {
+  width: 100%;
+  background: var(--bg-bubble);
+  color: var(--text-bubble);
+  border: 1px solid var(--border-bubble);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-surface);
+  padding: 12px 16px;
+  margin-top: 6px;
+  max-height: 148px;
+}
+
+.bubble-tail {
+  display: none;
+}
+
+.speaker-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.bubble-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-bubble);
+}
+
+.bubble-text .sub-zh {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-bubble-sub);
+}
+
+/* 立繪主視覺焦點 (55% - 65%) */
+.character-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+.character-avatar {
+  height: 100%;
+  max-height: 100%;
+  width: min(360px, 88vw);
+}
+
+.avatar-layer {
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+/* 底部互動區：精簡單排捷徑 + 單行輸入列 */
+.interaction-dock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-actions-bar {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+}
+
+.action-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.action-chip:hover {
+  border-color: var(--color-primary);
+  background: rgba(224, 79, 109, 0.14);
+}
+
+.action-chip.secondary-chip {
+  display: none;
+}
+
+.quick-actions-bar.expanded .action-chip.secondary-chip {
+  display: inline-flex;
+  align-items: center;
+}
+
+.action-chip-toggle {
+  color: var(--color-accent);
+  border-color: rgba(212, 161, 78, 0.32);
+}
+
+.input-bar {
+  height: 44px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px 6px 4px 10px;
+  box-shadow: var(--shadow-surface);
+}
+
+.input-bar:focus-within {
+  border-color: var(--color-primary);
+}
+
+.send-btn {
+  background: var(--color-primary);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+}
+
+.send-btn:hover {
+  background: var(--color-primary-hover);
+}
+
+/* 統一彈窗與清單設計系統 */
+.modal-content {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  color: var(--text-primary);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.track-item,
+.costume-card,
+.todo-row {
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.track-item.active,
+.costume-card.active {
+  background: rgba(224, 79, 109, 0.12);
+}
+
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .modal-content {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    max-height: 86dvh !important;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .ctrl-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .action-chip {
+    min-height: 32px;
+    padding: 6px 10px;
+  }
+}

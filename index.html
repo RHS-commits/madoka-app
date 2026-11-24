@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/avatar_portrait.png?v=17">
   <meta name="mobile-web-app-capable" content="yes">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <div id="app" class="app-container">
@@ -75,11 +75,11 @@
     <div id="character-wrapper" class="character-wrapper" title="點擊まどか互動親暱對話">
       <div id="character-avatar" class="character-avatar breathing">
         <!-- 閉嘴靜態幀 (Idle) -->
-        <img id="img-idle" src="assets/costumes/uniform_idle.png" alt="Madoka Idle" class="avatar-layer active">
+        <img id="img-idle" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Madoka Idle" class="avatar-layer active" decoding="async">
         <!-- 半開口發音幀 (Talk Half) -->
-        <img id="img-talk-half" src="assets/costumes/uniform_talk_half.png" alt="Madoka Talk Half" class="avatar-layer hidden">
+        <img id="img-talk-half" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Madoka Talk Half" class="avatar-layer hidden" decoding="async">
         <!-- 全開口發音幀 (Talk Open) -->
-        <img id="img-talk-open" src="assets/costumes/uniform_talk_open.png" alt="Madoka Talk Open" class="avatar-layer hidden">
+        <img id="img-talk-open" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Madoka Talk Open" class="avatar-layer hidden" decoding="async">
       </div>
       <!-- 點擊觸發愛心/音符小特效容器 -->
       <div id="effect-container" class="effect-container"></div>
@@ -88,17 +88,18 @@
     <!-- 底部互動快捷面板 (僅保留精緻心動互動按鈕，移除地點選項) -->
     <div class="interaction-dock">
       <!-- 心動快捷互動晶片列 (雙排精緻動漫網格，所有按鈕全覽無遮擋) -->
-      <div class="quick-actions-bar">
-        <button class="action-chip" data-action="assistant" title="開啟日常助理：待辦清單與起床鬧鐘">⏰ 助理鬧鐘</button>
-        <button class="action-chip" data-action="couplecare" title="切換戀人心理・療癒・撒嬌模式">💞 戀人撒嬌</button>
-        <button class="action-chip" data-action="bento" title="まどか遞愛心便當給你">🍱 吃便當</button>
-        <button class="action-chip" data-action="curry" title="請まどか煮特製咖哩">🍛 特製咖哩</button>
-        <button class="action-chip" data-action="confess" title="聆聽まどか深情告白">💌 心動告白</button>
-        <button class="action-chip" data-action="sleep" title="晚間11點後撒嬌陪睡提醒">🌙 撒嬌陪睡</button>
-        <button class="action-chip" data-action="selfie" title="請まどか拍一張情侶 POV 自拍發送給你">📸 情侶自拍</button>
-        <button class="action-chip" data-action="comfort" title="疲倦時的溫柔撫慰">🌸 療癒安撫</button>
-        <button class="action-chip" data-action="sax" title="まどか為你獨奏薩克斯風">🎷 吹薩克斯</button>
-        <button class="action-chip" data-action="poke" title="輕輕戳戳まどか撒嬌互動">✨ 戳戳互動</button>
+      <div id="quick-actions-bar" class="quick-actions-bar">
+        <button class="action-chip" data-action="comfort" title="疲倦時的溫柔撫慰">療癒安撫</button>
+        <button class="action-chip" data-action="couplecare" title="切換戀人心理・療癒・撒嬌模式">戀人撒嬌</button>
+        <button class="action-chip" data-action="selfie" title="請まどか拍一張情侶 POV 自拍發送給你">情侶自拍</button>
+        <button class="action-chip" data-action="sax" title="まどか為你獨奏薩克斯風">薩克斯獨奏</button>
+        <button id="btn-toggle-more-actions" class="action-chip action-chip-toggle" type="button" title="展開更多情境互動">更多 ▾</button>
+        <button class="action-chip secondary-chip" data-action="assistant" title="開啟日常助理：待辦清單與起床鬧鐘">助理鬧鐘</button>
+        <button class="action-chip secondary-chip" data-action="bento" title="まどか遞愛心便當給你">吃便當</button>
+        <button class="action-chip secondary-chip" data-action="curry" title="請まどか煮特製咖哩">特製咖哩</button>
+        <button class="action-chip secondary-chip" data-action="confess" title="聆聽まどか深情告白">心動告白</button>
+        <button class="action-chip secondary-chip" data-action="sleep" title="晚間11點後撒嬌陪睡提醒">撒嬌陪睡</button>
+        <button class="action-chip secondary-chip" data-action="poke" title="輕輕戳戳まどか撒嬌互動">戳戳互動</button>
       </div>
 
       <!-- 對話輸入框 (支援拍照發送快捷鍵) -->
@@ -467,6 +468,17 @@
   </div>
 
   <script>
+    if (window.madokaAPI) {
+      document.documentElement.classList.add('electron-env');
+    }
+    const moreBtn = document.getElementById('btn-toggle-more-actions');
+    const quickBar = document.getElementById('quick-actions-bar');
+    if (moreBtn && quickBar) {
+      moreBtn.addEventListener('click', () => {
+        const expanded = quickBar.classList.toggle('expanded');
+        moreBtn.textContent = expanded ? '收合 ▴' : '更多 ▾';
+      });
+    }
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').then(reg => {
@@ -477,6 +489,6 @@
       });
     }
   </script>
-  <script src="renderer.js?v=16"></script>
+  <script src="renderer.js?v=18"></script>
 </body>
 </html>

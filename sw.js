@@ -1,5 +1,5 @@
-// sw.js - 鮎川まどか 手機APP / PWA 雲端與離線獨立運作快取引擎 (v17)
-const CACHE_NAME = 'madoka-pwa-v17';
+// sw.js - 鮎川まどか 手機APP / PWA 雲端與離線獨立運作快取引擎 (v18)
+const CACHE_NAME = 'madoka-pwa-v18';
 
 // 核心 Shell 資源 (極速安裝，體積小於 1.5MB，秒級完成安裝，避免背景佔用手機頻寬)
 const PRECACHE_ASSETS = [
@@ -13,7 +13,7 @@ const PRECACHE_ASSETS = [
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/avatar_portrait.png',
-  './assets/costumes/uniform_idle.png'
+  './assets/costumes/uniform_idle.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -73,16 +73,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. 核心網頁、樣式與腳本 (HTML, CSS, JS, JSON)：Network-First，斷網時無縫切換本機離線快取
+  // 4. 核心網頁、樣式與腳本 (HTML, CSS, JS, JSON)：Stale-While-Revalidate，二次開啟秒開並背景更新
   event.respondWith(
-    fetch(event.request)
-      .then((networkRes) => {
-        if (networkRes && networkRes.status === 200) {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-        }
-        return networkRes;
-      })
-      .catch(() => caches.match(event.request, { ignoreSearch: true }))
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+      const networkFetch = fetch(event.request)
+        .then((networkRes) => {
+          if (networkRes && networkRes.status === 200) {
+            const clone = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          }
+          return networkRes;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
   );
 });

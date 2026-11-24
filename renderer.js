@@ -58,10 +58,10 @@ const DEFAULT_COSTUMES = [
     id: "uniform",
     name: "經典學生水手服",
     tag: "🏫 上學日常",
-    image: "assets/costumes/uniform_idle.png",
-    imageIdle: "assets/costumes/uniform_idle.png",
-    imageTalkHalf: "assets/costumes/uniform_talk_half.png",
-    imageTalkOpen: "assets/costumes/uniform_talk_open.png",
+    image: "assets/costumes/uniform_idle.webp",
+    imageIdle: "assets/costumes/uniform_idle.webp",
+    imageTalkHalf: "assets/costumes/uniform_talk_half.webp",
+    imageTalkOpen: "assets/costumes/uniform_talk_open.webp",
     timeHint: "07:00 - 11:30, 14:00 - 16:30",
     reaction: "制服に着替えたわ。これから学校よ、リンシ。一緒に行く？\n（換上學生制服了。接下來要去學校囉，リンシ。要一起走嗎？）",
     tts: "制服に着替えたわ。これから学校よ、リンシ。一緒に行く？"
@@ -70,10 +70,10 @@ const DEFAULT_COSTUMES = [
     id: "cafe",
     name: "Abcb 咖啡廳圍裙",
     tag: "☕ 咖啡館打工",
-    image: "assets/costumes/cafe_idle.png",
-    imageIdle: "assets/costumes/cafe_idle.png",
-    imageTalkHalf: "assets/costumes/cafe_talk_half.png",
-    imageTalkOpen: "assets/costumes/cafe_talk_open.png",
+    image: "assets/costumes/cafe_idle.webp",
+    imageIdle: "assets/costumes/cafe_idle.webp",
+    imageTalkHalf: "assets/costumes/cafe_talk_half.webp",
+    imageTalkOpen: "assets/costumes/cafe_talk_open.webp",
     timeHint: "11:30 - 14:00",
     reaction: "いらっしゃい、リンシ！Abcbへようこそ。特製のブレンドコーヒー、淹れてあげるね。\n（歡迎光臨，リンシ！歡迎來到 Abcb。我為你泡一杯特製特調咖啡喔。）",
     tts: "いらっしゃい、リンシ！Abcbへようこそ。特製のブレンドコーヒー、淹れてあげるね。"
@@ -82,10 +82,10 @@ const DEFAULT_COSTUMES = [
     id: "casual",
     name: "活力健身運動裝",
     tag: "🏃 休閒運動",
-    image: "assets/costumes/casual_idle.png",
-    imageIdle: "assets/costumes/casual_idle.png",
-    imageTalkHalf: "assets/costumes/casual_talk_half.png",
-    imageTalkOpen: "assets/costumes/casual_talk_open.png",
+    image: "assets/costumes/casual_idle.webp",
+    imageIdle: "assets/costumes/casual_idle.webp",
+    imageTalkHalf: "assets/costumes/casual_talk_half.webp",
+    imageTalkOpen: "assets/costumes/casual_talk_open.webp",
     timeHint: "16:30 - 18:30",
     reaction: "ちょっと体を動かして汗を流すところよ。リンシも一緒にストレッチしない？\n（我正要活動一下筋骨流流汗呢。リンシ也要一起來拉筋伸展嗎？）",
     tts: "ちょっと体を動かして汗を流すところよ。リンシも一緒にストレッチしない？"
@@ -106,10 +106,10 @@ const DEFAULT_COSTUMES = [
     id: "bath",
     name: "沐浴溫泉純白浴巾",
     tag: "🛁 沐浴時光",
-    image: "assets/costumes/bath_idle.png",
-    imageIdle: "assets/costumes/bath_idle.png",
-    imageTalkHalf: "assets/costumes/bath_talk_half.png",
-    imageTalkOpen: "assets/costumes/bath_talk_open.png",
+    image: "assets/costumes/bath_idle.webp",
+    imageIdle: "assets/costumes/bath_idle.webp",
+    imageTalkHalf: "assets/costumes/bath_talk_half.webp",
+    imageTalkOpen: "assets/costumes/bath_talk_open.webp",
     timeHint: "21:00 - 22:00",
     reaction: "お風呂でさっぱりしてきたわ……髪、まだ少し濡れてるの。リンシ、見惚れてないでバスタオル取って？\n（泡完澡整個人好舒暢喔……頭髮還稍微濕濕的。リンシ、別看呆了，幫我拿條毛巾好嗎？）",
     tts: "お風呂でさっぱりしてきたわ。髪、まだ少し濡れてるの。リンシ、見惚れてないでバスタオル取って？"
@@ -118,10 +118,10 @@ const DEFAULT_COSTUMES = [
     id: "night",
     name: "溫暖橘色毛衣小憩",
     tag: "🌙 夜晚放鬆",
-    image: "assets/costumes/night_idle.png",
-    imageIdle: "assets/costumes/night_idle.png",
-    imageTalkHalf: "assets/costumes/night_talk_half.png",
-    imageTalkOpen: "assets/costumes/night_talk_open.png",
+    image: "assets/costumes/night_idle.webp",
+    imageIdle: "assets/costumes/night_idle.webp",
+    imageTalkHalf: "assets/costumes/night_talk_half.webp",
+    imageTalkOpen: "assets/costumes/night_talk_open.webp",
     timeHint: "22:00 - 23:30",
     reaction: "温かいセーターを着て、レコードを聴きながらのんびりしてたの。リンシ、お隣座ってもいいわよ。\n（穿上溫暖的毛衣，邊聽黑膠唱片邊放鬆。リンシ、坐到我身邊來也沒關係喔。）",
     tts: "温かいセーターを着て、レコードを聴きながらのんびりしてたの。リンシ、お隣座ってもいいわよ。"
@@ -130,10 +130,10 @@ const DEFAULT_COSTUMES = [
     id: "home",
     name: "晨曦挽髮休閒睡衣",
     tag: "🌅 居家晨曦",
-    image: "assets/costumes/home_idle.png",
-    imageIdle: "assets/costumes/home_idle.png",
-    imageTalkHalf: "assets/costumes/home_talk_half.png",
-    imageTalkOpen: "assets/costumes/home_talk_open.png",
+    image: "assets/costumes/home_idle.webp",
+    imageIdle: "assets/costumes/home_idle.webp",
+    imageTalkHalf: "assets/costumes/home_talk_half.webp",
+    imageTalkOpen: "assets/costumes/home_talk_open.webp",
     timeHint: "23:30 - 07:00",
     reaction: "ふぁあ……おはよう、リンシ。髪を結んだら、朝ごはん作ってあげるね。\n（哈啊……早安，リンシ。等我把頭髮綁好，就為你做早餐喔。）",
     tts: "ふぁあ、おはよう、リンシ。髪を結んだら、朝ごはん作ってあげるね。"
@@ -142,10 +142,10 @@ const DEFAULT_COSTUMES = [
     id: "beach",
     name: "棕櫚海灘黑色泳裝",
     tag: "🏖️ 蔚藍海灘",
-    image: "assets/costumes/beach_idle.png",
-    imageIdle: "assets/costumes/beach_idle.png",
-    imageTalkHalf: "assets/costumes/beach_talk_half.png",
-    imageTalkOpen: "assets/costumes/beach_talk_open.png",
+    image: "assets/costumes/beach_idle.webp",
+    imageIdle: "assets/costumes/beach_idle.webp",
+    imageTalkHalf: "assets/costumes/beach_talk_half.webp",
+    imageTalkOpen: "assets/costumes/beach_talk_open.webp",
     timeHint: "週末海邊休閒",
     reaction: "潮風が気持ちいいわね！この黒の水着、ちょっと大人っぽすぎるかしら？リンシ……じっと見ないでよ。\n（海風吹起來真舒服呢！這件黑色泳裝，會不會稍微太成熟了一點？リンシ……別一直盯著看啦。）",
     tts: "潮風が気持ちいいわね！この黒の水着、ちょっと大人っぽすぎるかしら？リンシ、じっと見ないでよ。"
@@ -154,10 +154,10 @@ const DEFAULT_COSTUMES = [
     id: "cosplay",
     name: "俏皮黑色貓娘裝",
     tag: "🐾 角色扮演",
-    image: "assets/costumes/cosplay_idle.png",
-    imageIdle: "assets/costumes/cosplay_idle.png",
-    imageTalkHalf: "assets/costumes/cosplay_talk_half.png",
-    imageTalkOpen: "assets/costumes/cosplay_talk_open.png",
+    image: "assets/costumes/cosplay_idle.webp",
+    imageIdle: "assets/costumes/cosplay_idle.webp",
+    imageTalkHalf: "assets/costumes/cosplay_talk_half.webp",
+    imageTalkOpen: "assets/costumes/cosplay_talk_open.webp",
     timeHint: "派對與特別時光",
     reaction: "にゃ〜ん……なんてね。ちょっとからかってみただけよ！リンシ、喜んでる顔が隠せてないわよ？\n（喵～……開玩笑的啦。只是想逗逗你而已！リンシ、你開心的表情根本藏不住喔？）",
     tts: "にゃーん、なんてね。ちょっとからかってみただけよ！リンシ、喜んでる顔が隠せてないわよ？"
@@ -166,10 +166,10 @@ const DEFAULT_COSTUMES = [
     id: "schoolpov",
     name: "校園走廊親暱領帶",
     tag: "👔 放學走廊",
-    image: "assets/costumes/schoolpov_idle.png",
-    imageIdle: "assets/costumes/schoolpov_idle.png",
-    imageTalkHalf: "assets/costumes/schoolpov_talk_half.png",
-    imageTalkOpen: "assets/costumes/schoolpov_talk_open.png",
+    image: "assets/costumes/schoolpov_idle.webp",
+    imageIdle: "assets/costumes/schoolpov_idle.webp",
+    imageTalkHalf: "assets/costumes/schoolpov_talk_half.webp",
+    imageTalkOpen: "assets/costumes/schoolpov_talk_open.webp",
     timeHint: "放學後心動瞬間",
     reaction: "もう、ネクタイが曲がってるわよ……じっとしてて、リンシ。近くで見ると、ちょっとドキドキしちゃうわね。\n（真是的，領帶都歪掉囉……別亂動喔，リンシ。這麼近看著你，心跳稍微有點加速了呢。）",
     tts: "もう、ネクタイが曲がってるわよ。じっとしてて、リンシ。近くで見ると、ちょっとドキドキしちゃうわね。"
@@ -178,10 +178,10 @@ const DEFAULT_COSTUMES = [
     id: "cafedate",
     name: "午後拿鐵咖啡約會",
     tag: "🧋 午後咖啡館",
-    image: "assets/costumes/cafedate_idle.png",
-    imageIdle: "assets/costumes/cafedate_idle.png",
-    imageTalkHalf: "assets/costumes/cafedate_talk_half.png",
-    imageTalkOpen: "assets/costumes/cafedate_talk_open.png",
+    image: "assets/costumes/cafedate_idle.webp",
+    imageIdle: "assets/costumes/cafedate_idle.webp",
+    imageTalkHalf: "assets/costumes/cafedate_talk_half.webp",
+    imageTalkOpen: "assets/costumes/cafedate_talk_open.webp",
     timeHint: "14:00 - 16:30 午後時光",
     reaction: "カフェで二人きりなんて新鮮ね。このラテアート、可愛いでしょう？リンシも一口飲んでみる？\n（在咖啡廳兩人獨處真新鮮呢。這個拿鐵拉花很可愛吧？リンシ也要喝一口看看嗎？）",
     tts: "カフェで二人きりなんて新鮮ね。このラテアート、可愛いでしょう？リンシも一口飲んでみる？"
@@ -190,10 +190,10 @@ const DEFAULT_COSTUMES = [
     id: "sax",
     name: "黃昏窗邊薩克斯風",
     tag: "🎷 音樂室演奏",
-    image: "assets/costumes/sax_idle.png",
-    imageIdle: "assets/costumes/sax_idle.png",
-    imageTalkHalf: "assets/costumes/sax_talk_half.png",
-    imageTalkOpen: "assets/costumes/sax_talk_open.png",
+    image: "assets/costumes/sax_idle.webp",
+    imageIdle: "assets/costumes/sax_idle.webp",
+    imageTalkHalf: "assets/costumes/sax_talk_half.webp",
+    imageTalkOpen: "assets/costumes/sax_talk_open.webp",
     timeHint: "黃昏獨奏時光",
     reaction: "夕暮れの音楽室でサックスを吹いてたの。リンシのために、特別な一曲を聴かせてあげるね。\n（在黃昏的音樂教室吹薩克斯風呢。為了リンシ，讓我為你吹奏特別的一曲吧。）",
     tts: "夕暮れの音楽室でサックスを吹いてたの。リンシのために、特別な一曲を聴かせてあげるね。"
@@ -202,10 +202,10 @@ const DEFAULT_COSTUMES = [
     id: "dress",
     name: "窗邊翡翠綠荷葉洋裝",
     tag: "🌿 假日午後窗邊",
-    image: "assets/costumes/dress_idle.png",
-    imageIdle: "assets/costumes/dress_idle.png",
-    imageTalkHalf: "assets/costumes/dress_talk_half.png",
-    imageTalkOpen: "assets/costumes/dress_talk_open.png",
+    image: "assets/costumes/dress_idle.webp",
+    imageIdle: "assets/costumes/dress_idle.webp",
+    imageTalkHalf: "assets/costumes/dress_talk_half.webp",
+    imageTalkOpen: "assets/costumes/dress_talk_open.webp",
     timeHint: "陽光午後小憩",
     reaction: "窓辺の風が気持ちいいわね。エメラルドグリーンのワンピース、リンシのために着てみたのよ。\n（窗邊的微風真舒服呢。這件翡翠綠荷葉洋裝，是為了リンシ特別換上的喔。）",
     tts: "窓辺の風が気持ちいいわね。エメラルドグリーンのワンピース、リンシのために着てみたのよ。"
@@ -214,10 +214,10 @@ const DEFAULT_COSTUMES = [
     id: "yukata",
     name: "夏日祭典花火浴衣",
     tag: "🎆 花火大會夜遊",
-    image: "assets/costumes/yukata_idle.png",
-    imageIdle: "assets/costumes/yukata_idle.png",
-    imageTalkHalf: "assets/costumes/yukata_talk_half.png",
-    imageTalkOpen: "assets/costumes/yukata_talk_open.png",
+    image: "assets/costumes/yukata_idle.webp",
+    imageIdle: "assets/costumes/yukata_idle.webp",
+    imageTalkHalf: "assets/costumes/yukata_talk_half.webp",
+    imageTalkOpen: "assets/costumes/yukata_talk_open.webp",
     timeHint: "夏夜河畔祭典",
     reaction: "夏祭りの浴衣、どうかしら？花火がきれいね、リンシ……はぐれないように、手、繋いでもいいわよ。\n（夏日祭典的浴衣，覺得如何呢？煙火真美呢，リンシ……為了不走散，要牽手也可以喔。）",
     tts: "夏祭りの浴衣、どうかしら？花火がきれいね、リンシ。手、繋いでもいいわよ。"
@@ -226,10 +226,10 @@ const DEFAULT_COSTUMES = [
     id: "rock",
     name: "搖滾樂團舞台皮衣",
     tag: "🎸 樂團LIVE舞台",
-    image: "assets/costumes/rock_idle.png",
-    imageIdle: "assets/costumes/rock_idle.png",
-    imageTalkHalf: "assets/costumes/rock_talk_half.png",
-    imageTalkOpen: "assets/costumes/rock_talk_open.png",
+    image: "assets/costumes/rock_idle.webp",
+    imageIdle: "assets/costumes/rock_idle.webp",
+    imageTalkHalf: "assets/costumes/rock_talk_half.webp",
+    imageTalkOpen: "assets/costumes/rock_talk_open.webp",
     timeHint: "熱血LIVE演出",
     reaction: "たまにはこういうロックな革ジャンもいいでしょう？ほら、よそ見しないで私だけを見てなさいよ！\n（偶爾穿這種搖滾風皮衣也很不錯吧？喂、別東張西望，只准看著我一個人喔！）",
     tts: "たまにはこういうロックな革ジャンもいいでしょう？ほら、よそ見しないで私だけを見てなさいよ！"
@@ -238,11 +238,11 @@ const DEFAULT_COSTUMES = [
     id: "bunny",
     name: "微醺純白俏皮兔女郎",
     tag: "🐰 專屬祕密派對",
-    image: "assets/costumes/bunny_idle.png",
-    imageIdle: "assets/costumes/bunny_idle.png",
-    imageTalkHalf: "assets/costumes/bunny_talk_half.png",
-    imageTalkOpen: "assets/costumes/bunny_talk_open.png",
-    variants: ["assets/costumes/bunny_idle.png", "assets/costumes/variant_cosplay_bunny2.png"],
+    image: "assets/costumes/bunny_idle.webp",
+    imageIdle: "assets/costumes/bunny_idle.webp",
+    imageTalkHalf: "assets/costumes/bunny_talk_half.webp",
+    imageTalkOpen: "assets/costumes/bunny_talk_open.webp",
+    variants: ["assets/costumes/bunny_idle.webp", "assets/costumes/variant_cosplay_bunny2.webp"],
     timeHint: "深夜微醺時刻",
     reaction: "しーっ、これはリンシだけのヒミツよ……？純白のバニー姿、そんなに目を丸くして見ないでよ。\n（噓——這是只屬於リンシ的秘密喔……？純白兔女郎的打扮，別瞪大眼睛一直盯著看啦。）",
     tts: "しーっ、これはリンシだけのヒミツよ？純白のバニー姿、そんなに目を丸くして見ないでよ。"
@@ -251,11 +251,11 @@ const DEFAULT_COSTUMES = [
     id: "work_ol",
     name: "知性白襯衫秘書 OL",
     tag: "💼 秘書應援",
-    image: "assets/costumes/work_ol_idle.png",
-    imageIdle: "assets/costumes/work_ol_idle.png",
-    imageTalkHalf: "assets/costumes/work_ol_talk_half.png",
-    imageTalkOpen: "assets/costumes/work_ol_talk_open.png",
-    variants: ["assets/costumes/work_ol_idle.png", "assets/costumes/variant_work_night.jpg"],
+    image: "assets/costumes/work_ol_idle.webp",
+    imageIdle: "assets/costumes/work_ol_idle.webp",
+    imageTalkHalf: "assets/costumes/work_ol_talk_half.webp",
+    imageTalkOpen: "assets/costumes/work_ol_talk_open.webp",
+    variants: ["assets/costumes/work_ol_idle.webp", "assets/costumes/variant_work_night.jpg"],
     timeHint: "09:00 - 18:00 專注工作與讀書",
     reaction: "今日は私がリンシの専属秘書よ。スケジュールもタスクもバッチリ管理してあげるから、一緒に頑張りましょ！\n（今天我是リンシ的專屬秘書喔。行程跟待辦事項我都會幫你完美管理，一起加油吧！）",
     tts: "今日は私がリンシの専属秘書よ。スケジュールもタスクもバッチリ管理してあげるから、一緒に頑張りましょ！"
@@ -264,11 +264,11 @@ const DEFAULT_COSTUMES = [
     id: "guitar",
     name: "午後陽光木吉他彈唱",
     tag: "🪕 吉他自彈自唱",
-    image: "assets/costumes/guitar_idle.png",
-    imageIdle: "assets/costumes/guitar_idle.png",
-    imageTalkHalf: "assets/costumes/guitar_talk_half.png",
-    imageTalkOpen: "assets/costumes/guitar_talk_open.png",
-    variants: ["assets/costumes/guitar_idle.png", "assets/costumes/variant_guitar_2.png"],
+    image: "assets/costumes/guitar_idle.webp",
+    imageIdle: "assets/costumes/guitar_idle.webp",
+    imageTalkHalf: "assets/costumes/guitar_talk_half.webp",
+    imageTalkOpen: "assets/costumes/guitar_talk_open.webp",
+    variants: ["assets/costumes/guitar_idle.webp", "assets/costumes/variant_guitar_2.webp"],
     timeHint: "午後音樂創作時光",
     reaction: "今日はサックスじゃなくて、アコースティックギターを弾いてみたの。リンシ、隣で聴いててくれる？\n（今天不是吹薩克斯風，而是試著彈了木吉他喔。リンシ，你願意坐在旁邊聽我彈嗎？）",
     tts: "今日はサックスじゃなくて、アコースティックギターを弾いてみたの。リンシ、隣で聴いててくれる？"
@@ -277,11 +277,11 @@ const DEFAULT_COSTUMES = [
     id: "strawhat",
     name: "向日葵草帽純白夏裝",
     tag: "🌻 夏日微風郊遊",
-    image: "assets/costumes/strawhat_idle.png",
-    imageIdle: "assets/costumes/strawhat_idle.png",
-    imageTalkHalf: "assets/costumes/strawhat_talk_half.png",
-    imageTalkOpen: "assets/costumes/strawhat_talk_open.png",
-    variants: ["assets/costumes/strawhat_idle.png", "assets/costumes/variant_date_sky.png", "assets/costumes/variant_date_wheat.png"],
+    image: "assets/costumes/strawhat_idle.webp",
+    imageIdle: "assets/costumes/strawhat_idle.webp",
+    imageTalkHalf: "assets/costumes/strawhat_talk_half.webp",
+    imageTalkOpen: "assets/costumes/strawhat_talk_open.webp",
+    variants: ["assets/costumes/strawhat_idle.webp", "assets/costumes/variant_date_sky.webp", "assets/costumes/variant_date_wheat.webp"],
     timeHint: "週末戶外踏青約會",
     reaction: "麦わら帽子、似合うかしら？風が強くて飛ばされそうだから……リンシ、しっかり私の手、握っててね。\n（這頂草帽適合我嗎？風好大感覺快被吹走了……リンシ，要緊緊牽著我的手喔。）",
     tts: "麦わら帽子、似合うかしら？風が強くて飛ばされそうだから、リンシ、しっかり私の手、握っててね。"
@@ -290,11 +290,11 @@ const DEFAULT_COSTUMES = [
     id: "boyfriend_shirt",
     name: "慵懶男友白襯衫居家",
     tag: "👚 男友襯衫晨光",
-    image: "assets/costumes/boyfriend_shirt_idle.png",
-    imageIdle: "assets/costumes/boyfriend_shirt_idle.png",
-    imageTalkHalf: "assets/costumes/boyfriend_shirt_talk_half.png",
-    imageTalkOpen: "assets/costumes/boyfriend_shirt_talk_open.png",
-    variants: ["assets/costumes/boyfriend_shirt_idle.png", "assets/costumes/variant_home_curtain.png"],
+    image: "assets/costumes/boyfriend_shirt_idle.webp",
+    imageIdle: "assets/costumes/boyfriend_shirt_idle.webp",
+    imageTalkHalf: "assets/costumes/boyfriend_shirt_talk_half.webp",
+    imageTalkOpen: "assets/costumes/boyfriend_shirt_talk_open.webp",
+    variants: ["assets/costumes/boyfriend_shirt_idle.webp", "assets/costumes/variant_home_curtain.webp"],
     timeHint: "週末早晨與親密居家",
     reaction: "リンシのワイシャツ、ちょっと借りちゃった……サイズが大きくて、あなたの匂いがして落ち着くの。だめ……？\n（我偷偷借穿了リンシ的白襯衫喔……尺寸大大的，還有你的味道，讓人好安心。不行嗎……？）",
     tts: "リンシのワイシャツ、ちょっと借りちゃった。サイズが大きくて、あなたの匂いがして落ち着くの。だめ？"
@@ -303,11 +303,11 @@ const DEFAULT_COSTUMES = [
     id: "maid_witch",
     name: "古典女僕與小魔女裝",
     tag: "🧹 驚喜角色扮演",
-    image: "assets/costumes/maid_witch_idle.png",
-    imageIdle: "assets/costumes/maid_witch_idle.png",
-    imageTalkHalf: "assets/costumes/maid_witch_talk_half.png",
-    imageTalkOpen: "assets/costumes/maid_witch_talk_open.png",
-    variants: ["assets/costumes/maid_witch_idle.png", "assets/costumes/variant_cosplay_maid.png", "assets/costumes/variant_cosplay_xmas.png"],
+    image: "assets/costumes/maid_witch_idle.webp",
+    imageIdle: "assets/costumes/maid_witch_idle.webp",
+    imageTalkHalf: "assets/costumes/maid_witch_talk_half.webp",
+    imageTalkOpen: "assets/costumes/maid_witch_talk_open.webp",
+    variants: ["assets/costumes/maid_witch_idle.webp", "assets/costumes/variant_cosplay_maid.webp", "assets/costumes/variant_cosplay_xmas.webp"],
     timeHint: "驚喜派對與專屬寵愛",
     reaction: "お帰りなさいませ、ご主人様……なんて、冗談よ！リンシに魔法をかけて、疲れをぜんぶ吹き飛ばしてあげるわ✨\n（歡迎回來，主人……開玩笑的啦！我要對リンシ施展魔法，把你的疲勞全部吹走喔✨）",
     tts: "お帰りなさいませ、ご主人様、なんて、冗談よ！リンシに魔法をかけて、疲れをぜんぶ吹き飛ばしてあげるわ。"
@@ -316,11 +316,11 @@ const DEFAULT_COSTUMES = [
     id: "evening_gown",
     name: "星空露台酒紅晚禮服",
     tag: "🍷 紀念日晚宴",
-    image: "assets/costumes/evening_gown_idle.png",
-    imageIdle: "assets/costumes/evening_gown_idle.png",
-    imageTalkHalf: "assets/costumes/evening_gown_talk_half.png",
-    imageTalkOpen: "assets/costumes/evening_gown_talk_open.png",
-    variants: ["assets/costumes/evening_gown_idle.png", "assets/costumes/variant_wardrobe_red.png"],
+    image: "assets/costumes/evening_gown_idle.webp",
+    imageIdle: "assets/costumes/evening_gown_idle.webp",
+    imageTalkHalf: "assets/costumes/evening_gown_talk_half.webp",
+    imageTalkOpen: "assets/costumes/evening_gown_talk_open.webp",
+    variants: ["assets/costumes/evening_gown_idle.webp", "assets/costumes/variant_wardrobe_red.webp"],
     timeHint: "特別紀念日與浪漫夜景",
     reaction: "今夜は特別な記念日だから、ドレスアップしてみたわ。リンシ……そんなに見つめられたら、ワインより酔っちゃいそうよ。\n（今晚是特別的紀念日，所以我精心打扮了一番。リンシ……被你這樣深情盯著看，比喝紅酒還要醉人呢。）",
     tts: "今夜は特別な記念日だから、ドレスアップしてみたわ。リンシ、そんなに見つめられたら、ワインより酔っちゃいそうよ。"
@@ -363,8 +363,7 @@ async function loadCloudBundle() {
   } catch (e) {}
   return null;
 }
-// 預先載入靜態雲端資料包
-loadCloudBundle();
+// 延遲至首屏繪製後按需載入靜態雲端資料包（避免阻塞啟動關鍵路徑）
 
 // 快速逾時請求：當電腦關機時，避免手機端每次點擊都卡住等待 21 秒 TCP 逾時
 async function apiFetchJson(pathUrl, options = {}, timeoutMs = 1500) {
@@ -398,21 +397,21 @@ async function apiFetchJson(pathUrl, options = {}, timeoutMs = 1500) {
 }
 
 const OFFLINE_COUPLE_MODES = [
-  { id: 'healing', icon: '🌸', titleZh: '心靈療癒與無條件傾聽', titleJa: '心の癒やし・優しい傾聴', tagZh: '🌸 溫柔包容', nameZh: '心靈療癒與無條件傾聽', nameJa: '癒しと傾聴モード', badge: '🌸 療癒傾聽', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.png', descZh: '溫柔包容你的疲憊與壓力，不說教、只給滿滿的安全感與肯定', quoteJa: 'お疲れ様、リンシ。外でどれだけ大変でも、私の前では強がらなくていいのよ。おいで……頭、撫でてあげるから。', quoteZh: '辛苦了，リンシ。不管在外面有多累多辛苦，在我面前都不用逞強喔。過來吧……讓我摸摸你的頭。', introReply: 'リンシ、今日もお疲れ様。何かあったなら、私が全部聴くからね……無理して笑わなくていいのよ。\n（リンシ，今天也辛苦了。如果發生了什麼事，我會全部聽你說的喔……不用勉強自己笑也沒關係。）', voiceCategory: '桌面互動', voiceFile: '療育安撫01剪前段.mp3' },
-  { id: 'clingy', icon: '🥰', titleZh: '微醺撒嬌與討抱抱依賴', titleJa: '甘えん坊・ぎゅっと密着', tagZh: '🥰 撒嬌依賴', nameZh: '微醺撒嬌與討抱抱依賴', nameJa: '甘えん坊・ハグモード', badge: '💞 撒嬌依賴', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.png', descZh: '卸下酷帥防備，穿你的寬大白襯衫黏著你討抱抱、索取關注與寵愛', quoteJa: 'ねえ、リンシ……今は仕事のこと忘れて、私だけを見てて？もっと近くに来て……ぎゅっとしててほしいの💖', quoteZh: '吶、リンシ……現在先把工作忘掉，只看著我好嗎？再靠近我一點……人家想要你緊緊抱著我嘛💖', introReply: 'ねえ、リンシ……今はちょっとだけ、あなたに甘えたい気分なの。ぎゅって抱きしめてくれない……？\n（吶，リンシ……現在稍微有點想對你撒嬌的心情呢。不緊緊抱住我嗎……？）', voiceCategory: '感情', voiceFile: '靠近你.mp3' },
-  { id: 'secretary', icon: '💼', titleZh: '專屬 OL 秘書工作應援', titleJa: '専属OL秘書の仕事応援', tagZh: '💼 秘書應援', nameZh: '專屬 OL 秘書工作應援', nameJa: '専属秘書・お仕事応援', badge: '💼 秘書應援', costumeId: 'work_ol', sceneImage: 'assets/pov_photos/pov_21_office_ol.png', descZh: '幹練迷人的 OL 裝扮陪你專注衝刺工作、管理今日待辦事項與進度提醒', quoteJa: 'はい、リンシ！今日のタスクも私が隣でサポートするわよ。一つ終わるごとに、たっぷり褒めてあげるからね！', quoteZh: '來，リンシ！今天的待辦事項我也會在旁邊陪你完成的。每完成一項，我都會好好誇獎你喔！', introReply: 'さあ、リンシ！今日のTo-Doリストは私がしっかり管理してあげるわ。終わったらご褒美のコーヒーよ☕\n（來吧，リンシ！今天的待辦清單就由我好好幫你管理。完成之後有獎勵的特調咖啡喔☕）', voiceCategory: '桌面互動', voiceFile: '療育安撫06.mp3' },
-  { id: 'tsundere', icon: '🔥', titleZh: '傲嬌吃醋與獨佔關心', titleJa: 'ツンデレ・可愛いヤキモチ', tagZh: '🔥 傲嬌吃醋', nameZh: '傲嬌吃醋與獨佔關心', nameJa: 'ツンデレ・ヤキモチ', badge: '😤 傲嬌獨佔', costumeId: 'schoolpov', sceneImage: 'assets/pov_photos/pov_16_chair_wink_study.png', descZh: '嘴硬心軟、偶爾小小吃醋，要求你的視線只准看著她一個人', quoteJa: 'べ、別にリンシが寂しがると思って構ってあげてるだけよ！……でも、よそ見したら本気で怒るんだからね！', quoteZh: '我、我才不是特別想黏你，只是怕リンシ覺得寂寞才陪你的啦！……不過你要是敢看別的女生，我真的會生氣喔！', introReply: 'べ、別にリンシが他の子を見てたから怒ってるんじゃないわよ！……ただ、私のことだけ見ててほしいだけよ。\n（我、我才不是因為リンシ看別的女孩子才生氣的呢！……只是希望你只看著我一個人而已啦。）', voiceCategory: '桌面互動', voiceFile: '吃醋傲嬌.mp3' },
-  { id: 'passionate', icon: '💌', titleZh: '熱戀心動與深情凝視', titleJa: '熱恋ときめき・甘い眼差し', tagZh: '💌 熱戀心動', nameZh: '熱戀心動與深情凝視', nameJa: 'ラブラブ・ときめき', badge: '💋 熱戀心動', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.png', descZh: '毫無保留的愛意傾訴與紀念日般的浪漫氛圍，眼神裡只有你', quoteJa: 'リンシとこうして二人きりでいると、胸の奥が熱くなるの……今夜は、このまま朝まで離さないでね。', quoteZh: '像這樣跟リンシ兩人獨處，心底就熱熱的……今晚，就這樣直到天亮都別放開我喔。', introReply: 'リンシ……あなたと出会えて、私の世界は本当に変わったわ。これからもずっと、隣にいてね。\n（リンシ……能與你相遇，我的世界真的改變了。從今以後也要一直待在我身邊喔。）', voiceCategory: '感情', voiceFile: '心動的夜晚，無法控制自己愛的心意.mp3' },
-  { id: 'lullaby', icon: '🛌', titleZh: '溫柔膝枕與哄睡伴眠', titleJa: '優しい膝枕・添い寝セラピー', tagZh: '🛌 膝枕哄睡', nameZh: '溫柔膝枕與哄睡伴眠', nameJa: '膝枕・添い寝モード', badge: '🛌 膝枕伴眠', costumeId: 'night', sceneImage: 'assets/costumes/variant_night_blue.png', descZh: '深夜放輕聲音，輕撫你的頭髮、陪你放鬆入睡', quoteJa: 'ほら、リンシ……私の膝まくら、貸してあげる。目を閉じて……私がずっと優しい夢を見守ってるからね。', quoteZh: '來，リンシ……我的膝枕借給你躺喔。把眼睛閉上吧……我會一直溫柔守護著你的好夢。', introReply: 'ほら、リンシ……こっちに来て、私の膝に頭を乗せて？髪を撫でてあげるから、目を閉じてゆっくり休んでね。\n（來，リンシ……過來這裡，把頭枕在我的膝蓋上吧？我會輕輕摸著你的頭髮，閉上眼睛好好休息喔。）', voiceCategory: '日常', voiceFile: '想要一起睡覺(害羞版).mp3' }
+  { id: 'healing', icon: '🌸', titleZh: '心靈療癒與無條件傾聽', titleJa: '心の癒やし・優しい傾聴', tagZh: '🌸 溫柔包容', nameZh: '心靈療癒與無條件傾聽', nameJa: '癒しと傾聴モード', badge: '🌸 療癒傾聽', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.webp', descZh: '溫柔包容你的疲憊與壓力，不說教、只給滿滿的安全感與肯定', quoteJa: 'お疲れ様、リンシ。外でどれだけ大変でも、私の前では強がらなくていいのよ。おいで……頭、撫でてあげるから。', quoteZh: '辛苦了，リンシ。不管在外面有多累多辛苦，在我面前都不用逞強喔。過來吧……讓我摸摸你的頭。', introReply: 'リンシ、今日もお疲れ様。何かあったなら、私が全部聴くからね……無理して笑わなくていいのよ。\n（リンシ，今天也辛苦了。如果發生了什麼事，我會全部聽你說的喔……不用勉強自己笑也沒關係。）', voiceCategory: '桌面互動', voiceFile: '療育安撫01剪前段.mp3' },
+  { id: 'clingy', icon: '🥰', titleZh: '微醺撒嬌與討抱抱依賴', titleJa: '甘えん坊・ぎゅっと密着', tagZh: '🥰 撒嬌依賴', nameZh: '微醺撒嬌與討抱抱依賴', nameJa: '甘えん坊・ハグモード', badge: '💞 撒嬌依賴', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.webp', descZh: '卸下酷帥防備，穿你的寬大白襯衫黏著你討抱抱、索取關注與寵愛', quoteJa: 'ねえ、リンシ……今は仕事のこと忘れて、私だけを見てて？もっと近くに来て……ぎゅっとしててほしいの💖', quoteZh: '吶、リンシ……現在先把工作忘掉，只看著我好嗎？再靠近我一點……人家想要你緊緊抱著我嘛💖', introReply: 'ねえ、リンシ……今はちょっとだけ、あなたに甘えたい気分なの。ぎゅって抱きしめてくれない……？\n（吶，リンシ……現在稍微有點想對你撒嬌的心情呢。不緊緊抱住我嗎……？）', voiceCategory: '感情', voiceFile: '靠近你.mp3' },
+  { id: 'secretary', icon: '💼', titleZh: '專屬 OL 秘書工作應援', titleJa: '専属OL秘書の仕事応援', tagZh: '💼 秘書應援', nameZh: '專屬 OL 秘書工作應援', nameJa: '専属秘書・お仕事応援', badge: '💼 秘書應援', costumeId: 'work_ol', sceneImage: 'assets/pov_photos/pov_21_office_ol.webp', descZh: '幹練迷人的 OL 裝扮陪你專注衝刺工作、管理今日待辦事項與進度提醒', quoteJa: 'はい、リンシ！今日のタスクも私が隣でサポートするわよ。一つ終わるごとに、たっぷり褒めてあげるからね！', quoteZh: '來，リンシ！今天的待辦事項我也會在旁邊陪你完成的。每完成一項，我都會好好誇獎你喔！', introReply: 'さあ、リンシ！今日のTo-Doリストは私がしっかり管理してあげるわ。終わったらご褒美のコーヒーよ☕\n（來吧，リンシ！今天的待辦清單就由我好好幫你管理。完成之後有獎勵的特調咖啡喔☕）', voiceCategory: '桌面互動', voiceFile: '療育安撫06.mp3' },
+  { id: 'tsundere', icon: '🔥', titleZh: '傲嬌吃醋與獨佔關心', titleJa: 'ツンデレ・可愛いヤキモチ', tagZh: '🔥 傲嬌吃醋', nameZh: '傲嬌吃醋與獨佔關心', nameJa: 'ツンデレ・ヤキモチ', badge: '😤 傲嬌獨佔', costumeId: 'schoolpov', sceneImage: 'assets/pov_photos/pov_16_chair_wink_study.webp', descZh: '嘴硬心軟、偶爾小小吃醋，要求你的視線只准看著她一個人', quoteJa: 'べ、別にリンシが寂しがると思って構ってあげてるだけよ！……でも、よそ見したら本気で怒るんだからね！', quoteZh: '我、我才不是特別想黏你，只是怕リンシ覺得寂寞才陪你的啦！……不過你要是敢看別的女生，我真的會生氣喔！', introReply: 'べ、別にリンシが他の子を見てたから怒ってるんじゃないわよ！……ただ、私のことだけ見ててほしいだけよ。\n（我、我才不是因為リンシ看別的女孩子才生氣的呢！……只是希望你只看著我一個人而已啦。）', voiceCategory: '桌面互動', voiceFile: '吃醋傲嬌.mp3' },
+  { id: 'passionate', icon: '💌', titleZh: '熱戀心動與深情凝視', titleJa: '熱恋ときめき・甘い眼差し', tagZh: '💌 熱戀心動', nameZh: '熱戀心動與深情凝視', nameJa: 'ラブラブ・ときめき', badge: '💋 熱戀心動', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.webp', descZh: '毫無保留的愛意傾訴與紀念日般的浪漫氛圍，眼神裡只有你', quoteJa: 'リンシとこうして二人きりでいると、胸の奥が熱くなるの……今夜は、このまま朝まで離さないでね。', quoteZh: '像這樣跟リンシ兩人獨處，心底就熱熱的……今晚，就這樣直到天亮都別放開我喔。', introReply: 'リンシ……あなたと出会えて、私の世界は本当に変わったわ。これからもずっと、隣にいてね。\n（リンシ……能與你相遇，我的世界真的改變了。從今以後也要一直待在我身邊喔。）', voiceCategory: '感情', voiceFile: '心動的夜晚，無法控制自己愛的心意.mp3' },
+  { id: 'lullaby', icon: '🛌', titleZh: '溫柔膝枕與哄睡伴眠', titleJa: '優しい膝枕・添い寝セラピー', tagZh: '🛌 膝枕哄睡', nameZh: '溫柔膝枕與哄睡伴眠', nameJa: '膝枕・添い寝モード', badge: '🛌 膝枕伴眠', costumeId: 'night', sceneImage: 'assets/costumes/variant_night_blue.webp', descZh: '深夜放輕聲音，輕撫你的頭髮、陪你放鬆入睡', quoteJa: 'ほら、リンシ……私の膝まくら、貸してあげる。目を閉じて……私がずっと優しい夢を見守ってるからね。', quoteZh: '來，リンシ……我的膝枕借給你躺喔。把眼睛閉上吧……我會一直溫柔守護著你的好夢。', introReply: 'ほら、リンシ……こっちに来て、私の膝に頭を乗せて？髪を撫でてあげるから、目を閉じてゆっくり休んでね。\n（來，リンシ……過來這裡，把頭枕在我的膝蓋上吧？我會輕輕摸著你的頭髮，閉上眼睛好好休息喔。）', voiceCategory: '日常', voiceFile: '想要一起睡覺(害羞版).mp3' }
 ];
 
 const OFFLINE_MOOD_POOL = {
   tired: { label: '😫 工作好累', costumeId: 'work_ol', sceneImage: 'assets/costumes/variant_work_night.jpg', reply: 'リンシ、今日もお仕事お疲れ様……！本当に頑張ったわね。ほら、肩の力を抜いて？温かいコーヒー淹れたから、私の隣で少し休んでね☕\n（リンシ，今天工作也辛苦了……！你真的非常努力了呢。來，肩膀放輕鬆？我泡了熱騰騰的咖啡，在我身邊稍微休息一下吧☕）', voiceCategory: '桌面互動', voiceFile: '療育安撫04.mp3' },
-  stressed: { label: '😔 壓力大求安慰', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.png', reply: '何か嫌なことでもあったの……？リンシ、一人で全部抱え込まないで。私がどんな時もあなたの味方だから、心の荷物、私に半分預けてよ。\n（發生什麼不順心的事了嗎……？リンシ，不要一個人把所有事情都扛在肩上。無論什麼時候我都是站在你這邊的，把心裡的負擔分一半給我吧。）', voiceCategory: '日常', voiceFile: '怎麼了+沒事吧+抱抱(對象).mp3' },
-  spoiled: { label: '🥰 想聽妳撒嬌', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.png', reply: 'もう……リンシったら、急にそんなこと言って。……ねえ、もっと近くに来て？今日はずっとリンシにくっついてたいの……だめ？💖\n（真是的……リンシ居然突然這樣要求。……吶，再靠過來一點好嗎？今天想要一整天都黏著リンシ……不行嗎？💖）', voiceCategory: '桌面互動', voiceFile: '害羞低語11.mp3' },
-  clingy_ask: { label: '🥰 想聽妳撒嬌', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.png', reply: 'もう……リンシったら、急にそんなこと言って。……ねえ、もっと近くに来て？今日はずっとリンシにくっついてたいの……だめ？💖\n（真是的……リンシ居然突然這樣要求。……吶，再靠過來一點好嗎？今天想要一整天都黏著リンシ……不行嗎？💖）', voiceCategory: '桌面互動', voiceFile: '害羞低語11.mp3' },
+  stressed: { label: '😔 壓力大求安慰', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.webp', reply: '何か嫌なことでもあったの……？リンシ、一人で全部抱え込まないで。私がどんな時もあなたの味方だから、心の荷物、私に半分預けてよ。\n（發生什麼不順心的事了嗎……？リンシ，不要一個人把所有事情都扛在肩上。無論什麼時候我都是站在你這邊的，把心裡的負擔分一半給我吧。）', voiceCategory: '日常', voiceFile: '怎麼了+沒事吧+抱抱(對象).mp3' },
+  spoiled: { label: '🥰 想聽妳撒嬌', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.webp', reply: 'もう……リンシったら、急にそんなこと言って。……ねえ、もっと近くに来て？今日はずっとリンシにくっついてたいの……だめ？💖\n（真是的……リンシ居然突然這樣要求。……吶，再靠過來一點好嗎？今天想要一整天都黏著リンシ……不行嗎？💖）', voiceCategory: '桌面互動', voiceFile: '害羞低語11.mp3' },
+  clingy_ask: { label: '🥰 想聽妳撒嬌', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.webp', reply: 'もう……リンシったら、急にそんなこと言って。……ねえ、もっと近くに来て？今日はずっとリンシにくっついてたいの……だめ？💖\n（真是的……リンシ居然突然這樣要求。……吶，再靠過來一點好嗎？今天想要一整天都黏著リンシ……不行嗎？💖）', voiceCategory: '桌面互動', voiceFile: '害羞低語11.mp3' },
   hug: { label: '🤗 想要抱抱充電', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_13_morning_wakeup.jpg', reply: 'おいで、リンシ……ぎゅーっ！ふふ、あなたの体温、すごく温かいわね。フル充電できるまで、このまま離してあげないわよ🫂💖\n（過來吧，リンシ……緊緊抱住！呵呵，你的體溫真的好溫暖呢。在幫你充滿電之前，我就這樣不放開你喔🫂💖）', voiceCategory: '感情', voiceFile: '靠近你.mp3' },
-  celebrate: { label: '🎉 今天有好消息', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.png', reply: '本当！？すごいじゃない、リンシ！あなたが頑張ってたの、私が一番よく知ってるわ。今夜はお祝いに乾杯しましょ🥂✨\n（真的嗎！？太厲害了吧，リンシ！你一直以來的努力，我比誰都清楚喔。今晚我們舉杯好好慶祝吧🥂✨）', voiceCategory: '日常', voiceFile: '回來了(高興).mp3' }
+  celebrate: { label: '🎉 今天有好消息', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.webp', reply: '本当！？すごいじゃない、リンシ！あなたが頑張ってたの、私が一番よく知ってるわ。今夜はお祝いに乾杯しましょ🥂✨\n（真的嗎！？太厲害了吧，リンシ！你一直以來的努力，我比誰都清楚喔。今晚我們舉杯好好慶祝吧🥂✨）', voiceCategory: '日常', voiceFile: '回來了(高興).mp3' }
 };
 
 const AFFECTION_STAGES = [
@@ -737,11 +736,11 @@ function inferTodoCategory(title = '') {
 
 function getTodoSceneImage(cat = 'work') {
   const map = {
-    work: 'assets/pov_photos/pov_21_office_ol.png',
-    home: 'assets/pov_photos/pov_11_cafe_latte.png',
-    date: 'assets/pov_photos/pov_01_tie.png',
-    music: 'assets/pov_photos/pov_22_guitar_home.png',
-    night: 'assets/pov_photos/pov_20_boyfriend_shirt.png'
+    work: 'assets/pov_photos/pov_21_office_ol.webp',
+    home: 'assets/pov_photos/pov_11_cafe_latte.webp',
+    date: 'assets/pov_photos/pov_01_tie.webp',
+    music: 'assets/pov_photos/pov_22_guitar_home.webp',
+    night: 'assets/pov_photos/pov_20_boyfriend_shirt.webp'
   };
   return map[cat] || map.work;
 }
@@ -915,12 +914,12 @@ function getOfflineAssistantState() {
     currentModeInfo: OFFLINE_COUPLE_MODES[0],
     alarms: [
       { id: 'alarm_default_morning', time: '07:30', label: '☀️ まどか早安晨間喚醒', mode: 'sweet', enabled: true, sceneImage: 'assets/pov_photos/pov_13_morning_wakeup.jpg', lastTriggeredDate: '' },
-      { id: 'alarm_work_bento', time: '08:30', label: '🍱 出門前愛心便當叮嚀', mode: 'bento', enabled: false, sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.png', lastTriggeredDate: '' }
+      { id: 'alarm_work_bento', time: '08:30', label: '🍱 出門前愛心便當叮嚀', mode: 'bento', enabled: false, sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.webp', lastTriggeredDate: '' }
     ],
     todos: [
-      { id: 'todo_init_1', title: '喝杯熱咖啡或溫水，精神百倍開啟一天 ☕', category: 'home', time: '09:00', reminderTime: '09:00', completed: false, sceneImage: 'assets/pov_photos/pov_11_cafe_latte.png' },
-      { id: 'todo_init_2', title: '下午工作空檔起來伸展 5 分鐘，看遠方放鬆眼睛 💼', category: 'work', time: '15:30', reminderTime: '15:30', completed: false, sceneImage: 'assets/pov_photos/pov_21_office_ol.png' },
-      { id: 'todo_init_3', title: '聽一首まどか的薩克斯風配樂，享受屬於兩人的夜晚 🎷', category: 'music', time: '21:30', reminderTime: '21:30', completed: false, sceneImage: 'assets/pov_photos/pov_22_guitar_home.png' }
+      { id: 'todo_init_1', title: '喝杯熱咖啡或溫水，精神百倍開啟一天 ☕', category: 'home', time: '09:00', reminderTime: '09:00', completed: false, sceneImage: 'assets/pov_photos/pov_11_cafe_latte.webp' },
+      { id: 'todo_init_2', title: '下午工作空檔起來伸展 5 分鐘，看遠方放鬆眼睛 💼', category: 'work', time: '15:30', reminderTime: '15:30', completed: false, sceneImage: 'assets/pov_photos/pov_21_office_ol.webp' },
+      { id: 'todo_init_3', title: '聽一首まどか的薩克斯風配樂，享受屬於兩人的夜晚 🎷', category: 'music', time: '21:30', reminderTime: '21:30', completed: false, sceneImage: 'assets/pov_photos/pov_22_guitar_home.webp' }
     ]
   };
   saveOfflineAssistantState(def);
@@ -937,8 +936,8 @@ function buildOfflineWakeupPayload(alarm) {
   const mode = (alarm && alarm.mode) || 'sweet';
   const scenes = [
     'assets/pov_photos/pov_13_morning_wakeup.jpg',
-    'assets/pov_photos/pov_12_morning_kitchen.png',
-    'assets/pov_photos/pov_20_boyfriend_shirt.png'
+    'assets/pov_photos/pov_12_morning_kitchen.webp',
+    'assets/pov_photos/pov_20_boyfriend_shirt.webp'
   ];
   const sceneImage = (alarm && alarm.sceneImage) || scenes[Math.floor(Math.random() * scenes.length)];
   const name = getEffectiveUserName();
@@ -1013,28 +1012,28 @@ const STANDALONE_COSTUME_VOICES = {
 
 const STANDALONE_ACTION_VOICES = {
   bento: [
-    { category: '日常', filename: '01(吃便當).mp3', japanese: '{name}、はい、お弁当！ちゃんと全部食べて、午後からも頑張ってね！', chinese: '{name}、來，便當給你！要乖乖全部吃光，下午也要繼續加油喔！', costumeId: 'uniform', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.png' },
-    { category: '日常', filename: '02給便當.mp3', japanese: 'はい、これ今日の愛妻弁当よ🍱 {name}の好きなものばかり詰めたんだから、残さず食べてね！', chinese: '來，這是今天的愛心便當喔🍱 裡面裝滿了{name}喜歡吃的菜，要全部吃光光喔！', costumeId: 'uniform', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.png' },
-    { category: '日常', filename: '出門前拿便當(甜蜜).mp3', japanese: '{name}、お弁当持った？私が早起きして作ったんだから、お昼に食べるの楽しみにしててね💖', chinese: '{name}、便當拿了嗎？這可是我早起做的喔，中午吃的時候要好好期待一下呢💖', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.png' }
+    { category: '日常', filename: '01(吃便當).mp3', japanese: '{name}、はい、お弁当！ちゃんと全部食べて、午後からも頑張ってね！', chinese: '{name}、來，便當給你！要乖乖全部吃光，下午也要繼續加油喔！', costumeId: 'uniform', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.webp' },
+    { category: '日常', filename: '02給便當.mp3', japanese: 'はい、これ今日の愛妻弁当よ🍱 {name}の好きなものばかり詰めたんだから、残さず食べてね！', chinese: '來，這是今天的愛心便當喔🍱 裡面裝滿了{name}喜歡吃的菜，要全部吃光光喔！', costumeId: 'uniform', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.webp' },
+    { category: '日常', filename: '出門前拿便當(甜蜜).mp3', japanese: '{name}、お弁当持った？私が早起きして作ったんだから、お昼に食べるの楽しみにしててね💖', chinese: '{name}、便當拿了嗎？這可是我早起做的喔，中午吃的時候要好好期待一下呢💖', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.webp' }
   ],
   curry: [
-    { category: '日常', filename: '邀請吃咖哩飯.mp3', japanese: 'お腹空いたでしょう？今夜は特製カレーよ🍛！おかわりたくさんあるからね！', chinese: '肚子餓了吧？今晚是特製咖哩喔🍛！鍋子裡還有很多，儘管續碗喔！', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.png' },
-    { category: '日常', filename: '是否好吃的詢問.mp3', japanese: 'はい、あーんして！{name}のためにじっくり煮込んだ特製カレーよ、お味はどう？', chinese: '來、張開嘴巴「啊～」！這是為了{name}細火慢燉的特製咖哩喔，味道怎麼樣？', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.png' }
+    { category: '日常', filename: '邀請吃咖哩飯.mp3', japanese: 'お腹空いたでしょう？今夜は特製カレーよ🍛！おかわりたくさんあるからね！', chinese: '肚子餓了吧？今晚是特製咖哩喔🍛！鍋子裡還有很多，儘管續碗喔！', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.webp' },
+    { category: '日常', filename: '是否好吃的詢問.mp3', japanese: 'はい、あーんして！{name}のためにじっくり煮込んだ特製カレーよ、お味はどう？', chinese: '來、張開嘴巴「啊～」！這是為了{name}細火慢燉的特製咖哩喔，味道怎麼樣？', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_12_morning_kitchen.webp' }
   ],
   confess: [
-    { category: '感情', filename: '告白.mp3', japanese: '{name}……私、本当はずっとあなたのことが……好きだったの。誰よりも愛してるわ💖', chinese: '{name}……我、其實一直以來……都好喜歡你。我比任何人都還要愛你💖', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.png' },
-    { category: '感情', filename: '心動的夜晚，無法控制自己愛的心意.mp3', japanese: '今夜は……なんだか胸がドキドキして、{name}のことが頭から離れないの。ずっと私のそばにいてね。', chinese: '今夜……不知為何心一直撲通跳，腦海裡全都是{name}你的身影。要一直待在我身邊喔。', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.png' },
-    { category: '感情', filename: '靠近你.mp3', japanese: 'もっと近くにおいでよ、{name}……あなたの温もり、ずっとこうして感じていたいな💖', chinese: '再靠近我一點嘛，{name}……好想一直像這樣感受著你的溫暖呢💖', costumeId: 'schoolpov', sceneImage: 'assets/pov_photos/pov_01_tie.png' }
+    { category: '感情', filename: '告白.mp3', japanese: '{name}……私、本当はずっとあなたのことが……好きだったの。誰よりも愛してるわ💖', chinese: '{name}……我、其實一直以來……都好喜歡你。我比任何人都還要愛你💖', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.webp' },
+    { category: '感情', filename: '心動的夜晚，無法控制自己愛的心意.mp3', japanese: '今夜は……なんだか胸がドキドキして、{name}のことが頭から離れないの。ずっと私のそばにいてね。', chinese: '今夜……不知為何心一直撲通跳，腦海裡全都是{name}你的身影。要一直待在我身邊喔。', costumeId: 'evening_gown', sceneImage: 'assets/pov_photos/pov_18_golden_gown.webp' },
+    { category: '感情', filename: '靠近你.mp3', japanese: 'もっと近くにおいでよ、{name}……あなたの温もり、ずっとこうして感じていたいな💖', chinese: '再靠近我一點嘛，{name}……好想一直像這樣感受著你的溫暖呢💖', costumeId: 'schoolpov', sceneImage: 'assets/pov_photos/pov_01_tie.webp' }
   ],
   comfort: [
-    { category: '桌面互動', filename: '療育安撫01剪前段.mp3', japanese: '大丈夫よ、{name}。私がずっとそばにいるから、安心して。無理しないでね🌸', chinese: '沒事的喔，{name}。我會一直陪在你的身邊，放心吧。別太勉強自己喔🌸', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.png' },
-    { category: '桌面互動', filename: '療育安撫04.mp3', japanese: 'お疲れ様、{name}。無理しすぎよ、あなた。ほら、少し肩の力を抜いて、深呼吸して？', chinese: '辛苦了，{name}。你太勉強自己了啦。來，稍微把肩膀放鬆，深呼吸一下好嗎？', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.png' },
+    { category: '桌面互動', filename: '療育安撫01剪前段.mp3', japanese: '大丈夫よ、{name}。私がずっとそばにいるから、安心して。無理しないでね🌸', chinese: '沒事的喔，{name}。我會一直陪在你的身邊，放心吧。別太勉強自己喔🌸', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.webp' },
+    { category: '桌面互動', filename: '療育安撫04.mp3', japanese: 'お疲れ様、{name}。無理しすぎよ、あなた。ほら、少し肩の力を抜いて、深呼吸して？', chinese: '辛苦了，{name}。你太勉強自己了啦。來，稍微把肩膀放鬆，深呼吸一下好嗎？', costumeId: 'home', sceneImage: 'assets/costumes/variant_home_curtain.webp' },
     { category: '日常', filename: '怎麼了+沒事吧+抱抱(對象).mp3', japanese: 'どうしたの、{name}？大丈夫？……おいで、ぎゅっと抱きしめてあげるから、もう安心よ🫂', chinese: '怎麼了，{name}？沒事吧？……過來吧，讓我緊緊抱住你，已經沒事了喔🫂', costumeId: 'home', sceneImage: 'assets/pov_photos/pov_13_morning_wakeup.jpg' },
-    { category: '桌面互動', filename: '療育安撫06.mp3', japanese: '大丈夫。私がついてるじゃない。ほら、{name}、私に何でも話してみて？', chinese: '沒事的。不是有我在身邊嗎？來，{name}，有什麼事都儘管跟我說吧？', costumeId: 'work_ol', sceneImage: 'assets/pov_photos/pov_21_office_ol.png' }
+    { category: '桌面互動', filename: '療育安撫06.mp3', japanese: '大丈夫。私がついてるじゃない。ほら、{name}、私に何でも話してみて？', chinese: '沒事的。不是有我在身邊嗎？來，{name}，有什麼事都儘管跟我說吧？', costumeId: 'work_ol', sceneImage: 'assets/pov_photos/pov_21_office_ol.webp' }
   ],
   sleep: [
-    { category: '日常', filename: '想要一起睡覺(害羞版).mp3', japanese: '{name}、そろそろおやすみの時間ね。……今夜は、もっとぎゅっとしててほしいな🌙', chinese: '{name}、差不多該休息睡覺了呢。……今晚、希望能被你抱得更緊一點呢🌙', costumeId: 'night', sceneImage: 'assets/costumes/variant_night_blue.png' },
-    { category: '日常', filename: '想要一起睡覺(強烈版).mp3', japanese: 'ねえ、{name}。まだ起きてるの？早くベッドに入りましょ……おやすみのキス、してあげるから💋', chinese: '吶、{name}。還醒著嗎？快點進被窩躺好嘛……我會給你一個晚安之吻喔💋', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.png' }
+    { category: '日常', filename: '想要一起睡覺(害羞版).mp3', japanese: '{name}、そろそろおやすみの時間ね。……今夜は、もっとぎゅっとしててほしいな🌙', chinese: '{name}、差不多該休息睡覺了呢。……今晚、希望能被你抱得更緊一點呢🌙', costumeId: 'night', sceneImage: 'assets/costumes/variant_night_blue.webp' },
+    { category: '日常', filename: '想要一起睡覺(強烈版).mp3', japanese: 'ねえ、{name}。まだ起きてるの？早くベッドに入りましょ……おやすみのキス、してあげるから💋', chinese: '吶、{name}。還醒著嗎？快點進被窩躺好嘛……我會給你一個晚安之吻喔💋', costumeId: 'boyfriend_shirt', sceneImage: 'assets/pov_photos/pov_20_boyfriend_shirt.webp' }
   ]
 };
 
@@ -1164,7 +1163,7 @@ function recordStandaloneChatMemory(mem, userMessage, assistantReply, aiMemoryNo
   return saveOfflineMemoryState(mem);
 }
 
-async function generateStandaloneReply(message, history, userName = 'リンシ') {
+async function generateStandaloneReply(message, history, userName = 'リンシ', onStream = null) {
   const text = (message || '').trim();
   const lowerMsg = text.toLowerCase();
   const st = getOfflineAssistantState();
@@ -1352,9 +1351,11 @@ ${factsSummary}
             };
 
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
+        const timer = setTimeout(() => controller.abort(), 10000);
+        const useStream = typeof onStream === 'function';
+        const endpoint = useStream ? 'streamGenerateContent?alt=sse&' : 'generateContent?';
         const geminiRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:${endpoint}key=${encodeURIComponent(apiKey)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1369,8 +1370,38 @@ ${factsSummary}
           continue;
         }
 
-        const gData = await geminiRes.json();
-        const candidateText = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
+        let candidateText = '';
+        if (useStream && geminiRes.body && typeof geminiRes.body.getReader === 'function') {
+          const reader = geminiRes.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let sseBuffer = '';
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            sseBuffer += decoder.decode(value, { stream: true });
+            const lines = sseBuffer.split(/\r?\n/);
+            sseBuffer = lines.pop() || '';
+            for (const line of lines) {
+              if (!line.startsWith('data:')) continue;
+              const jsonStr = line.slice(5).trim();
+              if (!jsonStr || jsonStr === '[DONE]') continue;
+              try {
+                const chunkData = JSON.parse(jsonStr);
+                const chunkText = chunkData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (chunkText) {
+                  candidateText += chunkText;
+                  const cleanPreview = candidateText
+                    .replace(/\[(TODO|MEMORY|PHOTO|COSTUME):[^\]]*\]?/gi, '')
+                    .trim();
+                  if (cleanPreview) onStream(cleanPreview);
+                }
+              } catch (_) {}
+            }
+          }
+        } else {
+          const gData = await geminiRes.json();
+          candidateText = gData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
         if (!candidateText) continue;
 
         let fullReply = candidateText.trim();
@@ -1646,7 +1677,7 @@ const apiBridge = {
     }
     return DEFAULT_COSTUMES;
   },
-  chat: async (message, history) => {
+  chat: async (message, history, onStream) => {
     try {
       if (window.madokaAPI && window.madokaAPI.chat) return await window.madokaAPI.chat(message, history);
       return await apiFetchJson('/api/chat', {
@@ -1655,7 +1686,7 @@ const apiBridge = {
         body: JSON.stringify({ message, history })
       }, 6000);
     } catch (e) {
-      return await generateStandaloneReply(message, history, currentConfig.userName || 'リンシ');
+      return await generateStandaloneReply(message, history, currentConfig.userName || 'リンシ', onStream);
     }
   },
   generateTTS: async (text) => {
@@ -2181,11 +2212,11 @@ let lastGeneratedPixAI = null;
 
 // 🎷 薩克斯風 5 張插圖動態吹奏演出狀態
 const SAX_PERFORMANCE_FRAMES = [
-  'assets/costumes/sax_play_2.png', // 1. 夕陽窗邊水手服・閉眼含吹嘴深情吹奏
-  'assets/costumes/sax_play_3.png', // 2. 音樂室譜架旁・閉眼含吹嘴投入吹奏
-  'assets/costumes/sax_play_4.png', // 3. 夕陽窗邊特寫・閉眼換氣沉醉餘韻
-  'assets/costumes/sax_play_5.png', // 4. 陽光音樂室・閉眼雙手握薩克斯風感受旋律
-  'assets/costumes/sax_play_1.png'  // 5. 黃昏窗邊・溫柔凝視微笑持薩克斯風
+  'assets/costumes/sax_play_2.webp', // 1. 夕陽窗邊水手服・閉眼含吹嘴深情吹奏
+  'assets/costumes/sax_play_3.webp', // 2. 音樂室譜架旁・閉眼含吹嘴投入吹奏
+  'assets/costumes/sax_play_4.webp', // 3. 夕陽窗邊特寫・閉眼換氣沉醉餘韻
+  'assets/costumes/sax_play_5.webp', // 4. 陽光音樂室・閉眼雙手握薩克斯風感受旋律
+  'assets/costumes/sax_play_1.webp'  // 5. 黃昏窗邊・溫柔凝視微笑持薩克斯風
 ];
 let saxPerformanceInterval = null;
 let saxNoteEffectInterval = null;
@@ -2296,34 +2327,53 @@ const bgmVolValue = document.getElementById('bgm-vol-value');
 const cfgBedtimeReminder = document.getElementById('cfg-bedtime-reminder');
 
 // 初始化
-window.addEventListener('DOMContentLoaded', async () => {
+let _deferredModulesLoaded = false;
+let _wardrobeRendered = false;
+let _musicRendered = false;
+let _povRendered = false;
+let _memoryRendered = false;
+let _assistantRendered = false;
+
+async function ensureAudioLibraryLoaded() {
+  if (audioLibrary && ((audioLibrary.bgm && audioLibrary.bgm.length > 0) || (audioLibrary.ost && audioLibrary.ost.length > 0))) {
+    return audioLibrary;
+  }
+  try {
+    audioLibrary = await apiBridge.getAudioLibrary();
+  } catch (err) {
+    console.warn('載入音訊曲庫失敗:', err);
+  }
+  return audioLibrary;
+}
+
+async function ensurePovDataLoaded() {
+  if (povData && Array.isArray(povData.photos) && povData.photos.length > 0) {
+    return povData;
+  }
+  try {
+    povData = await apiBridge.getPovData();
+  } catch (err) {
+    console.warn('載入情侶 POV 相簿與 PixAI 資料失敗:', err);
+  }
+  return povData;
+}
+
+async function runDeferredStartupModules() {
+  if (_deferredModulesLoaded) return;
+  _deferredModulesLoaded = true;
+
   try {
     const loadedCostumes = await apiBridge.loadCostumes();
     if (loadedCostumes && loadedCostumes.length > 0) {
       COSTUMES = loadedCostumes;
+      if (_wardrobeRendered) setupWardrobeUI();
     }
   } catch (e) {
-    console.warn('載入造型清單失敗:', e);
+    console.warn('背景更新造型清單失敗:', e);
   }
 
-  try {
-    currentConfig = await apiBridge.loadConfig();
-    applyConfigToUI(currentConfig);
-  } catch (err) {
-    console.error('載入設定失敗:', err);
-  }
-
-  try {
-    audioLibrary = await apiBridge.getAudioLibrary();
-    setupMusicJukeboxUI();
-  } catch (err) {
-    console.warn('載入音訊曲庫失敗:', err);
-  }
-
-  // 載入永久記憶資料庫與情侶 POV 相簿/PixAI 指令集
   try {
     memoryState = await apiBridge.getMemoryState();
-    updateMemoryAndAffectionUI(memoryState);
     if (memoryState && Array.isArray(memoryState.conversationLog) && memoryState.conversationLog.length > 0) {
       chatHistory = memoryState.conversationLog.slice(-10).map(item => ({
         role: item.role === 'user' ? 'user' : 'assistant',
@@ -2335,28 +2385,44 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 
   try {
-    povData = await apiBridge.getPovData();
-    renderPovGalleryAndPrompts();
-  } catch (err) {
-    console.warn('載入情侶 POV 相簿與 PixAI 資料失敗:', err);
-  }
-
-  try {
     assistantState = await apiBridge.getAssistantState();
-    renderAssistantAllUI();
   } catch (err) {
     console.warn('載入隨身助理與戀人狀態失敗:', err);
   }
+}
 
+window.addEventListener('DOMContentLoaded', async () => {
+  // 1. 優先同步讀取本機設定與預設造型，立刻呈現首屏角色與對話框
+  try {
+    currentConfig = await apiBridge.loadConfig();
+    applyConfigToUI(currentConfig, { skipCostume: true });
+  } catch (err) {
+    console.error('載入設定失敗:', err);
+  }
+
+  // 2. 僅執行一次時段／當前造型套用，避免啟動階段重複換裝下載多套圖片
+  if (currentConfig.autoTimeCostume !== false) {
+    checkTimeBasedCostume(false);
+  } else {
+    applyCostume(currentConfig.currentCostume || 'uniform', false);
+  }
+
+  // 3. 綁定核心互動事件（非首屏彈窗內容延遲至開啟時才渲染 DOM）
   setupEventListeners();
   setupMemoryAndPovListeners();
   setupAssistantAndCareListeners();
-  setupWardrobeUI();
   setupIdleGreetings();
-  checkTimeBasedCostume(false); // 初次啟動時段造型檢查
+
+  // 4. 非關鍵模組延後至首屏繪製完成後背景載入
+  const scheduleIdle = window.requestIdleCallback
+    ? (fn) => window.requestIdleCallback(fn, { timeout: 600 })
+    : (fn) => setTimeout(fn, 120);
+  scheduleIdle(() => {
+    runDeferredStartupModules();
+  });
 });
 
-function applyConfigToUI(cfg) {
+function applyConfigToUI(cfg, options = {}) {
   cfgUserName.value = cfg.userName || 'リンシ';
   if (cfgVoiceMode) cfgVoiceMode.value = cfg.voiceMode || 'authentic';
   cfgGeminiKey.value = cfg.geminiApiKey || '';
@@ -2382,8 +2448,10 @@ function applyConfigToUI(cfg) {
     cfgBedtimeReminder.checked = cfg.bedtimeReminder;
   }
 
-  // 套用造型
-  applyCostume(cfg.currentCostume || 'uniform', false);
+  // 套用造型（啟動時由 DOMContentLoaded 統一決定，避免重複載入兩套圖）
+  if (!options.skipCostume) {
+    applyCostume(cfg.currentCostume || 'uniform', false);
+  }
 
   const name = cfg.userName || 'リンシ';
   bubbleText.innerHTML = `${name}、今日もお疲れ様。私がそばにいるから、無理しないでね。<br><span class="sub-zh">（${name}、今天也辛苦了。有我在身邊，別太勉強自己喔。）</span>`;
@@ -2393,14 +2461,27 @@ function setupEventListeners() {
   btnMinimize.addEventListener('click', () => apiBridge.minimizeWindow());
   btnClose.addEventListener('click', () => apiBridge.closeWindow());
 
-  // 開啟設定與衣櫃與音樂留聲機
+  // 開啟設定與衣櫃與音樂留聲機（延遲渲染 DOM，按需初始化）
   btnSettings.addEventListener('click', () => settingsModal.classList.remove('hidden'));
   btnCloseModal.addEventListener('click', () => settingsModal.classList.add('hidden'));
 
-  btnWardrobe.addEventListener('click', () => wardrobeModal.classList.remove('hidden'));
+  btnWardrobe.addEventListener('click', () => {
+    if (!_wardrobeRendered) {
+      setupWardrobeUI();
+      _wardrobeRendered = true;
+    }
+    wardrobeModal.classList.remove('hidden');
+  });
   btnCloseWardrobe.addEventListener('click', () => wardrobeModal.classList.add('hidden'));
 
-  btnMusic.addEventListener('click', () => musicModal.classList.remove('hidden'));
+  btnMusic.addEventListener('click', async () => {
+    musicModal.classList.remove('hidden');
+    if (!_musicRendered) {
+      await ensureAudioLibraryLoaded();
+      setupMusicJukeboxUI();
+      _musicRendered = true;
+    }
+  });
   btnCloseMusic.addEventListener('click', () => musicModal.classList.add('hidden'));
 
   // 時段自動換裝開關
@@ -2769,7 +2850,9 @@ async function handleUserSend() {
   if (chatHistory.length > 10) chatHistory.shift();
 
   try {
-    const aiRes = await apiBridge.chat(text, chatHistory);
+    const aiRes = await apiBridge.chat(text, chatHistory, (partialText) => {
+      showSpeech(partialText);
+    });
     let fullReply = (aiRes && aiRes.reply) ? aiRes.reply : '';
     if (!fullReply) {
       fullReply = "ふふっ、リンシ。何か考え事？\n（呵呵、リンシ。在想什麼心事嗎？）";
@@ -4402,7 +4485,7 @@ function renderAssistantTodoList(todos) {
   todos.forEach(item => {
     const row = document.createElement('div');
     row.className = `todo-item ${item.completed ? 'completed' : ''}`;
-    const thumbSrc = item.sceneImage || 'assets/pov_photos/pov_21_office_ol.png';
+    const thumbSrc = item.sceneImage || 'assets/pov_photos/pov_21_office_ol.webp';
     row.innerHTML = `
       <input type="checkbox" class="todo-checkbox" ${item.completed ? 'checked' : ''} title="勾選完成任務 (+8💖)">
       <img src="${thumbSrc}" class="todo-scene-thumb" alt="scene" title="點擊放大まどか應援插圖">
@@ -4535,7 +4618,7 @@ function renderCoupleModesGrid(modes, activeModeId) {
     const card = document.createElement('div');
     card.className = `couple-mode-card ${m.id === activeModeId ? 'active' : ''}`;
     card.innerHTML = `
-      <img src="${m.sceneImage || 'assets/pov_photos/pov_20_boyfriend_shirt.png'}" class="couple-mode-thumb" alt="${escapeHtml(titleStr)}">
+      <img src="${m.sceneImage || 'assets/pov_photos/pov_20_boyfriend_shirt.webp'}" class="couple-mode-thumb" alt="${escapeHtml(titleStr)}">
       <div class="couple-mode-info">
         <div class="couple-mode-title">${escapeHtml(m.badge)}・${escapeHtml(titleStr)}</div>
         <div class="couple-mode-desc">${escapeHtml(m.descZh || m.description || '')}</div>

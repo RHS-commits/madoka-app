@@ -3,13 +3,13 @@
     "id": "uniform",
     "name": "經典學生水手服",
     "tag": "🏫 上學日常",
-    "image": "assets/costumes/uniform_idle.png",
-    "imageIdle": "assets/costumes/uniform_idle.png",
-    "imageTalkHalf": "assets/costumes/uniform_talk_half.png",
-    "imageTalkOpen": "assets/costumes/uniform_talk_open.png",
+    "image": "assets/costumes/uniform_idle.webp",
+    "imageIdle": "assets/costumes/uniform_idle.webp",
+    "imageTalkHalf": "assets/costumes/uniform_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/uniform_talk_open.webp",
     "variants": [
-      "assets/costumes/uniform_idle.png",
-      "assets/costumes/schoolpov_idle.png"
+      "assets/costumes/uniform_idle.webp",
+      "assets/costumes/schoolpov_idle.webp"
     ],
     "timeHint": "07:00 - 11:30, 14:00 - 16:30",
     "autoHours": [7, 11],
@@ -20,13 +20,13 @@
     "id": "schoolpov",
     "name": "校園走廊親暱領帶",
     "tag": "👔 放學走廊",
-    "image": "assets/costumes/schoolpov_idle.png",
-    "imageIdle": "assets/costumes/schoolpov_idle.png",
-    "imageTalkHalf": "assets/costumes/schoolpov_talk_half.png",
-    "imageTalkOpen": "assets/costumes/schoolpov_talk_open.png",
+    "image": "assets/costumes/schoolpov_idle.webp",
+    "imageIdle": "assets/costumes/schoolpov_idle.webp",
+    "imageTalkHalf": "assets/costumes/schoolpov_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/schoolpov_talk_open.webp",
     "variants": [
-      "assets/costumes/schoolpov_idle.png",
-      "assets/costumes/uniform_idle.png"
+      "assets/costumes/schoolpov_idle.webp",
+      "assets/costumes/uniform_idle.webp"
     ],
     "timeHint": "放學後心動瞬間",
     "autoHours": null,
@@ -37,12 +37,12 @@
     "id": "work_ol",
     "name": "知性白襯衫秘書 OL",
     "tag": "💼 秘書應援",
-    "image": "assets/costumes/work_ol_idle.png",
-    "imageIdle": "assets/costumes/work_ol_idle.png",
-    "imageTalkHalf": "assets/costumes/work_ol_talk_half.png",
-    "imageTalkOpen": "assets/costumes/work_ol_talk_open.png",
+    "image": "assets/costumes/work_ol_idle.webp",
+    "imageIdle": "assets/costumes/work_ol_idle.webp",
+    "imageTalkHalf": "assets/costumes/work_ol_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/work_ol_talk_open.webp",
     "variants": [
-      "assets/costumes/work_ol_idle.png",
+      "assets/costumes/work_ol_idle.webp",
       "assets/costumes/variant_work_night.jpg"
     ],
     "timeHint": "09:00 - 18:00 專注工作與讀書",
@@ -54,13 +54,13 @@
     "id": "cafe",
     "name": "Abcb 咖啡廳圍裙",
     "tag": "☕ 咖啡館打工",
-    "image": "assets/costumes/cafe_idle.png",
-    "imageIdle": "assets/costumes/cafe_idle.png",
-    "imageTalkHalf": "assets/costumes/cafe_talk_half.png",
-    "imageTalkOpen": "assets/costumes/cafe_talk_open.png",
+    "image": "assets/costumes/cafe_idle.webp",
+    "imageIdle": "assets/costumes/cafe_idle.webp",
+    "imageTalkHalf": "assets/costumes/cafe_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/cafe_talk_open.webp",
     "variants": [
-      "assets/costumes/cafe_idle.png",
-      "assets/costumes/cafedate_idle.png"
+      "assets/costumes/cafe_idle.webp",
+      "assets/costumes/cafedate_idle.webp"
     ],
     "timeHint": "11:30 - 14:00",
     "autoHours": [11, 14],
@@ -71,13 +71,13 @@
     "id": "cafedate",
     "name": "午後拿鐵咖啡約會",
     "tag": "🧋 午後咖啡館",
-    "image": "assets/costumes/cafedate_idle.png",
-    "imageIdle": "assets/costumes/cafedate_idle.png",
-    "imageTalkHalf": "assets/costumes/cafedate_talk_half.png",
-    "imageTalkOpen": "assets/costumes/cafedate_talk_open.png",
+    "image": "assets/costumes/cafedate_idle.webp",
+    "imageIdle": "assets/costumes/cafedate_idle.webp",
+    "imageTalkHalf": "assets/costumes/cafedate_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/cafedate_talk_open.webp",
     "variants": [
-      "assets/costumes/cafedate_idle.png",
-      "assets/costumes/cafe_idle.png"
+      "assets/costumes/cafedate_idle.webp",
+      "assets/costumes/cafe_idle.webp"
     ],
     "timeHint": "14:00 - 16:30 午後時光",
     "autoHours": null,
@@ -88,15 +88,15 @@
     "id": "sax",
     "name": "黃昏窗邊薩克斯風",
     "tag": "🎷 音樂室演奏",
-    "image": "assets/costumes/sax_idle.png",
-    "imageIdle": "assets/costumes/sax_idle.png",
-    "imageTalkHalf": "assets/costumes/sax_talk_half.png",
-    "imageTalkOpen": "assets/costumes/sax_talk_open.png",
+    "image": "assets/costumes/sax_idle.webp",
+    "imageIdle": "assets/costumes/sax_idle.webp",
+    "imageTalkHalf": "assets/costumes/sax_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/sax_talk_open.webp",
     "variants": [
-      "assets/costumes/sax_idle.png",
-      "assets/costumes/sax_play_1.png",
-      "assets/costumes/sax_play_2.png",
-      "assets/costumes/sax_play_3.png"
+      "assets/costumes/sax_idle.webp",
+      "assets/costumes/sax_play_1.webp",
+      "assets/costumes/sax_play_2.webp",
+      "assets/costumes/sax_play_3.webp"
     ],
     "timeHint": "黃昏獨奏時光",
     "autoHours": null,
@@ -107,13 +107,13 @@
     "id": "guitar",
     "name": "午後陽光木吉他彈唱",
     "tag": "🪕 吉他自彈自唱",
-    "image": "assets/costumes/guitar_idle.png",
-    "imageIdle": "assets/costumes/guitar_idle.png",
-    "imageTalkHalf": "assets/costumes/guitar_talk_half.png",
-    "imageTalkOpen": "assets/costumes/guitar_talk_open.png",
+    "image": "assets/costumes/guitar_idle.webp",
+    "imageIdle": "assets/costumes/guitar_idle.webp",
+    "imageTalkHalf": "assets/costumes/guitar_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/guitar_talk_open.webp",
     "variants": [
-      "assets/costumes/guitar_idle.png",
-      "assets/costumes/variant_guitar_2.png"
+      "assets/costumes/guitar_idle.webp",
+      "assets/costumes/variant_guitar_2.webp"
     ],
     "timeHint": "午後音樂創作時光",
     "autoHours": null,
@@ -124,12 +124,12 @@
     "id": "casual",
     "name": "活力健身運動裝",
     "tag": "🏃 休閒運動",
-    "image": "assets/costumes/casual_idle.png",
-    "imageIdle": "assets/costumes/casual_idle.png",
-    "imageTalkHalf": "assets/costumes/casual_talk_half.png",
-    "imageTalkOpen": "assets/costumes/casual_talk_open.png",
+    "image": "assets/costumes/casual_idle.webp",
+    "imageIdle": "assets/costumes/casual_idle.webp",
+    "imageTalkHalf": "assets/costumes/casual_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/casual_talk_open.webp",
     "variants": [
-      "assets/costumes/casual_idle.png"
+      "assets/costumes/casual_idle.webp"
     ],
     "timeHint": "16:30 - 18:30",
     "autoHours": [16, 18],
@@ -140,13 +140,13 @@
     "id": "dress",
     "name": "窗邊翡翠綠荷葉洋裝",
     "tag": "🌿 假日午後窗邊",
-    "image": "assets/costumes/dress_idle.png",
-    "imageIdle": "assets/costumes/dress_idle.png",
-    "imageTalkHalf": "assets/costumes/dress_talk_half.png",
-    "imageTalkOpen": "assets/costumes/dress_talk_open.png",
+    "image": "assets/costumes/dress_idle.webp",
+    "imageIdle": "assets/costumes/dress_idle.webp",
+    "imageTalkHalf": "assets/costumes/dress_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/dress_talk_open.webp",
     "variants": [
-      "assets/costumes/dress_idle.png",
-      "assets/costumes/variant_wardrobe_white.png"
+      "assets/costumes/dress_idle.webp",
+      "assets/costumes/variant_wardrobe_white.webp"
     ],
     "timeHint": "陽光午後小憩",
     "autoHours": null,
@@ -157,14 +157,14 @@
     "id": "strawhat",
     "name": "向日葵草帽純白夏裝",
     "tag": "🌻 夏日微風郊遊",
-    "image": "assets/costumes/strawhat_idle.png",
-    "imageIdle": "assets/costumes/strawhat_idle.png",
-    "imageTalkHalf": "assets/costumes/strawhat_talk_half.png",
-    "imageTalkOpen": "assets/costumes/strawhat_talk_open.png",
+    "image": "assets/costumes/strawhat_idle.webp",
+    "imageIdle": "assets/costumes/strawhat_idle.webp",
+    "imageTalkHalf": "assets/costumes/strawhat_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/strawhat_talk_open.webp",
     "variants": [
-      "assets/costumes/strawhat_idle.png",
-      "assets/costumes/variant_date_sky.png",
-      "assets/costumes/variant_date_wheat.png"
+      "assets/costumes/strawhat_idle.webp",
+      "assets/costumes/variant_date_sky.webp",
+      "assets/costumes/variant_date_wheat.webp"
     ],
     "timeHint": "週末戶外踏青約會",
     "autoHours": null,
@@ -181,8 +181,8 @@
     "imageTalkOpen": "assets/costumes/variant_work_night.jpg",
     "variants": [
       "assets/costumes/variant_work_night.jpg",
-      "assets/costumes/date_idle.png",
-      "assets/costumes/variant_date_wheat.png"
+      "assets/costumes/date_idle.webp",
+      "assets/costumes/variant_date_wheat.webp"
     ],
     "timeHint": "18:30 - 21:00",
     "autoHours": [18, 21],
@@ -193,13 +193,13 @@
     "id": "evening_gown",
     "name": "星空露台酒紅晚禮服",
     "tag": "🍷 紀念日晚宴",
-    "image": "assets/costumes/evening_gown_idle.png",
-    "imageIdle": "assets/costumes/evening_gown_idle.png",
-    "imageTalkHalf": "assets/costumes/evening_gown_talk_half.png",
-    "imageTalkOpen": "assets/costumes/evening_gown_talk_open.png",
+    "image": "assets/costumes/evening_gown_idle.webp",
+    "imageIdle": "assets/costumes/evening_gown_idle.webp",
+    "imageTalkHalf": "assets/costumes/evening_gown_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/evening_gown_talk_open.webp",
     "variants": [
-      "assets/costumes/evening_gown_idle.png",
-      "assets/costumes/variant_wardrobe_red.png"
+      "assets/costumes/evening_gown_idle.webp",
+      "assets/costumes/variant_wardrobe_red.webp"
     ],
     "timeHint": "特別紀念日與浪漫夜景",
     "autoHours": null,
@@ -210,12 +210,12 @@
     "id": "yukata",
     "name": "夏日祭典花火浴衣",
     "tag": "🎆 花火大會夜遊",
-    "image": "assets/costumes/yukata_idle.png",
-    "imageIdle": "assets/costumes/yukata_idle.png",
-    "imageTalkHalf": "assets/costumes/yukata_talk_half.png",
-    "imageTalkOpen": "assets/costumes/yukata_talk_open.png",
+    "image": "assets/costumes/yukata_idle.webp",
+    "imageIdle": "assets/costumes/yukata_idle.webp",
+    "imageTalkHalf": "assets/costumes/yukata_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/yukata_talk_open.webp",
     "variants": [
-      "assets/costumes/yukata_idle.png"
+      "assets/costumes/yukata_idle.webp"
     ],
     "timeHint": "夏夜河畔祭典",
     "autoHours": null,
@@ -226,12 +226,12 @@
     "id": "rock",
     "name": "搖滾樂團舞台皮衣",
     "tag": "🎸 樂團LIVE舞台",
-    "image": "assets/costumes/rock_idle.png",
-    "imageIdle": "assets/costumes/rock_idle.png",
-    "imageTalkHalf": "assets/costumes/rock_talk_half.png",
-    "imageTalkOpen": "assets/costumes/rock_talk_open.png",
+    "image": "assets/costumes/rock_idle.webp",
+    "imageIdle": "assets/costumes/rock_idle.webp",
+    "imageTalkHalf": "assets/costumes/rock_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/rock_talk_open.webp",
     "variants": [
-      "assets/costumes/rock_idle.png"
+      "assets/costumes/rock_idle.webp"
     ],
     "timeHint": "熱血LIVE演出",
     "autoHours": null,
@@ -242,12 +242,12 @@
     "id": "bath",
     "name": "沐浴溫泉純白浴巾",
     "tag": "🛁 沐浴時光",
-    "image": "assets/costumes/bath_idle.png",
-    "imageIdle": "assets/costumes/bath_idle.png",
-    "imageTalkHalf": "assets/costumes/bath_talk_half.png",
-    "imageTalkOpen": "assets/costumes/bath_talk_open.png",
+    "image": "assets/costumes/bath_idle.webp",
+    "imageIdle": "assets/costumes/bath_idle.webp",
+    "imageTalkHalf": "assets/costumes/bath_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/bath_talk_open.webp",
     "variants": [
-      "assets/costumes/bath_idle.png"
+      "assets/costumes/bath_idle.webp"
     ],
     "timeHint": "21:00 - 22:00",
     "autoHours": [21, 22],
@@ -258,14 +258,14 @@
     "id": "night",
     "name": "溫暖橘色毛衣小憩",
     "tag": "🌙 夜晚放鬆",
-    "image": "assets/costumes/night_idle.png",
-    "imageIdle": "assets/costumes/night_idle.png",
-    "imageTalkHalf": "assets/costumes/night_talk_half.png",
-    "imageTalkOpen": "assets/costumes/night_talk_open.png",
+    "image": "assets/costumes/night_idle.webp",
+    "imageIdle": "assets/costumes/night_idle.webp",
+    "imageTalkHalf": "assets/costumes/night_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/night_talk_open.webp",
     "variants": [
-      "assets/costumes/night_idle.png",
-      "assets/costumes/variant_night_blue.png",
-      "assets/costumes/variant_night_sleep.png"
+      "assets/costumes/night_idle.webp",
+      "assets/costumes/variant_night_blue.webp",
+      "assets/costumes/variant_night_sleep.webp"
     ],
     "timeHint": "22:00 - 23:30",
     "autoHours": [22, 23],
@@ -276,13 +276,13 @@
     "id": "home",
     "name": "晨曦挽髮休閒睡衣",
     "tag": "🌅 居家晨曦",
-    "image": "assets/costumes/home_idle.png",
-    "imageIdle": "assets/costumes/home_idle.png",
-    "imageTalkHalf": "assets/costumes/home_talk_half.png",
-    "imageTalkOpen": "assets/costumes/home_talk_open.png",
+    "image": "assets/costumes/home_idle.webp",
+    "imageIdle": "assets/costumes/home_idle.webp",
+    "imageTalkHalf": "assets/costumes/home_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/home_talk_open.webp",
     "variants": [
-      "assets/costumes/home_idle.png",
-      "assets/costumes/variant_home_curtain.png",
+      "assets/costumes/home_idle.webp",
+      "assets/costumes/variant_home_curtain.webp",
       "assets/costumes/variant_home_rug.jpg"
     ],
     "timeHint": "23:30 - 07:00",
@@ -294,13 +294,13 @@
     "id": "boyfriend_shirt",
     "name": "慵懶男友白襯衫居家",
     "tag": "👚 男友襯衫晨光",
-    "image": "assets/costumes/boyfriend_shirt_idle.png",
-    "imageIdle": "assets/costumes/boyfriend_shirt_idle.png",
-    "imageTalkHalf": "assets/costumes/boyfriend_shirt_talk_half.png",
-    "imageTalkOpen": "assets/costumes/boyfriend_shirt_talk_open.png",
+    "image": "assets/costumes/boyfriend_shirt_idle.webp",
+    "imageIdle": "assets/costumes/boyfriend_shirt_idle.webp",
+    "imageTalkHalf": "assets/costumes/boyfriend_shirt_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/boyfriend_shirt_talk_open.webp",
     "variants": [
-      "assets/costumes/boyfriend_shirt_idle.png",
-      "assets/costumes/variant_home_curtain.png"
+      "assets/costumes/boyfriend_shirt_idle.webp",
+      "assets/costumes/variant_home_curtain.webp"
     ],
     "timeHint": "週末早晨與親密居家",
     "autoHours": null,
@@ -311,12 +311,12 @@
     "id": "beach",
     "name": "棕櫚海灘黑色泳裝",
     "tag": "🏖️ 蔚藍海灘",
-    "image": "assets/costumes/beach_idle.png",
-    "imageIdle": "assets/costumes/beach_idle.png",
-    "imageTalkHalf": "assets/costumes/beach_talk_half.png",
-    "imageTalkOpen": "assets/costumes/beach_talk_open.png",
+    "image": "assets/costumes/beach_idle.webp",
+    "imageIdle": "assets/costumes/beach_idle.webp",
+    "imageTalkHalf": "assets/costumes/beach_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/beach_talk_open.webp",
     "variants": [
-      "assets/costumes/beach_idle.png"
+      "assets/costumes/beach_idle.webp"
     ],
     "timeHint": "週末海邊休閒",
     "autoHours": null,
@@ -327,13 +327,13 @@
     "id": "cosplay",
     "name": "俏皮黑色貓娘裝",
     "tag": "🐾 角色扮演",
-    "image": "assets/costumes/cosplay_idle.png",
-    "imageIdle": "assets/costumes/cosplay_idle.png",
-    "imageTalkHalf": "assets/costumes/cosplay_talk_half.png",
-    "imageTalkOpen": "assets/costumes/cosplay_talk_open.png",
+    "image": "assets/costumes/cosplay_idle.webp",
+    "imageIdle": "assets/costumes/cosplay_idle.webp",
+    "imageTalkHalf": "assets/costumes/cosplay_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/cosplay_talk_open.webp",
     "variants": [
-      "assets/costumes/cosplay_idle.png",
-      "assets/costumes/variant_cosplay_xmas.png"
+      "assets/costumes/cosplay_idle.webp",
+      "assets/costumes/variant_cosplay_xmas.webp"
     ],
     "timeHint": "派對與特別時光",
     "autoHours": null,
@@ -344,14 +344,14 @@
     "id": "maid_witch",
     "name": "古典女僕與小魔女裝",
     "tag": "🧹 驚喜角色扮演",
-    "image": "assets/costumes/maid_witch_idle.png",
-    "imageIdle": "assets/costumes/maid_witch_idle.png",
-    "imageTalkHalf": "assets/costumes/maid_witch_talk_half.png",
-    "imageTalkOpen": "assets/costumes/maid_witch_talk_open.png",
+    "image": "assets/costumes/maid_witch_idle.webp",
+    "imageIdle": "assets/costumes/maid_witch_idle.webp",
+    "imageTalkHalf": "assets/costumes/maid_witch_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/maid_witch_talk_open.webp",
     "variants": [
-      "assets/costumes/maid_witch_idle.png",
-      "assets/costumes/variant_cosplay_maid.png",
-      "assets/costumes/variant_cosplay_xmas.png"
+      "assets/costumes/maid_witch_idle.webp",
+      "assets/costumes/variant_cosplay_maid.webp",
+      "assets/costumes/variant_cosplay_xmas.webp"
     ],
     "timeHint": "驚喜派對與專屬寵愛",
     "autoHours": null,
@@ -362,13 +362,13 @@
     "id": "bunny",
     "name": "微醺純白俏皮兔女郎",
     "tag": "🐰 專屬祕密派對",
-    "image": "assets/costumes/bunny_idle.png",
-    "imageIdle": "assets/costumes/bunny_idle.png",
-    "imageTalkHalf": "assets/costumes/bunny_talk_half.png",
-    "imageTalkOpen": "assets/costumes/bunny_talk_open.png",
+    "image": "assets/costumes/bunny_idle.webp",
+    "imageIdle": "assets/costumes/bunny_idle.webp",
+    "imageTalkHalf": "assets/costumes/bunny_talk_half.webp",
+    "imageTalkOpen": "assets/costumes/bunny_talk_open.webp",
     "variants": [
-      "assets/costumes/bunny_idle.png",
-      "assets/costumes/variant_cosplay_bunny2.png"
+      "assets/costumes/bunny_idle.webp",
+      "assets/costumes/variant_cosplay_bunny2.webp"
     ],
     "timeHint": "深夜微醺時刻",
     "autoHours": null,
