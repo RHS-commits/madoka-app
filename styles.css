@@ -2463,3 +2463,383 @@ html:not(.electron-env) .app-container {
     padding: 6px 10px;
   }
 }
+
+/* ==========================================================================
+   MIDNIGHT ROMANCE VISUAL NOVEL THEME (Codex Integration v20)
+   ========================================================================== */
+:root {
+  --vn-canvas: #0D0F1A;
+  --vn-ambient: #292439;
+  --vn-glass: rgba(13, 15, 26, 0.88);
+  --vn-drawer: #181A28;
+  --vn-border: #393549;
+  --vn-text: #F4EEE9;
+  --vn-muted: #BEB8C7;
+  --vn-rose: #E5A7B3;
+  --vn-gold: #D3B58C;
+  --vn-error: #FFB2B5;
+  --vn-serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --vn-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, sans-serif;
+}
+
+html:not(.electron-env),
+html:not(.electron-env) body {
+  background: radial-gradient(circle at 50% 34%, var(--vn-ambient) 0%, var(--vn-canvas) 72%) !important;
+  color: var(--vn-text);
+  font-family: var(--vn-sans);
+}
+
+html:not(.electron-env) .app-container {
+  max-width: 920px;
+  margin: 0 auto;
+  height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  gap: 6px;
+}
+
+/* 1. 頂部極簡狀態與 SVG 導覽列 */
+.top-controls {
+  order: 1;
+  width: 100%;
+  max-width: 760px;
+  background: rgba(13, 15, 26, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--vn-border);
+  border-radius: 12px;
+  padding: 5px 12px;
+  opacity: 0.96;
+}
+
+.app-title {
+  font-family: var(--vn-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--vn-text);
+}
+
+.vn-clock {
+  font-size: 12px;
+  color: var(--vn-muted);
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+}
+
+.drag-icon {
+  color: var(--vn-rose);
+  display: inline-flex;
+  align-items: center;
+}
+
+.ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--vn-muted);
+}
+
+.ctrl-btn:hover {
+  background: rgba(229, 167, 179, 0.14);
+  color: var(--vn-rose);
+}
+
+/* 2. 中央視覺焦點：人物立繪 + 午夜邊緣羽化融合 */
+.character-wrapper {
+  order: 2;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+
+.character-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 6% 15% 12%;
+  background: radial-gradient(circle at 50% 42%, rgba(211, 181, 140, 0.12) 0%, rgba(41, 36, 57, 0.55) 45%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.character-avatar {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-height: 100%;
+  width: min(420px, 92vw);
+}
+
+.avatar-layer {
+  filter: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* 3. 底部電影字幕式日文襯線對話框 */
+.speech-bubble {
+  order: 3;
+  width: 100%;
+  max-width: 760px;
+  background: var(--vn-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--vn-text);
+  border: 1px solid var(--vn-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  padding: 12px 16px;
+  margin-top: 0;
+  margin-bottom: 2px;
+  max-height: none;
+}
+
+.speaker-name {
+  color: var(--vn-rose) !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.affection-pill-badge,
+.couple-mode-pill-badge,
+.costume-tag-badge {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--vn-border) !important;
+  color: var(--vn-muted) !important;
+  font-size: 11px !important;
+  padding: 2px 8px !important;
+  border-radius: 9999px !important;
+}
+
+.affection-pill-badge {
+  color: var(--vn-gold) !important;
+  border-color: rgba(211, 181, 140, 0.35) !important;
+}
+
+.vn-affection-track {
+  display: inline-block;
+  width: 46px;
+  height: 2px;
+  background: rgba(211, 181, 140, 0.22);
+  border-radius: 9999px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.vn-affection-fill {
+  display: block;
+  height: 100%;
+  width: 35%;
+  background: var(--vn-gold);
+  transition: width 0.3s ease;
+}
+
+.speaking-indicator {
+  color: var(--vn-rose) !important;
+  background: rgba(229, 167, 179, 0.14) !important;
+  border: 1px solid rgba(229, 167, 179, 0.35) !important;
+  font-size: 11px !important;
+  padding: 2px 8px !important;
+  border-radius: 9999px !important;
+}
+
+.bubble-text {
+  font-family: var(--vn-serif);
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--vn-text);
+  max-height: 128px;
+  overflow-y: auto;
+}
+
+.bubble-text .sub-zh {
+  font-family: var(--vn-sans);
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vn-muted);
+}
+
+/* 4. 底部互動操作列與輸入框 */
+.interaction-dock {
+  order: 4;
+  width: 100%;
+  max-width: 760px;
+  gap: 8px;
+}
+
+.action-chip {
+  background: rgba(24, 26, 40, 0.78);
+  border: 1px solid var(--vn-border);
+  color: var(--vn-text);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+}
+
+.action-chip:hover {
+  border-color: var(--vn-rose);
+  color: var(--vn-rose);
+  background: rgba(229, 167, 179, 0.12);
+}
+
+.action-chip-toggle {
+  color: var(--vn-gold);
+  border-color: rgba(211, 181, 140, 0.35);
+}
+
+.input-bar {
+  height: 46px;
+  background: var(--vn-glass);
+  border: 1px solid var(--vn-border);
+  border-radius: 12px;
+  padding: 4px 6px 4px 10px;
+}
+
+.input-bar:focus-within {
+  border-color: var(--vn-rose);
+}
+
+.input-bar input {
+  color: var(--vn-text);
+}
+
+.input-bar input::placeholder {
+  color: var(--vn-muted);
+}
+
+.camera-input-btn {
+  color: var(--vn-muted);
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.camera-input-btn:hover {
+  color: var(--vn-rose);
+  background: rgba(229, 167, 179, 0.12);
+}
+
+.send-btn {
+  background: var(--vn-rose);
+  color: #16141E;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+}
+
+.send-btn:hover {
+  background: #f0bcc6;
+}
+
+/* 5. 統一彈窗：桌機右側 400px 側欄 / 平板與手機 Bottom Sheet */
+.modal-overlay {
+  transition: opacity 0.18s ease;
+}
+
+.modal-content {
+  background: var(--vn-drawer);
+  border: 1px solid var(--vn-border);
+  color: var(--vn-text);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--vn-border);
+}
+
+.track-item,
+.costume-card,
+.todo-row {
+  border-bottom: 1px solid var(--vn-border);
+}
+
+.track-item.active,
+.costume-card.active {
+  background: rgba(229, 167, 179, 0.12);
+}
+
+/* 衣櫥真實縮圖預覽 */
+.costume-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.costume-thumb {
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+  border: 1px solid var(--vn-border);
+  flex-shrink: 0;
+  background: var(--vn-canvas);
+}
+
+.costume-info {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  html:not(.electron-env) .modal-overlay {
+    padding: 0;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+  html:not(.electron-env) .modal-overlay .modal-content {
+    width: 400px !important;
+    max-width: 400px !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0;
+    border-top: none;
+    border-bottom: none;
+    border-right: none;
+    border-left: 1px solid var(--vn-border);
+  }
+}
+
+@media (max-width: 1023px) {
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .modal-content {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    max-height: 82dvh !important;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .bubble-text {
+    font-size: 15.5px;
+    max-height: 112px;
+  }
+  .vn-affection-track {
+    display: none;
+  }
+  .ctrl-btn {
+    width: 34px;
+    height: 34px;
+  }
+}

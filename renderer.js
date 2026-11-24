@@ -2419,6 +2419,25 @@ window.addEventListener('DOMContentLoaded', async () => {
   applyCostume(initialCostumeId, false, { isAutoTime: isAutoTimeInit });
 
   // 3. 綁定核心互動事件（非首屏彈窗內容延遲至開啟時才渲染 DOM）
+  const updateVnClock = () => {
+    const clockEl = document.getElementById('vn-clock');
+    if (!clockEl) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    clockEl.textContent = `${hh}:${mm}`;
+    clockEl.setAttribute('datetime', `${hh}:${mm}`);
+  };
+  updateVnClock();
+  setInterval(updateVnClock, 15000);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m => m.classList.add('hidden'));
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+    }
+  });
   setupEventListeners();
   setupMemoryAndPovListeners();
   setupAssistantAndCareListeners();
@@ -2616,7 +2635,9 @@ function setupWardrobeUI() {
     card.className = `costume-card ${currentConfig.currentCostume === c.id ? 'active' : ''}`;
     card.dataset.id = c.id;
     const varCount = (c.variants && c.variants.length > 1) ? ` <span style="color:#ff85a2;font-size:10px;">(${c.variants.length}款)</span>` : '';
+    const thumbSrc = c.imageIdle || c.image;
     card.innerHTML = `
+      <img class="costume-thumb" src="${thumbSrc}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
       <div class="costume-info">
         <span class="costume-title">${c.name}${varCount}</span>
         <span class="costume-hint">推薦：${c.timeHint}</span>
@@ -4109,6 +4130,7 @@ function updateMemoryAndAffectionUI(state) {
   const stageDesc = document.getElementById('mem-stage-desc');
   const scoreNum = document.getElementById('mem-score-num');
   const progressFill = document.getElementById('mem-progress-fill');
+  const vnAffectionFill = document.getElementById('vn-affection-fill');
   const statDays = document.getElementById('mem-stat-days');
   const statStreak = document.getElementById('mem-stat-streak');
   const statChats = document.getElementById('mem-stat-chats');
@@ -4117,7 +4139,9 @@ function updateMemoryAndAffectionUI(state) {
   if (stageBadge) stageBadge.textContent = `${lv.badge || `Lv.${lv.level} ${lv.titleZh}`} (${lv.titleJa || ''})`;
   if (stageDesc) stageDesc.textContent = lv.descZh || '';
   if (scoreNum) scoreNum.textContent = state.affectionScore;
-  if (progressFill) progressFill.style.width = `${lv.progressPercent !== undefined ? lv.progressPercent : 35}%`;
+  const pct = lv.progressPercent !== undefined ? lv.progressPercent : 35;
+  if (progressFill) progressFill.style.width = `${pct}%`;
+  if (vnAffectionFill) vnAffectionFill.style.width = `${pct}%`;
   if (statDays) statDays.textContent = `📅 相伴第 ${state.daysTogether || 1} 天`;
   if (statStreak) statStreak.textContent = `🔥 連續 ${state.streakDays || 1} 天`;
   if (statChats) statChats.textContent = `💬 對話 ${state.totalChats || 0} 次`;
