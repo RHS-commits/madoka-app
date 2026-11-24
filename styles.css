@@ -2831,15 +2831,29 @@ html:not(.electron-env) .app-container {
 }
 
 @media (max-width: 640px) {
+  .top-controls {
+    padding: 5px 8px;
+  }
+  .action-buttons {
+    gap: 1px;
+  }
+  .ctrl-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .ctrl-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+  .bubble-header {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
   .bubble-text {
     font-size: 15.5px;
-    max-height: 112px;
+    max-height: 132px;
   }
   .vn-affection-track {
     display: none;
-  }
-  .ctrl-btn {
-    width: 34px;
-    height: 34px;
   }
 }
