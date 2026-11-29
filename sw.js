@@ -1,5 +1,5 @@
-// sw.js - 鮎川まどか 手機APP / PWA 雲端與離線獨立運作快取引擎 (v21)
-const CACHE_NAME = 'madoka-pwa-v21';
+// sw.js - 鮎川まどか 手機APP / PWA 雲端與離線獨立運作快取引擎 (v22)
+const CACHE_NAME = 'madoka-pwa-v22c';
 
 // 核心 Shell 資源 (極速安裝，體積小於 1.5MB，秒級完成安裝，避免背景佔用手機頻寬)
 const PRECACHE_ASSETS = [
@@ -48,9 +48,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. 音訊檔案 (.mp3/.wav/assets/audio)：全面放行！交由瀏覽器原生 HTTP 206 Partial Content (Range) 串流
-  // 徹底避免 Service Worker 快取截斷大型 OST (5~8MB) 導致 Safari / Chrome 靜音或卡頓問題
-  if (/\.(mp3|wav|ogg|m4a)$/i.test(reqUrl.pathname) || reqUrl.pathname.includes('/assets/audio/')) {
+  // 2. 音訊與動態影片檔案 (.mp3/.wav/.mp4/assets/audio/assets/videos)：全面放行！交由瀏覽器原生 HTTP 206 Partial Content (Range) 串流
+  // 徹底避免 Service Worker 快取截斷大型 OST 或影片導致 Safari / Chrome 靜音或卡頓問題
+  if (/\.(mp3|wav|ogg|m4a|mp4|webm|mov)$/i.test(reqUrl.pathname) || reqUrl.pathname.includes('/assets/audio/') || reqUrl.pathname.includes('/assets/videos/')) {
     return;
   }
 

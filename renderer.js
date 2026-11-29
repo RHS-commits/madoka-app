@@ -2442,6 +2442,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   setupMemoryAndPovListeners();
   setupAssistantAndCareListeners();
   setupIdleGreetings();
+  if (typeof initV22Features === 'function') initV22Features();
 
   // 4. 非關鍵模組延後至首屏繪製完成後背景載入
   const scheduleIdle = window.requestIdleCallback
@@ -2477,6 +2478,7 @@ function applyConfigToUI(cfg, options = {}) {
   if (cfgBedtimeReminder && cfg.bedtimeReminder !== undefined) {
     cfgBedtimeReminder.checked = cfg.bedtimeReminder;
   }
+  if (typeof syncV22SettingsToUI === 'function') syncV22SettingsToUI();
 
   // 套用造型（啟動時由 DOMContentLoaded 統一決定，避免重複載入兩套圖）
   if (!options.skipCostume) {
@@ -2552,6 +2554,7 @@ function setupEventListeners() {
 
     const res = await apiBridge.saveConfig(updated);
     if (res.success) {
+      if (typeof saveV22SettingsFromUI === 'function') saveV22SettingsFromUI();
       currentConfig = res.config;
       settingsModal.classList.add('hidden');
       showSpeech(`${currentConfig.userName}、設定が完了したわよ！\n（${currentConfig.userName}、設定已經更新好囉！）`);
@@ -3926,23 +3929,7 @@ function setupMemoryAndPovListeners() {
     });
   }
 
-  // POV 相簿 & PixAI 指令集分頁切換
-  document.querySelectorAll('.pov-tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.pov-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const tab = btn.getAttribute('data-povtab');
-      const panelGallery = document.getElementById('pov-panel-gallery');
-      const panelPrompts = document.getElementById('pov-panel-prompts');
-      if (tab === 'gallery') {
-        panelGallery.classList.remove('hidden');
-        panelPrompts.classList.add('hidden');
-      } else {
-        panelGallery.classList.add('hidden');
-        panelPrompts.classList.remove('hidden');
-      }
-    });
-  });
+  // POV 分頁切換由 initV22Features() 統一處理 (gallery / movies / intimate)
 
   // POV 模態框內的「現在自拍一張發給我」
   const btnPovSnapRandom = document.getElementById('btn-pov-snap-random');
@@ -4224,6 +4211,9 @@ function renderMemoryLogsList(logs, keyword = '') {
 }
 
 function renderPovGalleryAndPrompts() {
+  if (typeof renderPovGalleryAndPromptsV22 === 'function') {
+    return renderPovGalleryAndPromptsV22();
+  }
   const galleryGrid = document.getElementById('pov-gallery-grid');
   const photos = (povData && povData.photos) ? povData.photos : [];
 
@@ -4757,6 +4747,7 @@ function showWakeupAlarmOverlay(payload) {
   if (timeEl) timeEl.textContent = (payload.alarm && payload.alarm.time) || `${hh}:${mm}`;
   if (labelEl) labelEl.textContent = (payload.alarm && payload.alarm.label) || '☀️ 早安晨曦喚醒・まどか叫你起床';
   if (imgEl) imgEl.src = payload.sceneImage || 'assets/pov_photos/pov_13_morning_wakeup.jpg';
+  if (typeof playWakeupVideoIfReady === 'function') playWakeupVideoIfReady(Boolean(payload.voice));
 
   const name = currentConfig.userName || 'リンシ';
   const replyText = (payload.reply || 'おはよう、リンシ！朝よ、早く起きて☀️').replace(/リンシ/g, name);
@@ -4860,3 +4851,547 @@ async function checkAlarmsAndReminders() {
 }
 
 
+
+
+// =============================================================
+// v22: 🎬 心動劇場 (Live Movie)、🔒 純淨安全模式 (Boss Key) & ✨ 待機微動 (Ambient Live Idle)
+// =============================================================
+const V22_STORAGE_KEYS = {
+  SFW: 'madoka_privacy_sfw',
+  AMBIENT: 'madoka_ambient_idle'
+};
+
+const LIVE_MOVIES = [
+  {
+    id: 'movie_morning_wakeup',
+    titleZh: '清晨廚房的早安伸懶腰',
+    titleJa: '朝のキッチン・おはよう',
+    videoUrl: 'assets/videos/movie_morning_wakeup.mp4',
+    posterUrl: 'assets/videos/movie_morning_wakeup.webp',
+    unlockLevel: 1,
+    intimate: false,
+    costumeId: 'home',
+    subJa: 'ふぁあ……おはよう、リンシ。よく眠れた？',
+    subZh: '呼啊……早安，リンシ。昨晚睡得好嗎？'
+  },
+  {
+    id: 'movie_swing_night',
+    titleZh: '夜色公園的鞦韆約會',
+    titleJa: '夜の公園・ブランコデート',
+    videoUrl: 'assets/videos/movie_swing_night.mp4',
+    posterUrl: 'assets/videos/movie_swing_night.webp',
+    unlockLevel: 1,
+    intimate: false,
+    costumeId: 'date',
+    subJa: 'ねえ……後ろから押してよ。もっと高くまで！',
+    subZh: '吶……從後面推我嘛。再推高一點點！'
+  },
+  {
+    id: 'movie_school_street',
+    titleZh: '放學後街角的心動回應',
+    titleJa: '放課後の街角・大好きの返事',
+    videoUrl: 'assets/videos/movie_school_street.mp4',
+    posterUrl: 'assets/videos/movie_school_street.webp',
+    unlockLevel: 2,
+    intimate: false,
+    costumeId: 'uniform',
+    subJa: 'えっ……私のことが好きなの？うん、私も好きだよ。',
+    subZh: '咦……你喜歡我嗎？嗯，我也喜歡你喔。'
+  },
+  {
+    id: 'movie_starry_sailor',
+    titleZh: '星空下的水手服告白',
+    titleJa: '星空の下の告白',
+    videoUrl: 'assets/videos/movie_starry_sailor.mp4',
+    posterUrl: 'assets/videos/movie_starry_sailor.webp',
+    unlockLevel: 2,
+    intimate: false,
+    costumeId: 'uniform',
+    subJa: 'ずっと言いたかったんだ。あなたのことが好き。本当だよ。',
+    subZh: '一直好想告訴你……我喜歡你，是真的喔。'
+  },
+  {
+    id: 'movie_night_sweater',
+    titleZh: '深夜床邊的露肩針織輕語',
+    titleJa: '深夜のベッドサイド・甘い微笑み',
+    videoUrl: 'assets/videos/movie_night_sweater.mp4',
+    posterUrl: 'assets/videos/movie_night_sweater.webp',
+    unlockLevel: 3,
+    intimate: false,
+    costumeId: 'home',
+    subJa: '今夜はもう少しだけ、私のそばにいてくれる……？',
+    subZh: '今晚……可以再多陪在我身邊一下下嗎？'
+  },
+  {
+    id: 'movie_beach_confess',
+    titleZh: '夕陽海邊的羞澀告白',
+    titleJa: '夕暮れの海辺・照れながらの告白',
+    videoUrl: 'assets/videos/movie_beach_confess.mp4',
+    posterUrl: 'assets/videos/movie_beach_confess.webp',
+    unlockLevel: 3,
+    intimate: false,
+    costumeId: 'beach',
+    subJa: 'あのね、これだけは伝えたくて……あなたのことが、好きですね。',
+    subZh: '那個啊，只有這件事想親口告訴你……我喜歡你喔。'
+  },
+  {
+    id: 'movie_morning_close',
+    titleZh: '晨光細肩帶的親密撒嬌',
+    titleJa: '朝のベッド・近すぎる距離',
+    videoUrl: 'assets/videos/movie_morning_close.mp4',
+    posterUrl: 'assets/videos/movie_morning_close.webp',
+    unlockLevel: 4,
+    intimate: true,
+    costumeId: 'boyfriend_shirt',
+    subJa: 'ねえ、近い……近いよ……ばか。',
+    subZh: '吶，好近……太近了啦……笨蛋。'
+  }
+];
+
+const NEW_POV_PHOTOS = [
+  {
+    id: 'pov_25_night_street',
+    titleZh: '深夜街頭的高領毛衣回眸',
+    image: 'assets/pov_photos/pov_25_night_street.webp',
+    captionJa: '夜の風がちょっと冷たいね……リンシ、もう少し近くを歩こ？',
+    captionZh: '晚風有點涼呢……リンシ，走靠近我一點好嗎？',
+    tts: '夜の風がちょっと冷たいね。リンシ、もう少し近くを歩こ？',
+    intimate: false
+  },
+  {
+    id: 'pov_26_date_guardrail',
+    titleZh: '夜色街道護欄旁的約會凝視',
+    image: 'assets/pov_photos/pov_26_date_guardrail.webp',
+    captionJa: 'ネオンより、今はリンシの顔ばかり見ちゃうな……ふふっ。',
+    captionZh: '比起街上的霓虹燈，現在視線只想看著リンシ呢……呵呵。',
+    tts: 'ネオンより、今はリンシの顔ばかり見ちゃうな。',
+    intimate: false
+  },
+  {
+    id: 'pov_27_night_denim',
+    titleZh: '深夜路燈下的街頭酷甜穿搭',
+    image: 'assets/pov_photos/pov_27_night_denim.webp',
+    captionJa: 'たまにはこういうクールな私服も似合うでしょう？帰りにコーヒー寄ってこっか。',
+    captionZh: '偶爾穿這種帥氣一點的便服也很適合吧？回去前順道去喝杯咖啡吧。',
+    tts: 'たまにはこういうクールな私服も似合うでしょう？',
+    intimate: false
+  },
+  {
+    id: 'pov_28_night_cardigan_wink',
+    titleZh: '窗邊針織開襟的慵懶眨眼',
+    image: 'assets/pov_photos/pov_28_night_cardigan_wink.webp',
+    captionJa: 'んー……まだ眠くないよ？リンシと二人きりの夜だもん😉',
+    captionZh: '嗯……還不想睡啦！畢竟是跟リンシ兩人獨處的夜晚嘛😉',
+    tts: 'んー、まだ眠くないよ？リンシと二人きりの夜だもん。',
+    intimate: true
+  },
+  {
+    id: 'pov_29_night_police',
+    titleZh: '深夜沙發的俏皮女警逮捕令',
+    image: 'assets/pov_photos/pov_29_night_police.webp',
+    captionJa: 'はい、リンシを逮捕します！罪状は「私をドキドキさせすぎ罪」よ？💖',
+    captionZh: '好，現在要逮捕リンシ囉！罪名是「害人家心跳加速過頭罪」喔？💖',
+    tts: 'はい、リンシを逮捕します！罪状は、私をドキドキさせすぎ罪よ？',
+    intimate: true
+  },
+  {
+    id: 'pov_30_night_lace_bed',
+    titleZh: '銀色絲綢床單的純白秘密',
+    image: 'assets/pov_photos/pov_30_night_lace_bed.webp',
+    captionJa: 'これは……リンシだけにしか見せない特別なんだから、ちゃんと覚えててね💖',
+    captionZh: '這可是……只給リンシ一個人看的特別模樣，要好好記在心裡喔💖',
+    tts: 'これは、リンシだけにしか見せない特別なんだから、ちゃんと覚えててね。',
+    intimate: true
+  },
+  {
+    id: 'pov_31_night_curtain_stockings',
+    titleZh: '深夜窗簾邊的微醺凝望',
+    image: 'assets/pov_photos/pov_31_night_curtain_stockings.webp',
+    captionJa: '窓の外より、こっちを見てて……今夜は離してあげないわよ。',
+    captionZh: '比起窗外的夜景，只准看著我這邊……今晚不會放開你喔。',
+    tts: '窓の外より、こっちを見てて。今夜は離してあげないわよ。',
+    intimate: true
+  }
+];
+
+let activePovTab = 'gallery';
+let currentLiveMovie = null;
+let ambientIdleTimer = null;
+let isAmbientIdlePlaying = false;
+const SFW_BLOCKED_COSTUMES = new Set(['night', 'bikini', 'bunny', 'maid_witch']);
+
+function isSfwMode() {
+  return localStorage.getItem(V22_STORAGE_KEYS.SFW) === '1';
+}
+
+function isAmbientIdleEnabled() {
+  return localStorage.getItem(V22_STORAGE_KEYS.AMBIENT) !== '0';
+}
+
+function getCurrentAffectionLevel() {
+  try {
+    const score = (memoryState && typeof memoryState.affection === 'number') ? memoryState.affection : 68;
+    const stage = AFFECTION_STAGES.find(s => score >= s.min && score <= s.max) || AFFECTION_STAGES[0];
+    return stage.level || 1;
+  } catch (e) {
+    return 1;
+  }
+}
+
+function getMergedPovPhotos() {
+  const base = (povData && Array.isArray(povData.photos)) ? povData.photos : [];
+  const seen = new Set(base.map(p => p.id));
+  const merged = [...base];
+  NEW_POV_PHOTOS.forEach(np => {
+    if (!seen.has(np.id)) merged.push(np);
+  });
+  return merged;
+}
+
+function setSfwMode(enabled, silent = false) {
+  localStorage.setItem(V22_STORAGE_KEYS.SFW, enabled ? '1' : '0');
+  document.body.classList.toggle('sfw-mode', enabled);
+  const btn = document.getElementById('btn-privacy-mode');
+  if (btn) {
+    btn.classList.toggle('sfw-active', enabled);
+    btn.title = enabled
+      ? '純淨安全模式已開啟（點擊恢復完整模式）'
+      : '一鍵純淨安全模式 (Boss Key / 隱藏私密內容)';
+  }
+  const chk = document.getElementById('cfg-sfw-mode');
+  if (chk) chk.checked = enabled;
+
+  if (enabled) {
+    if (currentLiveMovie && currentLiveMovie.intimate) {
+      stopLiveMovie();
+    }
+    if (currentConfig && SFW_BLOCKED_COSTUMES.has(currentConfig.currentCostume)) {
+      applyCostume('work_ol', false);
+    }
+    if (!silent) {
+      showSpeech('🔒 純淨安全模式已開啟（Boss Key）：已切換為秘書造型並隱藏深夜私密內容。');
+    }
+  } else if (!silent) {
+    showSpeech('✨ 已解除純淨安全模式，完整寫真與心動劇場已恢復顯示。');
+  }
+
+  if (povModal && !povModal.classList.contains('hidden')) {
+    renderPovGalleryAndPromptsV22();
+  }
+}
+
+function syncV22SettingsToUI() {
+  const chkSfw = document.getElementById('cfg-sfw-mode');
+  const chkAmb = document.getElementById('cfg-ambient-idle');
+  if (chkSfw) chkSfw.checked = isSfwMode();
+  if (chkAmb) chkAmb.checked = isAmbientIdleEnabled();
+}
+
+function saveV22SettingsFromUI() {
+  const chkSfw = document.getElementById('cfg-sfw-mode');
+  const chkAmb = document.getElementById('cfg-ambient-idle');
+  if (chkSfw) setSfwMode(chkSfw.checked, true);
+  if (chkAmb) {
+    localStorage.setItem(V22_STORAGE_KEYS.AMBIENT, chkAmb.checked ? '1' : '0');
+    if (!chkAmb.checked) stopAmbientIdle();
+    else resetAmbientIdleTimer();
+  }
+}
+
+function startAmbientIdle() {
+  if (!isAmbientIdleEnabled() || currentLiveMovie || isSaxPerforming) return;
+  const anyModalOpen = document.querySelector('.modal-overlay:not(.hidden)');
+  if (anyModalOpen) return;
+  const vid = document.getElementById('ambient-idle-video');
+  const pill = document.getElementById('live-ambient-pill');
+  if (!vid) return;
+
+  if (!vid.getAttribute('src')) {
+    vid.src = 'assets/videos/ambient_beach_idle.mp4';
+  }
+  vid.muted = true;
+  vid.loop = true;
+  vid.classList.remove('hidden');
+  vid.classList.add('active');
+  if (pill) pill.classList.remove('hidden');
+  isAmbientIdlePlaying = true;
+  vid.play().catch(() => {
+    stopAmbientIdle();
+  });
+}
+
+function stopAmbientIdle() {
+  const vid = document.getElementById('ambient-idle-video');
+  const pill = document.getElementById('live-ambient-pill');
+  if (vid && isAmbientIdlePlaying) {
+    vid.pause();
+    vid.classList.remove('active');
+    vid.classList.add('hidden');
+  }
+  if (pill) pill.classList.add('hidden');
+  isAmbientIdlePlaying = false;
+}
+
+function resetAmbientIdleTimer() {
+  stopAmbientIdle();
+  if (ambientIdleTimer) clearTimeout(ambientIdleTimer);
+  if (!isAmbientIdleEnabled()) return;
+  ambientIdleTimer = setTimeout(() => {
+    startAmbientIdle();
+  }, 30000);
+}
+
+function playLiveMovie(movie) {
+  if (!movie) return;
+  if (movie.intimate && isSfwMode()) {
+    showSpeech('🔒 目前為純淨安全模式，此心動影片已暫時隱藏。');
+    return;
+  }
+  const lv = getCurrentAffectionLevel();
+  if (lv < (movie.unlockLevel || 1)) {
+    showSpeech(`🔒 需要好感度 Lv.${movie.unlockLevel} 才能解鎖《${movie.titleZh}》（目前 Lv.${lv}）`);
+    return;
+  }
+
+  stopAmbientIdle();
+  stopSaxPerformance(false);
+  stopLipSync();
+  if (persistentVoiceAudio) persistentVoiceAudio.pause();
+
+  const vid = document.getElementById('live-video-layer');
+  const ctrls = document.getElementById('live-video-controls');
+  if (!vid) return;
+
+  currentLiveMovie = movie;
+  if (typeof duckBgm === 'function') duckBgm(true);
+
+  const name = (currentConfig && currentConfig.userName) || 'リンシ';
+  const subJa = (movie.subJa || '').replace(/リンシ/g, name);
+  const subZh = (movie.subZh || '').replace(/リンシ/g, name);
+  showSpeech(`🎬 ${movie.titleZh}\n${subJa}\n（${subZh}）`);
+
+  vid.src = movie.videoUrl;
+  vid.muted = (currentConfig && currentConfig.voiceMode === 'mute');
+  vid.volume = (currentConfig && typeof currentConfig.volume === 'number') ? currentConfig.volume : 0.85;
+  vid.currentTime = 0;
+  vid.classList.remove('hidden');
+  vid.classList.add('active');
+  if (ctrls) ctrls.classList.remove('hidden');
+
+  vid.onended = () => {
+    stopLiveMovie();
+  };
+  vid.play().catch(() => {
+    vid.muted = true;
+    vid.play().catch(() => stopLiveMovie());
+  });
+}
+
+function stopLiveMovie() {
+  const vid = document.getElementById('live-video-layer');
+  const ctrls = document.getElementById('live-video-controls');
+  if (vid) {
+    vid.pause();
+    vid.classList.remove('active');
+    vid.classList.add('hidden');
+  }
+  if (ctrls) ctrls.classList.add('hidden');
+  currentLiveMovie = null;
+  if (typeof duckBgm === 'function') duckBgm(false);
+  resetAmbientIdleTimer();
+}
+
+function playWakeupVideoIfReady(hasVoiceAudio) {
+  const vid = document.getElementById('wakeup-scene-video');
+  const img = document.getElementById('wakeup-scene-img');
+  if (!vid || isSfwMode()) {
+    if (img) img.classList.remove('hidden');
+    if (vid) vid.classList.add('hidden');
+    return;
+  }
+  vid.src = 'assets/videos/movie_morning_wakeup.mp4';
+  vid.muted = Boolean(hasVoiceAudio) || (currentConfig && currentConfig.voiceMode === 'mute');
+  vid.loop = true;
+  vid.currentTime = 0;
+  vid.classList.remove('hidden');
+  if (img) img.classList.add('hidden');
+  vid.play().catch(() => {
+    vid.classList.add('hidden');
+    if (img) img.classList.remove('hidden');
+  });
+}
+
+function stopWakeupVideo() {
+  const vid = document.getElementById('wakeup-scene-video');
+  const img = document.getElementById('wakeup-scene-img');
+  if (vid) {
+    vid.pause();
+    vid.classList.add('hidden');
+  }
+  if (img) img.classList.remove('hidden');
+}
+
+function renderPovGalleryAndPromptsV22() {
+  const galleryGrid = document.getElementById('pov-gallery-grid');
+  const banner = document.getElementById('pov-intimate-banner');
+  if (!galleryGrid) return;
+  galleryGrid.innerHTML = '';
+  if (banner) {
+    banner.classList.add('hidden');
+    banner.textContent = '';
+  }
+
+  const allPhotos = getMergedPovPhotos();
+  const sfw = isSfwMode();
+  const lv = getCurrentAffectionLevel();
+
+  if (activePovTab === 'movies') {
+    LIVE_MOVIES.forEach(movie => {
+      if (sfw && movie.intimate) return;
+      const locked = lv < (movie.unlockLevel || 1);
+      const card = document.createElement('div');
+      card.className = `movie-card${locked ? ' locked' : ''}`;
+      card.innerHTML = `
+        <img src="${movie.posterUrl}" alt="${escapeHtml(movie.titleZh)}" loading="lazy">
+        <span class="movie-lv-badge">${locked ? `🔒 Lv.${movie.unlockLevel}` : `▶ Lv.${movie.unlockLevel}`}</span>
+        <button class="movie-play-btn" type="button" aria-label="播放 ${escapeHtml(movie.titleZh)}">▶</button>
+        <div class="movie-sub-preview">${escapeHtml(movie.titleZh)}</div>
+      `;
+      card.addEventListener('click', () => {
+        if (locked) {
+          showSpeech(`🔒 好感度達 Lv.${movie.unlockLevel} 即可解鎖《${movie.titleZh}》（目前 Lv.${lv}）`);
+          return;
+        }
+        if (povModal) povModal.classList.add('hidden');
+        playLiveMovie(movie);
+      });
+      galleryGrid.appendChild(card);
+    });
+    return;
+  }
+
+  if (activePovTab === 'intimate') {
+    if (sfw) {
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.textContent = '🔒 目前已開啟純淨安全模式 (Boss Key)，深夜私密寫真已隱藏。請點擊頂部盾牌按鈕或於設定關閉後再瀏覽。';
+      }
+      return;
+    }
+    if (lv < 3 && banner) {
+      banner.classList.remove('hidden');
+      banner.textContent = `🌙 深夜私密寫真需好感度 Lv.3（戀人未滿的曖昧）以上解鎖，目前為 Lv.${lv}。多跟まどか聊天互動吧！`;
+    }
+    const intimatePhotos = allPhotos.filter(p => p.intimate);
+    intimatePhotos.forEach(photo => {
+      const locked = lv < 3;
+      const titleStr = photo.title || photo.titleZh || '深夜私密寫真';
+      const imgUrl = photo.imageUrl || photo.image;
+      const card = document.createElement('div');
+      if (locked) {
+        card.className = 'movie-card locked';
+        card.innerHTML = `
+          <img src="${imgUrl}" alt="${escapeHtml(titleStr)}" loading="lazy">
+          <span class="movie-lv-badge">🔒 Lv.3</span>
+          <div class="movie-sub-preview">${escapeHtml(titleStr)}</div>
+        `;
+      } else {
+        card.className = 'pov-card';
+        card.innerHTML = `
+          <img src="${imgUrl}" alt="${escapeHtml(titleStr)}" loading="lazy">
+          <div class="pov-card-body">
+            <div class="pov-card-title">🌙 ${escapeHtml(titleStr)}</div>
+            <div class="pov-card-btns">
+              <button class="btn-pov-zoom">🔍 放大欣賞</button>
+              <button class="btn-pov-send">💬 發送互動</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('img').addEventListener('click', () => openPhotoLightbox(photo));
+        card.querySelector('.btn-pov-zoom').addEventListener('click', () => openPhotoLightbox(photo));
+        card.querySelector('.btn-pov-send').addEventListener('click', () => {
+          if (povModal) povModal.classList.add('hidden');
+          deliverPovPhotoToChat(photo);
+        });
+      }
+      galleryGrid.appendChild(card);
+    });
+    return;
+  }
+
+  // Default: 'gallery' (SFW 情侶寫真)
+  const sfwPhotos = allPhotos.filter(p => !p.intimate);
+  sfwPhotos.forEach(photo => {
+    const card = document.createElement('div');
+    card.className = 'pov-card';
+    const titleStr = photo.title || photo.titleZh || photo.titleJa || '情侶 POV 自拍';
+    const imgUrl = photo.imageUrl || photo.image;
+    card.innerHTML = `
+      <img src="${imgUrl}" alt="${escapeHtml(titleStr)}" loading="lazy">
+      <div class="pov-card-body">
+        <div class="pov-card-title">${escapeHtml(titleStr)}</div>
+        <div class="pov-card-btns">
+          <button class="btn-pov-zoom">🔍 放大欣賞</button>
+          <button class="btn-pov-send">💬 發送互動</button>
+        </div>
+      </div>
+    `;
+    card.querySelector('img').addEventListener('click', () => openPhotoLightbox(photo));
+    card.querySelector('.btn-pov-zoom').addEventListener('click', () => openPhotoLightbox(photo));
+    card.querySelector('.btn-pov-send').addEventListener('click', () => {
+      if (povModal) povModal.classList.add('hidden');
+      deliverPovPhotoToChat(photo);
+    });
+    galleryGrid.appendChild(card);
+  });
+}
+
+function initV22Features() {
+  // 1. Boss Key / SFW Privacy Mode
+  setSfwMode(isSfwMode(), true);
+  syncV22SettingsToUI();
+
+  const btnPrivacy = document.getElementById('btn-privacy-mode');
+  if (btnPrivacy) {
+    btnPrivacy.addEventListener('click', () => {
+      setSfwMode(!isSfwMode(), false);
+    });
+  }
+
+  // 2. POV Modal 3-Tab Switching
+  document.querySelectorAll('.pov-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pov-tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      activePovTab = btn.getAttribute('data-povtab') || 'gallery';
+      renderPovGalleryAndPromptsV22();
+    });
+  });
+
+  // 3. Live Movie Controls
+  const btnStopLive = document.getElementById('btn-stop-live-video');
+  const btnReplayLive = document.getElementById('btn-replay-live-video');
+  if (btnStopLive) btnStopLive.addEventListener('click', (e) => { e.stopPropagation(); stopLiveMovie(); });
+  if (btnReplayLive) {
+    btnReplayLive.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (currentLiveMovie) playLiveMovie(currentLiveMovie);
+    });
+  }
+
+  // 4. Wakeup video cleanup on dismiss/snooze
+  const btnDismiss = document.getElementById('btn-wakeup-dismiss');
+  const btnSnooze = document.getElementById('btn-wakeup-snooze');
+  if (btnDismiss) btnDismiss.addEventListener('click', stopWakeupVideo);
+  if (btnSnooze) btnSnooze.addEventListener('click', stopWakeupVideo);
+
+  // 5. Ambient Idle Listeners
+  ['pointerdown', 'keydown', 'input', 'focus'].forEach(evt => {
+    document.addEventListener(evt, resetAmbientIdleTimer, { passive: true });
+  });
+  resetAmbientIdleTimer();
+}
