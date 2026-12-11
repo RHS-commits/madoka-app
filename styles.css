@@ -3364,3 +3364,8 @@ html,body{height:100%;overflow:hidden;}
 /* v45 手機版：角色置中填滿，不沉底留空 */
 #character-avatar{width:min(460px,96vw,66dvh)!important;}
 .character-wrapper{align-items:center!important;justify-content:center!important;}
+
+/* v46 角色不超出角色區 */
+.character-wrapper{overflow:hidden!important;}
+#character-avatar{max-height:100%!important;height:auto!important;}
+.avatar-layer{inset:0!important;width:100%!important;height:100%!important;}
