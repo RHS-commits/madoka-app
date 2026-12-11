@@ -2567,6 +2567,7 @@ function setupEventListeners() {
   userInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') handleUserSend();
   });
+  userInput.addEventListener('input', () => { setMadokaState(userInput.value.trim() ? 'listening' : 'idle'); });
 
   // 心動快捷動作列 (Bento, Curry, Confess, Sleep, Selfie, Comfort, Sax, Poke)
   document.querySelectorAll('.action-chip').forEach(btn => {
@@ -2763,6 +2764,23 @@ function setMouthState(state) {
   }
 }
 
+// v2 輕量「活生生」版：狀態機（打字→思考→說話→開心）
+let madokaHappyTimer = null;
+
+function setMadokaState(state) {
+  if (typeof characterAvatar === 'undefined' || !characterAvatar) return;
+  characterAvatar.classList.remove(
+    'state-listening', 'state-thinking', 'state-speaking', 'state-happy'
+  );
+  if (state && state !== 'idle') characterAvatar.classList.add('state-' + state);
+}
+
+function setMadokaHappy(ms) {
+  setMadokaState('happy');
+  if (madokaHappyTimer) clearTimeout(madokaHappyTimer);
+  madokaHappyTimer = setTimeout(function () { setMadokaState('idle'); }, ms || 1400);
+}
+
 // 換裝核心函數（先預載解碼再原子替換，避免閃爍並確保立即切換）
 function applyCostume(costumeId, playReaction = false, options = {}) {
   stopSaxPerformance(false);
@@ -2874,11 +2892,13 @@ function checkTimeBasedCostume(notify = false, force = false) {
 
 // 處理發送訊息（支援對話指令換裝、情侶 POV 拍照發送、永久記憶與好感度更新）
 async function handleUserSend() {
+  stopAmbientIdle();
   const text = userInput.value.trim();
   if (!text) return;
 
   userInput.value = '';
   hideBubblePhoto();
+  setMadokaState('thinking');
   showSpeech('考え中……💭\n（思考中……）');
 
   chatHistory.push({ role: 'user', content: text });
@@ -2970,9 +2990,12 @@ async function handleUserSend() {
           bubbleText.innerHTML += '<br><span style="color:#f8c258; font-size:11px; font-weight:600;">⚠️ MiniMax 帳戶額度不足(1008)，已自動使用本機鶴ひろみ原聲播放</span>';
         }
       }
+    } else {
+      setMadokaHappy();
     }
   } catch (err) {
     console.error('對話出錯:', err);
+    setMadokaState('idle');
     showSpeech('リンシ、ちょっと通信が不安定みたい。でも私はここにいるわよ。\n（リンシ、連線似乎有點不太穩定呢。但我一直都在這裡陪你喔。）');
   }
 }
@@ -3026,6 +3049,7 @@ function resolveAudioUrl(categoryOrUrl, filename) {
 
 // 音訊播放與真實嘴巴開合（Lip-Sync 口パク）同步驅動引擎 (支援持久化音訊通道與音樂自動避讓 Auto-Ducking)
 function playAudioWithLipSync(audioUrl, fallbackUrl) {
+  stopAmbientIdle();
   const myToken = ++voicePlayToken;
   persistentVoiceAudio.pause();
   currentVoiceAudio = persistentVoiceAudio;
@@ -3068,11 +3092,13 @@ function playAudioWithLipSync(audioUrl, fallbackUrl) {
     if (myToken !== voicePlayToken) return;
     stopLipSync();
     duckBgm(false);
+    setMadokaHappy();
   };
 
   // 啟用嘴巴動作與說話指示器
   speakingIndicator.classList.remove('hidden');
   characterAvatar.classList.add('talking');
+  setMadokaState('speaking');
 
   let step = 0;
   const pattern = ['idle', 'half', 'open', 'open', 'half', 'idle', 'half', 'open', 'half'];

@@ -3097,3 +3097,53 @@ html:not(.electron-env) .app-container {
     transition: none;
   }
 }
+
+/* Madoka App v2 —「一直都在動 + 會看你在做什麼」輕量版（不用生新圖、不用生影片）
+   用法：把這段附加到 styles.css 尾端即可。 */
+
+/* 1. 持續微動：放在 .character-wrapper 上，因為它本身沒有 transform 動畫，
+      不會跟 .breathing（在立繪層上做 translateY/scale）打架。 */
+.character-wrapper {
+  animation: madokaSway 6s ease-in-out infinite;
+}
+@keyframes madokaSway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25%      { transform: translateX(2px) rotate(0.7deg); }
+  75%      { transform: translateX(-2px) rotate(-0.7deg); }
+}
+
+/* 2. 狀態傾斜：用獨立的 rotate / translate 屬性（不是 transform），
+      所以就算 .breathing 同時在跑 transform，兩邊也不會互相覆蓋。 */
+#character-avatar {
+  transition: rotate 0.35s ease, translate 0.35s ease;
+}
+#character-avatar.state-listening {
+  /* 你在打字：微微前傾、像在聽你說話 */
+  rotate: -1.5deg;
+  translate: 0 4px;
+}
+#character-avatar.state-thinking {
+  /* 送出後等 AI：頭輕輕歪向另一邊 */
+  rotate: 2deg;
+  translate: 0 2px;
+}
+#character-avatar.state-speaking {
+  /* 說話時：回正，嘴型由原本的 lip-sync 負責 */
+  rotate: 0deg;
+  translate: 0 0;
+}
+#character-avatar.state-happy {
+  /* 講完：用 translate 屬性做小跳動，不動到 transform */
+  animation: madokaHappy 1.2s ease-out;
+}
+@keyframes madokaHappy {
+  0%, 100% { translate: 0 0; }
+  30%      { translate: 0 -6px; }
+  60%      { translate: 0 2px; }
+}
+
+/* 3. 尊重系統的「減少動態」設定 */
+@media (prefers-reduced-motion: reduce) {
+  .character-wrapper { animation: none; }
+  #character-avatar.state-happy { animation: none; }
+}
