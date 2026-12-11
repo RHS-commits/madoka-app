@@ -3147,3 +3147,9 @@ html:not(.electron-env) .app-container {
   .character-wrapper { animation: none; }
   #character-avatar.state-happy { animation: none; }
 }
+
+
+/* 眨眼閉眼幀：即時切換，不要淡入淡出 */
+#img-blink {
+  transition: none !important;
+}
