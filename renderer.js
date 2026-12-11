@@ -2878,6 +2878,8 @@ function applyCostume(costumeId, playReaction = false, options = {}) {
   stopSaxPerformance(false);
   const costume = COSTUMES.find(c => c.id === costumeId) || COSTUMES[0];
   currentConfig.currentCostume = costume.id;
+  document.body.classList.toggle('costume-work-ol', costume.id === 'work_ol');
+  if (costume.id === 'work_ol' && typeof stopAmbientIdle === 'function') stopAmbientIdle();
   currentVariantIdxMap[costume.id] = 0;
 
   // 若為使用者手動選擇或隨機換裝，記錄當前時段避免在下個時段到來前被自動覆寫
@@ -5221,7 +5223,7 @@ function saveV22SettingsFromUI() {
 }
 
 function startAmbientIdle() {
-  if (currentConfig && currentConfig.currentCostume === 'work_ol') return; // 秘書 OL 自然霧面版不被沙灘待機影片蓋住，保留眨眼/轉頭動態
+  if (currentConfig && currentConfig.currentCostume === 'work_ol') { stopAmbientIdle(); return; } // 秘書 OL 自然霧面版不被沙灘待機影片蓋住，保留眨眼/轉頭動態
   if (!isAmbientIdleEnabled() || currentLiveMovie || isSaxPerforming) return;
   const anyModalOpen = document.querySelector('.modal-overlay:not(.hidden)');
   if (anyModalOpen) return;
@@ -5247,8 +5249,8 @@ function startAmbientIdle() {
 function stopAmbientIdle() {
   const vid = document.getElementById('ambient-idle-video');
   const pill = document.getElementById('live-ambient-pill');
-  if (vid && isAmbientIdlePlaying) {
-    vid.pause();
+  if (vid) {
+    try { vid.pause(); } catch (e) {}
     vid.classList.remove('active');
     vid.classList.add('hidden');
   }
@@ -5259,6 +5261,7 @@ function stopAmbientIdle() {
 function resetAmbientIdleTimer() {
   stopAmbientIdle();
   if (ambientIdleTimer) clearTimeout(ambientIdleTimer);
+  if (currentConfig && currentConfig.currentCostume === 'work_ol') return;
   if (!isAmbientIdleEnabled()) return;
   ambientIdleTimer = setTimeout(() => {
     startAmbientIdle();

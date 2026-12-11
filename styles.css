@@ -3209,3 +3209,12 @@ html:not(.electron-env) .app-container {
   .character-wrapper { animation: none; }
   #character-avatar.state-speaking, #character-avatar.state-happy { animation: none; }
 }
+
+
+/* v27 秘書 OL 時沙灘待機影片絕對不能蓋住人物 */
+body.costume-work-ol #ambient-idle-video,
+body.costume-work-ol #live-ambient-pill {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
