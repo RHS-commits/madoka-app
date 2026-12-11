@@ -5578,6 +5578,8 @@ function initV22Features() {
 function fitAppScale(){
   var z = Math.max(1, Math.min(2.6, window.innerWidth / 430, window.innerHeight / 860));
   document.body.style.zoom = z;
+  var c = document.querySelector('.app-container');
+  if (c) { c.style.height = (window.innerHeight / z) + 'px'; c.style.width = (window.innerWidth / z) + 'px'; }
 }
 window.addEventListener('resize', fitAppScale);
 window.addEventListener('orientationchange', fitAppScale);

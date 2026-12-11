@@ -3360,3 +3360,7 @@ body.costume-koma #ambient-idle-video,body.costume-koma #live-ambient-pill{displ
 html,body{height:100%;overflow:hidden;}
 #character-avatar{width:min(460px,96vw,54dvh)!important;}
 .character-wrapper{min-height:0!important;}
+
+/* v45 手機版：角色置中填滿，不沉底留空 */
+#character-avatar{width:min(460px,96vw,66dvh)!important;}
+.character-wrapper{align-items:center!important;justify-content:center!important;}
