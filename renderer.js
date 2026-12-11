@@ -2824,8 +2824,6 @@ function doMadokaBlink() {
   scheduleMadokaBlink();
 }
 scheduleMadokaBlink();
-}
-scheduleMadokaBlink();
 
 // v4 待機轉頭看向他處：每 4-7 秒隨機看左/看右/低頭一下，停留約 1.4 秒
 let madokaLookTimer = null;
