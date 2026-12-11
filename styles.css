@@ -3358,7 +3358,7 @@ html:not(.electron-env) .app-container{max-width:100vw;width:100vw;}
 #character-avatar #state-video.active:not(.hidden){opacity:1;visibility:visible;}
 
 /* v39 上方列與對話框字體放大，影片版藏靜止圖層 */
-body.costume-video .avatar-layer{opacity:0!important;}
+#character-avatar:has(#state-video.active) .avatar-layer{opacity:0!important;}
 @media (min-width:641px){
   .top-controls{max-width:min(96vw,980px);padding:14px 22px;}
   .app-title{font-size:34px;}
@@ -3370,4 +3370,16 @@ body.costume-video .avatar-layer{opacity:0!important;}
   .input-bar{max-width:min(96vw,980px);}
   #user-input{font-size:30px!important;padding:22px 26px!important;}
   .input-bar button{font-size:32px!important;min-width:72px;min-height:72px;}
+}
+
+/* v40 上方圖示與打字框再放大 */
+@media (min-width:641px){
+  .ctrl-btn svg,.ctrl-btn img{width:42px!important;height:42px!important;}
+  .top-controls{padding:18px 26px;}
+  .app-title{font-size:38px;}
+  #user-input{font-size:34px!important;height:88px;padding:24px 30px!important;}
+  .input-bar button{min-width:88px;min-height:88px;font-size:38px!important;}
+  .quick-actions-bar button{font-size:32px!important;padding:18px 30px!important;}
+  .speech-bubble{padding:32px 38px;}
+  .bubble-header{flex-wrap:wrap;gap:12px;}
 }
