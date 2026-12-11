@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/avatar_portrait.png?v=17">
   <meta name="mobile-web-app-capable" content="yes">
 
-  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
   <div id="app" class="app-container">
@@ -102,6 +102,7 @@
         <!-- 眨眼閉眼幀 (Blink, 秘書 OL 自然霧面版) -->
         <img id="img-blink" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Madoka Blink" class="avatar-layer hidden" decoding="async">
         <!-- 待機微動影片層 (Ambient Live Idle，無聲低耗能循環) -->
+        <video id="state-video" class="avatar-video-layer hidden" muted loop playsinline preload="auto"></video>
         <video id="ambient-idle-video" class="avatar-video-layer hidden" muted loop playsinline preload="none"></video>
         <!-- 心動劇場有聲動態影片層 (Live Movie Theater) -->
         <video id="live-video-layer" class="avatar-video-layer hidden" playsinline preload="none"></video>
@@ -543,7 +544,7 @@
       });
     }
   </script>
-  <div id="app-version-badge" style="position:fixed;right:8px;bottom:96px;z-index:9999;font-size:10px;color:rgba(255,255,255,0.55);pointer-events:none;">v35</div>
-  <script src="renderer.js?v=35"></script>
+  <div id="app-version-badge" style="position:fixed;right:8px;bottom:96px;z-index:9999;font-size:10px;color:rgba(255,255,255,0.55);pointer-events:none;">v36</div>
+  <script src="renderer.js?v=36"></script>
 </body>
 </html>
