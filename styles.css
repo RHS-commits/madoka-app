@@ -3352,3 +3352,7 @@ html:not(.electron-env) .app-container{max-width:100vw;width:100vw;}
   .ctrl-btn{width:64px;height:64px;font-size:30px;}
   button,input,textarea{font-size:28px;}
 }
+
+/* v38 影片層真的顯示 */
+#character-avatar #state-video{z-index:6;opacity:0;visibility:hidden;}
+#character-avatar #state-video.active:not(.hidden){opacity:1;visibility:visible;}

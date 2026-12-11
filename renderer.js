@@ -2888,9 +2888,13 @@ function applyCostume(costumeId, playReaction = false, options = {}) {
     if (costume.videoIdle) {
       if (stateVideo.getAttribute('src') !== costume.videoIdle) stateVideo.src = costume.videoIdle;
       stateVideo.classList.remove('hidden');
+      stateVideo.classList.add('active');
+      stateVideo.muted = true;
       stateVideo.play().catch(() => {});
+      stateVideo.addEventListener('canplay', () => stateVideo.play().catch(() => {}), { once: true });
     } else {
       stateVideo.pause();
+      stateVideo.classList.remove('active');
       stateVideo.classList.add('hidden');
     }
   }
