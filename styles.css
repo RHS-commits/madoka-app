@@ -3372,3 +3372,110 @@ html,body{height:100%;overflow:hidden;}
 
 /* v47 靜止圖對焦人物下半部，不再顯示上方暗色留空 */
 .avatar-layer{object-position:center 82%!important;}
+
+
+/* ============================================================
+   v48 手機與多裝置角色舞台比例修復 & 待機微動設定面板樣式
+   ============================================================ */
+.character-wrapper {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+#character-avatar {
+  position: relative !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  max-width: min(460px, 96vw) !important;
+  aspect-ratio: 3 / 4 !important;
+}
+
+#character-avatar .avatar-layer,
+#character-avatar #state-video,
+#character-avatar .avatar-video-layer {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 14% !important;
+}
+
+/* 當使用者點擊「立即預覽微動」時，允許在任何造型上暫時顯示微動層 */
+body.ambient-previewing #ambient-idle-video {
+  display: block !important;
+  z-index: 7 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.ambient-previewing #live-ambient-pill {
+  display: inline-flex !important;
+  z-index: 8 !important;
+}
+
+/* 極矮視窗（如手機彈出虛擬鍵盤或工具列高度受限 <= 540px）自動改 contain 確保臉部完整 */
+@media (max-height: 540px) {
+  #character-avatar .avatar-layer,
+  #character-avatar #state-video,
+  #character-avatar .avatar-video-layer {
+    object-fit: contain !important;
+    object-position: center top !important;
+  }
+}
+
+/* 設定面板：待機微動多場景與延遲設定列 */
+.ambient-settings-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--vn-border, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ambient-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ambient-settings-row select {
+  flex: 1 1 150px;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--vn-border, rgba(255, 255, 255, 0.14));
+  background: rgba(13, 15, 26, 0.85);
+  color: var(--vn-text, #f4eee9);
+  font-size: 12.5px;
+}
+
+.ambient-delay-select {
+  flex: 0 0 auto !important;
+  width: 102px !important;
+}
+
+.btn-preview-ambient {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 167, 179, 0.45);
+  background: rgba(229, 167, 179, 0.16);
+  color: #f4eee9;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-preview-ambient:hover {
+  background: rgba(229, 167, 179, 0.28);
+}
