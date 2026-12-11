@@ -68,6 +68,19 @@ const DEFAULT_COSTUMES = [
     "tts": "リンシ、見て。今日は動いてるわよ。"
   },
   {
+    id: "koma_demo",
+    name: "哥特雙馬尾・綁骨範例",
+    tag: "🦴 綁骨動態",
+    komaRig: true,
+    image: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
+    imageIdle: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
+    imageTalkHalf: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
+    imageTalkOpen: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
+    timeHint: "全天",
+    reaction: "これは骨組みで動く私よ。瞬きも髪も、全部リアルタイム。\n（這是綁骨版的我喔，眨眼和頭髮都是即時運算的。）",
+    tts: "これは骨組みで動く私よ。"
+  },
+  {
     id: "uniform",
     name: "經典學生水手服",
     tag: "🏫 上學日常",
@@ -2391,8 +2404,8 @@ async function runDeferredStartupModules() {
       // costumes.json 沒有內嵌的自然霧面四張與眨眼圖，合併時保留 DEFAULT 的眨眼造型，避免眨眼被覆蓋掉
       COSTUMES = loadedCostumes.map(c => {
         const def = DEFAULT_COSTUMES.find(d => d.id === c.id);
-        if (def && (def.imageBlink || def.videoIdle)) {
-          return { ...c, image: def.image, imageIdle: def.imageIdle, imageTalkHalf: def.imageTalkHalf, imageTalkOpen: def.imageTalkOpen, imageBlink: def.imageBlink, videoIdle: def.videoIdle, videoSound: def.videoSound, variants: def.variants };
+        if (def && (def.imageBlink || def.videoIdle || def.komaRig)) {
+          return { ...c, image: def.image, imageIdle: def.imageIdle, imageTalkHalf: def.imageTalkHalf, imageTalkOpen: def.imageTalkOpen, imageBlink: def.imageBlink, videoIdle: def.videoIdle, videoSound: def.videoSound, komaRig: def.komaRig, variants: def.variants };
         }
         return c;
       });
@@ -2804,6 +2817,7 @@ function setMadokaState(state) {
     'look-left', 'look-right', 'look-down'
   );
   if (state && state !== 'idle') characterAvatar.classList.add('state-' + state);
+  if (window.__komaStage) window.__komaStage.setState(state || 'idle');
 }
 
 function setMadokaHappy(ms) {
@@ -2884,6 +2898,23 @@ function applyCostume(costumeId, playReaction = false, options = {}) {
   currentConfig.currentCostume = costume.id;
   document.body.classList.toggle('costume-work-ol', costume.id === 'work_ol');
   document.body.classList.toggle('costume-video', !!costume.videoIdle);
+  document.body.classList.toggle('costume-koma', !!costume.komaRig);
+  (function () {
+    var kc = document.getElementById('koma-canvas');
+    if (!kc) return;
+    if (costume.komaRig) {
+      if (typeof stopAmbientIdle === 'function') stopAmbientIdle();
+      kc.classList.remove('hidden');
+      kc.classList.add('active');
+      if (!window.__komaStage && window.KomaStage) {
+        try { window.__komaStage = window.KomaStage.mount(kc); } catch (e) { console.warn('KomaStage mount failed', e); }
+      }
+    } else {
+      kc.classList.remove('active');
+      kc.classList.add('hidden');
+      if (window.__komaStage) { window.__komaStage.dispose(); window.__komaStage = null; }
+    }
+  })();
   if (costume.id === 'work_ol' && typeof stopAmbientIdle === 'function') stopAmbientIdle();
   const stateVideo = document.getElementById('state-video');
   if (stateVideo) {
