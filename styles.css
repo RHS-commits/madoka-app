@@ -3342,44 +3342,10 @@ body.costume-work-ol #live-ambient-pill {
 #state-video{width:100%;height:100%;object-fit:cover;object-position:center 18%;}
 body.costume-video #ambient-idle-video{display:none!important;}
 
-/* v37 100% 真填滿：依螢幕寬度放大，不再卡 460px */
-html:not(.electron-env) .app-container{max-width:100vw;width:100vw;}
-#character-avatar{width:min(96vw,62dvh);aspect-ratio:3/4;}
-.top-controls,.speech-bubble{max-width:min(96vw,980px);}
-@media (min-width:641px){
-  .app-title{font-size:30px;}
-  .speech-bubble{font-size:30px;line-height:1.5;padding:24px 30px;}
-  .ctrl-btn{width:64px;height:64px;font-size:30px;}
-  button,input,textarea{font-size:28px;}
-}
 
-/* v38 影片層真的顯示 */
-#character-avatar #state-video{z-index:6;opacity:0;visibility:hidden;}
-#character-avatar #state-video.active:not(.hidden){opacity:1;visibility:visible;}
-
-/* v39 上方列與對話框字體放大，影片版藏靜止圖層 */
+/* v41 整體等比例縮放回正常狀態：版面維持原本設計，JS 依螢幕寬度 zoom */
+#character-avatar{width:min(460px,96vw,72dvh);aspect-ratio:3/4;}
 #character-avatar:has(#state-video.active) .avatar-layer{opacity:0!important;}
-@media (min-width:641px){
-  .top-controls{max-width:min(96vw,980px);padding:14px 22px;}
-  .app-title{font-size:34px;}
-  .vn-clock{font-size:26px;}
-  .ctrl-btn{width:72px;height:72px;font-size:34px;}
-  .speech-bubble{max-width:min(96vw,980px);padding:28px 34px;}
-  .speech-bubble, .speech-bubble *{font-size:34px!important;line-height:1.55!important;}
-  .quick-actions-bar button{font-size:28px!important;padding:14px 24px!important;}
-  .input-bar{max-width:min(96vw,980px);}
-  #user-input{font-size:30px!important;padding:22px 26px!important;}
-  .input-bar button{font-size:32px!important;min-width:72px;min-height:72px;}
-}
-
-/* v40 上方圖示與打字框再放大 */
-@media (min-width:641px){
-  .ctrl-btn svg,.ctrl-btn img{width:42px!important;height:42px!important;}
-  .top-controls{padding:18px 26px;}
-  .app-title{font-size:38px;}
-  #user-input{font-size:34px!important;height:88px;padding:24px 30px!important;}
-  .input-bar button{min-width:88px;min-height:88px;font-size:38px!important;}
-  .quick-actions-bar button{font-size:32px!important;padding:18px 30px!important;}
-  .speech-bubble{padding:32px 38px;}
-  .bubble-header{flex-wrap:wrap;gap:12px;}
-}
+#character-avatar #state-video{z-index:6;opacity:0;visibility:hidden;width:100%;height:100%;object-fit:cover;object-position:center 18%;}
+#character-avatar #state-video.active:not(.hidden){opacity:1;visibility:visible;}
+body.costume-video #ambient-idle-video{display:none!important;}
