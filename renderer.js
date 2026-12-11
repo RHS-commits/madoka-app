@@ -5576,7 +5576,7 @@ function initV22Features() {
 
 // v41 依螢幕寬度等比例縮放整個介面，100% 也像正常手機版面
 function fitAppScale(){
-  var z = Math.max(1, Math.min(2.6, window.innerWidth / 430));
+  var z = Math.max(1, Math.min(2.6, window.innerWidth / 430, window.innerHeight / 860));
   document.body.style.zoom = z;
 }
 window.addEventListener('resize', fitAppScale);

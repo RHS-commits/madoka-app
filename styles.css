@@ -3355,3 +3355,8 @@ body.costume-video #ambient-idle-video{display:none!important;}
 #character-avatar #koma-canvas.active:not(.hidden){opacity:1;visibility:visible;pointer-events:auto;touch-action:none;}
 body.costume-koma #ambient-idle-video,body.costume-koma #live-ambient-pill{display:none!important;}
 #character-avatar:has(#koma-canvas.active) .avatar-layer{opacity:0!important;}
+
+/* v44 畫面不要太長：角色區高度封頂，整體不溢出 */
+html,body{height:100%;overflow:hidden;}
+#character-avatar{width:min(460px,96vw,54dvh)!important;}
+.character-wrapper{min-height:0!important;}
