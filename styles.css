@@ -3277,3 +3277,19 @@ body.costume-work-ol #live-ambient-pill {
 @media (prefers-reduced-motion: reduce) {
   .character-wrapper, .breathing { animation: none; }
 }
+
+
+/* v29 不要晃動圖片：拿掉擺動與呼吸，只留眨眼和緩慢歪頭 */
+.character-wrapper { animation: none !important; }
+.breathing { animation: none !important; }
+#character-avatar {
+  transition: rotate 1s ease, translate 1s ease;
+}
+#character-avatar.state-listening { rotate: -2.5deg; translate: 0 0; }
+#character-avatar.state-thinking { rotate: 3deg; translate: 0 0; }
+#character-avatar.state-speaking { animation: none !important; rotate: 0deg; translate: 0 0; }
+#character-avatar.state-happy { animation: none !important; rotate: -1.5deg; translate: 0 0; }
+#character-avatar.look-left { rotate: -2.2deg; translate: 0 0; }
+#character-avatar.look-right { rotate: 2.2deg; translate: 0 0; }
+#character-avatar.look-down { rotate: 1deg; translate: 0 0; }
+#img-blink { z-index: 5; transition: none !important; }

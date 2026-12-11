@@ -2793,53 +2793,37 @@ function setMadokaHappy(ms) {
 let madokaBlinkTimer = null;
 function scheduleMadokaBlink() {
   if (madokaBlinkTimer) clearTimeout(madokaBlinkTimer);
-  madokaBlinkTimer = setTimeout(doMadokaBlink, 2500 + Math.random() * 2500);
+  madokaBlinkTimer = setTimeout(doMadokaBlink, 2000 + Math.random() * 2000);
 }
 function doMadokaBlink() {
   try {
     const costume = COSTUMES.find(c => c.id === currentConfig.currentCostume);
     const blinkSrc = costume && costume.imageBlink;
-    const idleVisible = imgIdle && imgIdle.classList.contains('active');
     const talking = characterAvatar && characterAvatar.classList.contains('talking');
-    const videoCovering = (typeof isAmbientIdlePlaying !== 'undefined' && isAmbientIdlePlaying) || (typeof currentLiveMovie !== 'undefined' && currentLiveMovie);
-    const onMatteIdle = imgIdle && costume && imgIdle.getAttribute('src') === costume.imageIdle;
-    if (blinkSrc && imgBlink && idleVisible && !talking && !videoCovering && onMatteIdle) {
+    if (blinkSrc && imgBlink && !talking) {
       if (imgBlink.getAttribute('src') !== blinkSrc) imgBlink.src = blinkSrc;
-      if (imgBlink.complete && imgBlink.naturalWidth > 0) {
-        imgBlink.classList.remove('hidden');
-        imgBlink.classList.add('active');
-        imgIdle.classList.add('hidden');
-        imgIdle.classList.remove('active');
-        setTimeout(function () {
-          imgBlink.classList.add('hidden');
-          imgBlink.classList.remove('active');
-          if (!characterAvatar.classList.contains('talking')) {
-            imgIdle.classList.remove('hidden');
-            imgIdle.classList.add('active');
-          }
-          // 偶爾連眨兩次，更像活生生的人
-          if (Math.random() < 0.3) {
+      // 眨眼圖直接疊在最上層顯示，不再依賴待機圖層狀態
+      imgBlink.classList.remove('hidden');
+      imgBlink.classList.add('active');
+      setTimeout(function () {
+        imgBlink.classList.add('hidden');
+        imgBlink.classList.remove('active');
+        if (Math.random() < 0.25 && !characterAvatar.classList.contains('talking')) {
+          setTimeout(function () {
+            imgBlink.classList.remove('hidden');
+            imgBlink.classList.add('active');
             setTimeout(function () {
-              if (characterAvatar.classList.contains('talking')) return;
-              imgBlink.classList.remove('hidden');
-              imgBlink.classList.add('active');
-              imgIdle.classList.add('hidden');
-              imgIdle.classList.remove('active');
-              setTimeout(function () {
-                imgBlink.classList.add('hidden');
-                imgBlink.classList.remove('active');
-                imgIdle.classList.remove('hidden');
-                imgIdle.classList.add('active');
-              }, 180);
+              imgBlink.classList.add('hidden');
+              imgBlink.classList.remove('active');
             }, 220);
-          }
-        }, 200);
-      } else if (typeof preloadImageSafe === 'function') {
-        preloadImageSafe(blinkSrc);
-      }
+          }, 240);
+        }
+      }, 260);
     }
   } catch (e) {}
   scheduleMadokaBlink();
+}
+scheduleMadokaBlink();
 }
 scheduleMadokaBlink();
 
@@ -2847,7 +2831,7 @@ scheduleMadokaBlink();
 let madokaLookTimer = null;
 function scheduleMadokaLook() {
   if (madokaLookTimer) clearTimeout(madokaLookTimer);
-  madokaLookTimer = setTimeout(doMadokaLook, 7000 + Math.random() * 5000);
+  madokaLookTimer = setTimeout(doMadokaLook, 6000 + Math.random() * 3000);
 }
 function doMadokaLook() {
   try {
@@ -2858,15 +2842,14 @@ function doMadokaLook() {
       characterAvatar.classList.contains('state-speaking') ||
       characterAvatar.classList.contains('state-happy')
     );
-    const videoCovering = (typeof isAmbientIdlePlaying !== 'undefined' && isAmbientIdlePlaying) || (typeof currentLiveMovie !== 'undefined' && currentLiveMovie);
-    if (characterAvatar && !busy && !videoCovering) {
+    if (characterAvatar && !busy) {
       const looks = ['look-left', 'look-right', 'look-down', 'look-left', 'look-right'];
       const pick = looks[Math.floor(Math.random() * looks.length)];
       characterAvatar.classList.remove('look-left', 'look-right', 'look-down');
       characterAvatar.classList.add(pick);
       setTimeout(function () {
         characterAvatar.classList.remove('look-left', 'look-right', 'look-down');
-      }, 1400);
+      }, 1800);
     }
   } catch (e) {}
   scheduleMadokaLook();
