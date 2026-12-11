@@ -2847,7 +2847,7 @@ scheduleMadokaBlink();
 let madokaLookTimer = null;
 function scheduleMadokaLook() {
   if (madokaLookTimer) clearTimeout(madokaLookTimer);
-  madokaLookTimer = setTimeout(doMadokaLook, 4000 + Math.random() * 3000);
+  madokaLookTimer = setTimeout(doMadokaLook, 7000 + Math.random() * 5000);
 }
 function doMadokaLook() {
   try {

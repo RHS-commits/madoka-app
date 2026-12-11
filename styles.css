@@ -3218,3 +3218,62 @@ body.costume-work-ol #live-ambient-pill {
   visibility: hidden !important;
   opacity: 0 !important;
 }
+
+
+/* v28 舒服版：整體晃動大幅放慢、縮小，避免看久頭暈 */
+.character-wrapper {
+  animation: madokaSwayGentle 9s ease-in-out infinite;
+}
+@keyframes madokaSwayGentle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25%      { transform: translateX(2px) rotate(0.5deg); }
+  75%      { transform: translateX(-2px) rotate(-0.5deg); }
+}
+.breathing {
+  animation: breathingAnimation 5s ease-in-out infinite;
+}
+@keyframes breathingAnimation {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-3px) scale(1.008); }
+}
+#character-avatar {
+  transition: rotate 0.9s ease, translate 0.9s ease;
+}
+#character-avatar.state-listening {
+  rotate: -1.8deg;
+  translate: 0 4px;
+}
+#character-avatar.state-thinking {
+  rotate: 2deg;
+  translate: 3px 2px;
+}
+#character-avatar.state-speaking {
+  animation: madokaTalkNodGentle 1.4s ease-in-out infinite;
+}
+@keyframes madokaTalkNodGentle {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 1.5px; rotate: 0.3deg; }
+}
+#character-avatar.state-happy {
+  animation: madokaHappyGentle 1.2s ease-out;
+}
+@keyframes madokaHappyGentle {
+  0%, 100% { translate: 0 0; }
+  30%      { translate: 0 -5px; }
+  60%      { translate: 0 1px; }
+}
+#character-avatar.look-left {
+  rotate: -1.4deg;
+  translate: -5px 1px;
+}
+#character-avatar.look-right {
+  rotate: 1.4deg;
+  translate: 5px 1px;
+}
+#character-avatar.look-down {
+  rotate: 0.8deg;
+  translate: 0 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-wrapper, .breathing { animation: none; }
+}
