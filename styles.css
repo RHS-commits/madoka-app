@@ -3369,3 +3369,6 @@ html,body{height:100%;overflow:hidden;}
 .character-wrapper{overflow:hidden!important;}
 #character-avatar{max-height:100%!important;height:auto!important;}
 .avatar-layer{inset:0!important;width:100%!important;height:100%!important;}
+
+/* v47 靜止圖對焦人物下半部，不再顯示上方暗色留空 */
+.avatar-layer{object-position:center 82%!important;}
