@@ -3341,3 +3341,14 @@ body.costume-work-ol #live-ambient-pill {
 /* v36 影片版造型 */
 #state-video{width:100%;height:100%;object-fit:cover;object-position:center 18%;}
 body.costume-video #ambient-idle-video{display:none!important;}
+
+/* v37 100% 真填滿：依螢幕寬度放大，不再卡 460px */
+html:not(.electron-env) .app-container{max-width:100vw;width:100vw;}
+#character-avatar{width:min(96vw,62dvh);aspect-ratio:3/4;}
+.top-controls,.speech-bubble{max-width:min(96vw,980px);}
+@media (min-width:641px){
+  .app-title{font-size:30px;}
+  .speech-bubble{font-size:30px;line-height:1.5;padding:24px 30px;}
+  .ctrl-btn{width:64px;height:64px;font-size:30px;}
+  button,input,textarea{font-size:28px;}
+}
