@@ -2373,7 +2373,14 @@ async function runDeferredStartupModules() {
   try {
     const loadedCostumes = await apiBridge.loadCostumes();
     if (loadedCostumes && loadedCostumes.length > 0) {
-      COSTUMES = loadedCostumes;
+      // costumes.json 沒有內嵌的自然霧面四張與眨眼圖，合併時保留 DEFAULT 的眨眼造型，避免眨眼被覆蓋掉
+      COSTUMES = loadedCostumes.map(c => {
+        const def = DEFAULT_COSTUMES.find(d => d.id === c.id);
+        if (def && def.imageBlink) {
+          return { ...c, image: def.image, imageIdle: def.imageIdle, imageTalkHalf: def.imageTalkHalf, imageTalkOpen: def.imageTalkOpen, imageBlink: def.imageBlink, variants: def.variants };
+        }
+        return c;
+      });
       if (_wardrobeRendered) setupWardrobeUI();
     }
   } catch (e) {
