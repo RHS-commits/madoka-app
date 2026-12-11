@@ -309,7 +309,7 @@ html, body {
 
 /* 呼吸微動動畫 */
 .breathing {
-  animation: breathingAnimation 4s ease-in-out infinite;
+  animation: breathingAnimation 3.5s ease-in-out infinite;
 }
 
 @keyframes breathingAnimation {
@@ -317,7 +317,7 @@ html, body {
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-5px) scale(1.015);
+    transform: translateY(-9px) scale(1.03);
   }
 }
 

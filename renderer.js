@@ -5111,6 +5111,7 @@ function startAmbientIdle() {
   }
   vid.muted = true;
   vid.loop = true;
+  vid.preload = 'auto';
   vid.classList.remove('hidden');
   vid.classList.add('active');
   if (pill) pill.classList.remove('hidden');
@@ -5138,7 +5139,7 @@ function resetAmbientIdleTimer() {
   if (!isAmbientIdleEnabled()) return;
   ambientIdleTimer = setTimeout(() => {
     startAmbientIdle();
-  }, 30000);
+  }, 5000);
 }
 
 function playLiveMovie(movie) {
