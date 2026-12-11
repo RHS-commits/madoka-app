@@ -3153,3 +3153,59 @@ html:not(.electron-env) .app-container {
 #img-blink {
   transition: none !important;
 }
+
+
+/* v4 更有動態感：加大擺動、傾聽/思考歪頭、轉頭看向他處、說話點頭 */
+.character-wrapper {
+  animation: madokaSwayV4 5s ease-in-out infinite;
+}
+@keyframes madokaSwayV4 {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25%      { transform: translateX(6px) rotate(1.8deg); }
+  75%      { transform: translateX(-6px) rotate(-1.8deg); }
+}
+#character-avatar {
+  transition: rotate 0.45s ease, translate 0.45s ease;
+}
+#character-avatar.state-listening {
+  rotate: -3.5deg;
+  translate: 0 8px;
+}
+#character-avatar.state-thinking {
+  rotate: 4deg;
+  translate: 6px 4px;
+}
+#character-avatar.state-speaking {
+  rotate: 0deg;
+  translate: 0 0;
+  animation: madokaTalkNod 0.9s ease-in-out infinite;
+}
+@keyframes madokaTalkNod {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 3px; rotate: 0.8deg; }
+}
+#character-avatar.state-happy {
+  animation: madokaHappyV4 1.2s ease-out;
+}
+@keyframes madokaHappyV4 {
+  0%, 100% { translate: 0 0; }
+  30%      { translate: 0 -12px; }
+  60%      { translate: 0 3px; }
+}
+/* 待機轉頭看向他處（單張圖以整體傾斜+位移模擬） */
+#character-avatar.look-left {
+  rotate: -3deg;
+  translate: -10px 2px;
+}
+#character-avatar.look-right {
+  rotate: 3deg;
+  translate: 10px 2px;
+}
+#character-avatar.look-down {
+  rotate: 1.5deg;
+  translate: 0 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-wrapper { animation: none; }
+  #character-avatar.state-speaking, #character-avatar.state-happy { animation: none; }
+}

@@ -2777,7 +2777,8 @@ let madokaHappyTimer = null;
 function setMadokaState(state) {
   if (typeof characterAvatar === 'undefined' || !characterAvatar) return;
   characterAvatar.classList.remove(
-    'state-listening', 'state-thinking', 'state-speaking', 'state-happy'
+    'state-listening', 'state-thinking', 'state-speaking', 'state-happy',
+    'look-left', 'look-right', 'look-down'
   );
   if (state && state !== 'idle') characterAvatar.classList.add('state-' + state);
 }
@@ -2792,7 +2793,7 @@ function setMadokaHappy(ms) {
 let madokaBlinkTimer = null;
 function scheduleMadokaBlink() {
   if (madokaBlinkTimer) clearTimeout(madokaBlinkTimer);
-  madokaBlinkTimer = setTimeout(doMadokaBlink, 3000 + Math.random() * 3000);
+  madokaBlinkTimer = setTimeout(doMadokaBlink, 2500 + Math.random() * 2500);
 }
 function doMadokaBlink() {
   try {
@@ -2816,7 +2817,23 @@ function doMadokaBlink() {
             imgIdle.classList.remove('hidden');
             imgIdle.classList.add('active');
           }
-        }, 120);
+          // 偶爾連眨兩次，更像活生生的人
+          if (Math.random() < 0.3) {
+            setTimeout(function () {
+              if (characterAvatar.classList.contains('talking')) return;
+              imgBlink.classList.remove('hidden');
+              imgBlink.classList.add('active');
+              imgIdle.classList.add('hidden');
+              imgIdle.classList.remove('active');
+              setTimeout(function () {
+                imgBlink.classList.add('hidden');
+                imgBlink.classList.remove('active');
+                imgIdle.classList.remove('hidden');
+                imgIdle.classList.add('active');
+              }, 180);
+            }, 220);
+          }
+        }, 200);
       } else if (typeof preloadImageSafe === 'function') {
         preloadImageSafe(blinkSrc);
       }
@@ -2825,6 +2842,36 @@ function doMadokaBlink() {
   scheduleMadokaBlink();
 }
 scheduleMadokaBlink();
+
+// v4 待機轉頭看向他處：每 4-7 秒隨機看左/看右/低頭一下，停留約 1.4 秒
+let madokaLookTimer = null;
+function scheduleMadokaLook() {
+  if (madokaLookTimer) clearTimeout(madokaLookTimer);
+  madokaLookTimer = setTimeout(doMadokaLook, 4000 + Math.random() * 3000);
+}
+function doMadokaLook() {
+  try {
+    const busy = characterAvatar && (
+      characterAvatar.classList.contains('talking') ||
+      characterAvatar.classList.contains('state-listening') ||
+      characterAvatar.classList.contains('state-thinking') ||
+      characterAvatar.classList.contains('state-speaking') ||
+      characterAvatar.classList.contains('state-happy')
+    );
+    const videoCovering = (typeof isAmbientIdlePlaying !== 'undefined' && isAmbientIdlePlaying) || (typeof currentLiveMovie !== 'undefined' && currentLiveMovie);
+    if (characterAvatar && !busy && !videoCovering) {
+      const looks = ['look-left', 'look-right', 'look-down', 'look-left', 'look-right'];
+      const pick = looks[Math.floor(Math.random() * looks.length)];
+      characterAvatar.classList.remove('look-left', 'look-right', 'look-down');
+      characterAvatar.classList.add(pick);
+      setTimeout(function () {
+        characterAvatar.classList.remove('look-left', 'look-right', 'look-down');
+      }, 1400);
+    }
+  } catch (e) {}
+  scheduleMadokaLook();
+}
+scheduleMadokaLook();
 
 // 換裝核心函數（先預載解碼再原子替換，避免閃爍並確保立即切換）
 function applyCostume(costumeId, playReaction = false, options = {}) {
@@ -5174,6 +5221,7 @@ function saveV22SettingsFromUI() {
 }
 
 function startAmbientIdle() {
+  if (currentConfig && currentConfig.currentCostume === 'work_ol') return; // 秘書 OL 自然霧面版不被沙灘待機影片蓋住，保留眨眼/轉頭動態
   if (!isAmbientIdleEnabled() || currentLiveMovie || isSaxPerforming) return;
   const anyModalOpen = document.querySelector('.modal-overlay:not(.hidden)');
   if (anyModalOpen) return;
