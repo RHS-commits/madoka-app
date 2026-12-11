@@ -3311,3 +3311,10 @@ body.costume-work-ol #live-ambient-pill {
   object-fit: contain;
   object-position: bottom center;
 }
+
+
+/* v34 100% 縮放也要填滿：角色圖 cover 填滿角色區，不留上方空白 */
+.avatar-layer {
+  object-fit: cover;
+  object-position: center 18%;
+}
