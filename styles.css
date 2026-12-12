@@ -3390,3 +3390,6 @@ html,body{height:auto!important;}
 
 /* v52 容器最小高度不再溢出 */
 html:not(.electron-env) .app-container{height:auto!important;min-height:0!important;max-height:none!important;}
+
+/* v53 打字不放大：輸入字體達 16px 門檻 */
+input,textarea,select{font-size:17px!important;}
