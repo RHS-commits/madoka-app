@@ -91,19 +91,6 @@ const DEFAULT_COSTUMES = [
     "tts": "リンシ、見て。今日は動いてるわよ。"
   },
   {
-    id: "koma_demo",
-    name: "哥特雙馬尾・綁骨範例",
-    tag: "🦴 綁骨動態",
-    komaRig: true,
-    image: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
-    imageIdle: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
-    imageTalkHalf: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
-    imageTalkOpen: "https://cdn.jsdelivr.net/gh/haskaomni/koma-rig@25db66e/public/presets/gothic/full.png",
-    timeHint: "全天",
-    reaction: "これは骨組みで動く私よ。瞬きも髪も、全部リアルタイム。\n（這是綁骨版的我喔，眨眼和頭髮都是即時運算的。）",
-    tts: "これは骨組みで動く私よ。"
-  },
-  {
     id: "uniform",
     name: "經典學生水手服",
     tag: "🏫 上學日常",
