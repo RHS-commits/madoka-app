@@ -3376,3 +3376,10 @@ html,body{height:100%;overflow:hidden;}
 /* v48 9:16 影片無裁切，完整置於角色區 */
 #state-video.active{object-fit:contain!important;object-position:center!important;background:transparent;}
 body.costume-video #character-avatar{background:radial-gradient(ellipse at center,rgba(60,40,90,.55),rgba(20,14,36,.9));border-radius:18px;}
+
+/* v50 打字欄固定畫面內 */
+html,body{height:100dvh!important;overflow:hidden!important;}
+.app-container{display:flex!important;flex-direction:column!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;}
+.character-wrapper{flex:1 1 auto!important;min-height:0!important;}
+.speech-bubble{flex:0 1 auto!important;max-height:26dvh!important;overflow-y:auto!important;}
+.interaction-dock{flex:0 0 auto!important;position:relative!important;bottom:auto!important;margin-top:auto!important;}
