@@ -5585,20 +5585,12 @@ function initV22Features() {
 }
 
 // v41 依螢幕寬度等比例縮放整個介面，100% 也像正常手機版面
-var __baseZ = null, __baseH = null;
 function fitAppScale(){
   var vv = window.visualViewport;
   var vh = vv ? vv.height : window.innerHeight;
-  var keyboardOpen = __baseH && vh < __baseH * 0.78;
-  if (!keyboardOpen) {
-    __baseZ = Math.max(1, Math.min(2.6, window.innerWidth / 430, window.innerHeight / 860));
-    __baseH = window.innerHeight;
-  }
-  var z = __baseZ || 1;
-  document.body.style.zoom = z;
+  document.body.style.zoom = 1;
   var c = document.querySelector('.app-container');
-  if (c) { c.style.height = (vh / z) + 'px'; c.style.width = (window.innerWidth / z) + 'px'; }
-  if (c && vv) c.style.transform = 'translateY(' + (vv.offsetTop / z) + 'px)';
+  if (c) { c.style.height = vh + 'px'; c.style.width = '430px'; c.style.transform = ''; }
   window.scrollTo(0, 0);
 }
 window.addEventListener('resize', fitAppScale);

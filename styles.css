@@ -3397,3 +3397,7 @@ input,textarea,select{font-size:17px!important;}
 /* v55 鎖住畫面不捲動 */
 html,body{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;}
 .app-container{position:fixed!important;top:0!important;left:0!important;right:0!important;margin:0 auto!important;overflow:hidden!important;}
+
+/* v56 移除 zoom 縮放，固定 430 寬版面 */
+html,body{position:static!important;overflow:hidden!important;}
+.app-container{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:430px!important;max-width:430px!important;margin:0 auto!important;}
