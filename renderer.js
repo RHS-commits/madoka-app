@@ -5598,6 +5598,7 @@ function fitAppScale(){
   document.body.style.zoom = z;
   var c = document.querySelector('.app-container');
   if (c) { c.style.height = (vh / z) + 'px'; c.style.width = (window.innerWidth / z) + 'px'; }
+  if (c && vv) c.style.transform = 'translateY(' + (vv.offsetTop / z) + 'px)';
   window.scrollTo(0, 0);
 }
 window.addEventListener('resize', fitAppScale);

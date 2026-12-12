@@ -3393,3 +3393,7 @@ html:not(.electron-env) .app-container{height:auto!important;min-height:0!import
 
 /* v53 打字不放大：輸入字體達 16px 門檻 */
 input,textarea,select{font-size:17px!important;}
+
+/* v55 鎖住畫面不捲動 */
+html,body{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;}
+.app-container{position:fixed!important;top:0!important;left:0!important;right:0!important;margin:0 auto!important;overflow:hidden!important;}
