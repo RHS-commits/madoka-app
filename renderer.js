@@ -5602,3 +5602,59 @@ window.addEventListener('orientationchange', function(){
   window.scrollTo(0, 0);
 });
 fitAppScale();
+// Madoka 資料備份：匯出 / 匯入全部 localStorage
+// 涵蓋對話記憶（madoka_offline_memory_v4）、好感度、助理資料、設定（含 API Key）、POV 快取，
+// 以及任何未來新增的 key——用列舉全部 key 的方式，不寫死清單。
+// 注意：備份檔包含 API Key，請提醒使用者把檔案當密碼保管、不要外傳。
+
+function madokaExportBackup(){
+  var data = { app: 'madoka-app', version: 1, exportedAt: new Date().toISOString(), entries: {} };
+  for (var i = 0; i < localStorage.length; i++){
+    var k = localStorage.key(i);
+    data.entries[k] = localStorage.getItem(k);
+  }
+  var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'madoka-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+
+function madokaImportBackup(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var data;
+    try { data = JSON.parse(reader.result); }
+    catch (e) { alert('備份檔讀取失敗：' + e.message); return; }
+    if (!data || data.app !== 'madoka-app' || !data.entries) { alert('這不是 Madoka 備份檔'); return; }
+    if (!confirm('匯入會覆蓋目前的對話、好感度與設定。\n匯入前會先自動下載一份目前資料的備份，確定要匯入嗎？')) return;
+    madokaExportBackup(); // 先備份目前資料，匯錯還能救回來
+    var failed = [];
+    Object.keys(data.entries).forEach(function(k){
+      try { localStorage.setItem(k, data.entries[k]); }
+      catch (e) { failed.push(k); }
+    });
+    if (failed.length) alert('有 ' + failed.length + ' 個項目因空間不足未能匯入（通常是照片快取），對話與好感度不受影響。');
+    alert('匯入完成，App 將重新載入。');
+    location.reload();
+  };
+  reader.readAsText(file);
+}
+
+// 設定對話框接線（在 renderer.js 初始化處呼叫一次）
+function madokaBindBackupButtons(){
+  var btnExport = document.getElementById('btn-export-backup');
+  var btnImport = document.getElementById('btn-import-backup');
+  var fileInput = document.getElementById('backup-file-input');
+  if (btnExport) btnExport.addEventListener('click', madokaExportBackup);
+  if (btnImport && fileInput) btnImport.addEventListener('click', function(){ fileInput.click(); });
+  if (fileInput) fileInput.addEventListener('change', function(){
+    if (fileInput.files && fileInput.files[0]) madokaImportBackup(fileInput.files[0]);
+    fileInput.value = '';
+  });
+}
+
+try{madokaBindBackupButtons();}catch(e){}

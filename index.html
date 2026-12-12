@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/avatar_portrait.png?v=17">
   <meta name="mobile-web-app-capable" content="yes">
 
-  <link rel="stylesheet" href="styles.css?v=57">
+  <link rel="stylesheet" href="styles.css?v=58">
 </head>
 <body>
   <div id="app" class="app-container">
@@ -226,7 +226,11 @@
       <div class="modal-content">
         <div class="modal-header">
           <h3>⚙️ 桌面精靈設定</h3>
-          <button id="btn-close-modal" class="modal-close-btn">✕</button>
+          <button id="btn-export-backup" class="btn-primary">匯出資料備份</button>
+<button id="btn-import-backup" class="btn-primary">匯入資料備份</button>
+<input id="backup-file-input" type="file" accept="application/json" hidden>
+<p class="settings-note">備份包含對話、好感度、設定與 API Key，請把備份檔當密碼保管、不要外傳。</p>
+<button id="btn-close-modal" class="modal-close-btn">✕</button>
         </div>
         <div class="modal-body">
           <div class="form-group">
@@ -545,9 +549,9 @@
       });
     }
   </script>
-  <div id="app-version-badge" style="position:fixed;right:8px;bottom:96px;z-index:9999;font-size:10px;color:rgba(255,255,255,0.55);pointer-events:none;">v57</div>
-  <script src="koma-stage.js?v=57"></script>
-  <script src="renderer.js?v=57"></script>
+  <div id="app-version-badge" style="position:fixed;right:8px;bottom:96px;z-index:9999;font-size:10px;color:rgba(255,255,255,0.55);pointer-events:none;">v58</div>
+  <script src="koma-stage.js?v=58"></script>
+  <script src="renderer.js?v=58"></script>
 <!-- deploy-trigger-v36 -->
 </body>
 </html>
