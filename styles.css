@@ -3387,3 +3387,6 @@ html,body{height:100dvh!important;overflow:hidden!important;}
 /* v51 安裝版輸入欄：容器高度交回 JS 依 zoom 換算 */
 html,body{height:auto!important;}
 .app-container{height:auto;max-height:none!important;}
+
+/* v52 容器最小高度不再溢出 */
+html:not(.electron-env) .app-container{height:auto!important;min-height:0!important;max-height:none!important;}
