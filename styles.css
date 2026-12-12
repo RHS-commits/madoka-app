@@ -3401,3 +3401,13 @@ html,body{position:fixed!important;inset:0!important;width:100%!important;height
 /* v56 移除 zoom 縮放，固定 430 寬版面 */
 html,body{position:static!important;overflow:hidden!important;}
 .app-container{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:430px!important;max-width:430px!important;margin:0 auto!important;}
+
+/* v57 容器高度跟隨可視範圍 */
+html:not(.electron-env) .app-container{height:var(--app-h,100dvh)!important;max-height:var(--app-h,100dvh)!important;}
+body.keyboard-open .speech-bubble{max-height:18dvh!important;}
+body.keyboard-open #character-avatar{width:min(460px,96vw,42dvh)!important;}
+/* v57 呼吸感緩慢浮動，取消晃動/傾斜 */
+@keyframes madokaBreathe{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-3px) scale(1.006);}}
+#character-avatar{animation:madokaBreathe 5.5s ease-in-out infinite!important;}
+#character-avatar.state-listening,#character-avatar.state-thinking,#character-avatar.state-speaking,#character-avatar.state-happy,#character-avatar.look-away{transform:none!important;animation:madokaBreathe 5.5s ease-in-out infinite!important;}
+body.costume-video #character-avatar{animation:none!important;}
