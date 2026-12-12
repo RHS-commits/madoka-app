@@ -3383,3 +3383,7 @@ html,body{height:100dvh!important;overflow:hidden!important;}
 .character-wrapper{flex:1 1 auto!important;min-height:0!important;}
 .speech-bubble{flex:0 1 auto!important;max-height:26dvh!important;overflow-y:auto!important;}
 .interaction-dock{flex:0 0 auto!important;position:relative!important;bottom:auto!important;margin-top:auto!important;}
+
+/* v51 安裝版輸入欄：容器高度交回 JS 依 zoom 換算 */
+html,body{height:auto!important;}
+.app-container{height:auto;max-height:none!important;}
