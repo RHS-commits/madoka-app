@@ -55,19 +55,6 @@ window.addEventListener('click', unlockMobileAudio, { passive: true });
 
 const DEFAULT_COSTUMES = [
     {
-      id: "lean_desk",
-      name: "俯身靠桌・綁骨版",
-      tag: "✨ 綁骨互動",
-      desc: "俯身靠桌即時綁骨：眨眼、呼吸浮動、視線跟隨、歪頭與口型。",
-      image: "assets/costumes/lean_desk_idle.webp",
-      imageIdle: "assets/costumes/lean_desk_idle.webp",
-      imageTalkHalf: "assets/costumes/lean_desk_idle.webp",
-      imageTalkOpen: "assets/costumes/lean_desk_idle.webp",
-      timeHint: "全天・綁骨互動",
-      komaRig: true
-    },
-
-    {
       id: "pink_cardigan_video",
       name: "粉色外套・影片版",
       tag: "🎬 戀人互動",
@@ -2427,13 +2414,15 @@ async function runDeferredStartupModules() {
     const loadedCostumes = await apiBridge.loadCostumes();
     if (loadedCostumes && loadedCostumes.length > 0) {
       // costumes.json 沒有內嵌的自然霧面四張與眨眼圖，合併時保留 DEFAULT 的眨眼造型，避免眨眼被覆蓋掉
-      COSTUMES = loadedCostumes.map(c => {
-        const def = DEFAULT_COSTUMES.find(d => d.id === c.id);
-        if (def && (def.imageBlink || def.videoIdle || def.komaRig)) {
-          return { ...c, image: def.image, imageIdle: def.imageIdle, imageTalkHalf: def.imageTalkHalf, imageTalkOpen: def.imageTalkOpen, imageBlink: def.imageBlink, videoIdle: def.videoIdle, videoSound: def.videoSound, komaRig: def.komaRig, variants: def.variants };
-        }
-        return c;
-      });
+      COSTUMES = loadedCostumes
+        .filter(c => c && c.id !== 'lean_desk')
+        .map(c => {
+          const def = DEFAULT_COSTUMES.find(d => d.id === c.id);
+          if (def && (def.imageBlink || def.videoIdle)) {
+            return { ...c, image: def.image, imageIdle: def.imageIdle, imageTalkHalf: def.imageTalkHalf, imageTalkOpen: def.imageTalkOpen, imageBlink: def.imageBlink, videoIdle: def.videoIdle, videoSound: def.videoSound, variants: def.variants };
+          }
+          return c;
+        });
       DEFAULT_COSTUMES.forEach(def => { if (!COSTUMES.some(c => c.id === def.id)) COSTUMES.unshift(def); });
       if (_wardrobeRendered) setupWardrobeUI();
     }
@@ -2471,10 +2460,11 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   // 2. 僅執行一次時段／當前造型套用，確保首次必定載入目標服裝的 idle 圖片
   let initialCostumeId = currentConfig.currentCostume || 'uniform';
+  if (initialCostumeId === 'lean_desk') initialCostumeId = 'uniform';
   let isAutoTimeInit = false;
   if (currentConfig.autoTimeCostume !== false) {
     const scheduled = getScheduledCostumeSlot(new Date());
-    if (scheduled.slot !== currentConfig.lastAutoCostumeSlot || !currentConfig.currentCostume) {
+    if (scheduled.slot !== currentConfig.lastAutoCostumeSlot || !currentConfig.currentCostume || currentConfig.currentCostume === 'lean_desk') {
       initialCostumeId = scheduled.costumeId;
       currentConfig.lastAutoCostumeSlot = scheduled.slot;
       isAutoTimeInit = true;
@@ -2842,7 +2832,6 @@ function setMadokaState(state) {
     'look-left', 'look-right', 'look-down'
   );
   if (state && state !== 'idle') characterAvatar.classList.add('state-' + state);
-  if (window.__komaStage) window.__komaStage.setState(state || 'idle');
 }
 
 function setMadokaHappy(ms) {
@@ -2919,25 +2908,21 @@ scheduleMadokaLook();
 // 換裝核心函數（先預載解碼再原子替換，避免閃爍並確保立即切換）
 function applyCostume(costumeId, playReaction = false, options = {}) {
   stopSaxPerformance(false);
-  const costume = COSTUMES.find(c => c.id === costumeId) || COSTUMES[0];
+  const safeId = (costumeId === 'lean_desk') ? 'uniform' : costumeId;
+  const costume = COSTUMES.find(c => c.id === safeId) || COSTUMES[0];
   currentConfig.currentCostume = costume.id;
   document.body.classList.toggle('costume-work-ol', costume.id === 'work_ol');
   document.body.classList.toggle('costume-video', !!costume.videoIdle);
-  document.body.classList.toggle('costume-koma', !!costume.komaRig);
+  document.body.classList.remove('costume-koma');
   (function () {
     var kc = document.getElementById('koma-canvas');
-    if (!kc) return;
-    if (costume.komaRig) {
-      if (typeof stopAmbientIdle === 'function') stopAmbientIdle();
-      kc.classList.remove('hidden');
-      kc.classList.add('active');
-      if (!window.__komaStage && window.KomaStage) {
-        try { window.__komaStage = window.KomaStage.mount(kc); } catch (e) { console.warn('KomaStage mount failed', e); }
-      }
-    } else {
+    if (kc) {
       kc.classList.remove('active');
       kc.classList.add('hidden');
-      if (window.__komaStage) { window.__komaStage.dispose(); window.__komaStage = null; }
+    }
+    if (window.__komaStage) {
+      try { window.__komaStage.dispose(); } catch (e) {}
+      window.__komaStage = null;
     }
   })();
   if (costume.id === 'work_ol' && typeof stopAmbientIdle === 'function') stopAmbientIdle();
@@ -3184,9 +3169,12 @@ function showSpeech(text) {
 
 function showBubblePhoto(photo) {
   if (!photo || !bubblePhotoCard) return;
-  currentBubblePhoto = photo;
-  bubblePhotoImg.src = photo.imageUrl;
-  bubblePhotoTitle.textContent = `📸 ${photo.title || '情侶 POV 自拍'}`;
+  const normalized = (typeof normalizePovItem === 'function') ? normalizePovItem(photo) : photo;
+  const imgUrl = normalized.imageUrl || normalized.image || '';
+  const titleStr = normalized.title || normalized.titleZh || normalized.titleJa || '情侶 POV 自拍';
+  currentBubblePhoto = { ...normalized, imageUrl: imgUrl, title: titleStr };
+  if (bubblePhotoImg) bubblePhotoImg.src = imgUrl;
+  if (bubblePhotoTitle) bubblePhotoTitle.textContent = `📸 ${titleStr}`;
   bubblePhotoCard.classList.remove('hidden');
   speechBubble.classList.add('has-photo');
 }
@@ -4253,16 +4241,19 @@ async function triggerCoupleSelfie(photoIdOrQuery = '') {
 
 function deliverPovPhotoToChat(photo) {
   if (!photo) return;
-  if (photo.costumeId) {
-    applyCostume(photo.costumeId, false);
+  const normalized = (typeof normalizePovItem === 'function') ? normalizePovItem(photo) : photo;
+  if (normalized.costumeId) {
+    applyCostume(normalized.costumeId, false);
   }
   const name = currentConfig.userName || 'リンシ';
-  const replyText = (photo.caption || `ほら、${name}、今撮ったツーショットよ📸`)
-    .replace(/リンシ/g, name);
-  const ttsLine = (photo.tts || replyText.split('\n')[0]).replace(/リンシ/g, name);
+  const fallbackCaption = (normalized.captionJa && normalized.captionZh)
+    ? `${normalized.captionJa}\n（${normalized.captionZh}）`
+    : (normalized.captionJa || normalized.captionZh || `ほら、${name}、今撮ったツーショットよ📸`);
+  const replyText = (normalized.caption || fallbackCaption).replace(/リンシ/g, name);
+  const ttsLine = (normalized.tts || replyText.split('\n')[0]).replace(/リンシ/g, name);
 
   showSpeech(replyText);
-  showBubblePhoto(photo);
+  showBubblePhoto(normalized);
 
   const rect = characterAvatar.getBoundingClientRect();
   createFloatingEffect(rect.left + rect.width / 2, rect.top + rect.height * 0.35, ['📸', '💖', '✨', '🥰']);
@@ -4278,13 +4269,19 @@ function deliverPovPhotoToChat(photo) {
 
 function openPhotoLightbox(photo) {
   if (!photo || !photoLightbox) return;
-  currentLightboxPhoto = photo;
+  const normalized = (typeof normalizePovItem === 'function') ? normalizePovItem(photo) : photo;
+  const imgUrl = normalized.imageUrl || normalized.image || '';
+  const titleStr = normalized.title || normalized.titleZh || normalized.titleJa || '情侶 POV 自拍';
+  const capStr = normalized.caption || ((normalized.captionJa && normalized.captionZh)
+    ? `${normalized.captionJa}\n（${normalized.captionZh}）`
+    : (normalized.captionJa || normalized.captionZh || ''));
+  currentLightboxPhoto = { ...normalized, imageUrl: imgUrl, title: titleStr, caption: capStr };
   const img = document.getElementById('lightbox-img');
   const title = document.getElementById('lightbox-title');
   const caption = document.getElementById('lightbox-caption');
-  if (img) img.src = photo.imageUrl;
-  if (title) title.textContent = `📸 ${photo.title || '情侶 POV 自拍'}`;
-  if (caption) caption.innerHTML = (photo.caption || '').replace(/\n/g, '<br>');
+  if (img) img.src = imgUrl;
+  if (title) title.textContent = `📸 ${titleStr}`;
+  if (caption) caption.innerHTML = capStr.replace(/\n/g, '<br>');
   photoLightbox.classList.remove('hidden');
 }
 
@@ -5058,8 +5055,68 @@ async function checkAlarmsAndReminders() {
 // =============================================================
 const V22_STORAGE_KEYS = {
   SFW: 'madoka_privacy_sfw',
-  AMBIENT: 'madoka_ambient_idle'
+  AMBIENT: 'madoka_ambient_idle',
+  AMBIENT_SCENE: 'madoka_ambient_scene',
+  AMBIENT_DELAY: 'madoka_ambient_delay'
 };
+
+// 多場景待機微動影片庫（無聲低耗能循環，400KB 級）
+const AMBIENT_SCENES = [
+  {
+    id: 'beach',
+    label: '🌊 夏日海灘・微風拂髮微笑',
+    shortLabel: '夏日海灘',
+    videoUrl: 'assets/videos/ambient_beach_idle.mp4'
+  },
+  {
+    id: 'morning_kitchen',
+    label: '☀️ 清晨廚房・陽光伸懶腰',
+    shortLabel: '清晨廚房',
+    videoUrl: 'assets/videos/ambient_morning_kitchen.mp4'
+  },
+  {
+    id: 'school_street',
+    label: '🏫 放學街角・夕陽水手服',
+    shortLabel: '放學街角',
+    videoUrl: 'assets/videos/ambient_school_street.mp4'
+  },
+  {
+    id: 'swing_night',
+    label: '🌙 夜色公園・鞦韆輕搖凝視',
+    shortLabel: '公園鞦韆',
+    videoUrl: 'assets/videos/ambient_swing_night.mp4'
+  },
+  {
+    id: 'starry_sailor',
+    label: '✨ 璀璨星空・水手服深情凝望',
+    shortLabel: '星空水手服',
+    videoUrl: 'assets/videos/ambient_starry_sailor.mp4'
+  },
+  {
+    id: 'night_sweater',
+    label: '🕯️ 深夜床邊・露肩針織毛衣陪伴',
+    shortLabel: '深夜針織',
+    videoUrl: 'assets/videos/ambient_night_sweater.mp4'
+  }
+];
+
+// 淘汰同質性過高的連拍重複圖（保留每組代表作）與含 AI 亂碼文字圖
+const DEPRECATED_DUPLICATE_POV_IDS = new Set([
+  'pov_04_popsicle_2',
+  'pov_05_popsicle_3',
+  'pov_08_turn_back_2',
+  'pov_09_turn_back_3',
+  'pov_13_morning_wakeup',
+  'pov_15_red_strawhat_close',
+  'pov_17_fireworks_handhold',
+  'pov_33_piano_night'
+]);
+
+// 將原本較親密的造型移入「🌙 深夜私密」分級
+const PROMOTED_INTIMATE_POV_IDS = new Set([
+  'pov_20_boyfriend_shirt',
+  'pov_23_moon_bunny_heart'
+]);
 
 const LIVE_MOVIES = [
   {
@@ -5203,13 +5260,114 @@ const NEW_POV_PHOTOS = [
     tts: 'これは、リンシだけにしか見せない特別なんだから、ちゃんと覚えててね。',
     intimate: true
   },
+  // v48 新增 SFW 多元約會與音樂情境（不重複主題）
   {
-    id: 'pov_31_night_curtain_stockings',
-    titleZh: '深夜窗簾邊的微醺凝望',
-    image: 'assets/pov_photos/pov_31_night_curtain_stockings.webp',
-    captionJa: '窓の外より、こっちを見てて……今夜は離してあげないわよ。',
-    captionZh: '比起窗外的夜景，只准看著我這邊……今晚不會放開你喔。',
-    tts: '窓の外より、こっちを見てて。今夜は離してあげないわよ。',
+    id: 'pov_32_park_grass_hug',
+    titleZh: '綠蔭草地・午後陽光膝枕依偎',
+    image: 'assets/pov_photos/pov_32_park_grass_hug.webp',
+    captionJa: '木漏れ日があったかいね……このまま、もう少しだけ甘えてもいい？',
+    captionZh: '樹影間的陽光真溫暖呢……就這樣再讓我撒嬌一下下，可以嗎？',
+    tts: '木漏れ日があったかいね。このまま、もう少しだけ甘えてもいい？',
+    intimate: false
+  },
+  {
+    id: 'pov_34_autumn_feast',
+    titleZh: '秋日燭光・紅酒微醺紀念晚餐',
+    image: 'assets/pov_photos/pov_34_autumn_feast.webp',
+    captionJa: '今夜は特別なディナーを用意したの。さあ、私と乾杯しましょ？🍷',
+    captionZh: '今晚準備了特別的燭光晚餐喔。來，跟我乾杯吧？🍷',
+    tts: '今夜は特別なディナーを用意したの。さあ、私と乾杯しましょ？',
+    intimate: false
+  },
+  {
+    id: 'pov_39_riverside_sax_night',
+    titleZh: '港灣夜色・河畔金色薩克斯獨奏',
+    image: 'assets/pov_photos/pov_39_riverside_sax_night.webp',
+    captionJa: '夜景をバックに、あなたのためだけに一曲吹くね……聴いてくれる？🎷',
+    captionZh: '以港灣夜景為背景，只為你一個人吹奏一曲喔……要聽嗎？🎷',
+    tts: '夜景をバックに、あなたのためだけに一曲吹くね。聴いてくれる？',
+    intimate: false
+  },
+  {
+    id: 'pov_40_studio_piano',
+    titleZh: '錄音室約會・深夜鋼琴彈唱時光',
+    image: 'assets/pov_photos/pov_40_studio_piano.webp',
+    captionJa: '次の新曲、一番最初にリンシに聴かせたいの。隣に座って？🎹',
+    captionZh: '下一首新曲，最想第一個彈給リンシ聽。坐到我旁邊吧？🎹',
+    tts: '次の新曲、一番最初にリンシに聴かせたいの。隣に座って？',
+    intimate: false
+  },
+  {
+    id: 'pov_41_polkadot_lounge',
+    titleZh: '夜色陽台・圓點洋裝的翡翠凝眸',
+    image: 'assets/pov_photos/pov_41_polkadot_lounge.webp',
+    captionJa: 'ふふっ……そんなに見つめたら、恋の駆け引きに負けちゃうわよ？',
+    captionZh: '呵呵……被你這樣直勾勾看著，人家都要在戀愛攻防戰裡認輸囉？',
+    tts: 'ふふっ、そんなに見つめたら、負けちゃうわよ？',
+    intimate: false
+  },
+  // v48 擴充「🌙 深夜私密」全新場景寫真
+  {
+    id: 'pov_35_blue_bedroom_ribbon',
+    titleZh: '湛藍臥室・緞帶薄紗睡裙的輕語',
+    image: 'assets/pov_photos/pov_35_blue_bedroom_ribbon.webp',
+    captionJa: '寝る前の秘密の時間……今日はまだ、おやすみは言わないわよ？🌙',
+    captionZh: '睡前的秘密時間……今晚我還不想說晚安喔？🌙',
+    tts: '寝る前の秘密の時間。今日はまだ、おやすみは言わないわよ？',
+    intimate: true
+  },
+  {
+    id: 'pov_36_bath_towel_hair',
+    titleZh: '出浴時分・披浴巾輕挽長髮的瞬間',
+    image: 'assets/pov_photos/pov_36_bath_towel_hair.webp',
+    captionJa: 'あっ、まだ着替えてる途中なんだから……見すぎよ、リンシ。',
+    captionZh: '啊、人家還在換衣服呢……看太久了啦，リンシ。',
+    tts: 'あっ、まだ着替えてる途中なんだから。見すぎよ、リンシ。',
+    intimate: true
+  },
+  {
+    id: 'pov_37_curtain_silhouette',
+    titleZh: '晨曦窗簾・薄襯衫微透的逆光剪影',
+    image: 'assets/pov_photos/pov_37_curtain_silhouette.webp',
+    captionJa: '朝の光が眩しいね……ねぇ、後ろから抱きしめてくれない？',
+    captionZh: '早晨的光線好耀眼呢……吶，不從背後抱緊我嗎？',
+    tts: '朝の光が眩しいね。ねぇ、後ろから抱きしめてくれない？',
+    intimate: true
+  },
+  {
+    id: 'pov_38_sofa_lace_cosplay',
+    titleZh: '古典皮沙發・蕾絲女僕帽的俏皮誘惑',
+    image: 'assets/pov_photos/pov_38_sofa_lace_cosplay.webp',
+    captionJa: 'ご主人様……今夜だけのお給仕、ちゃんと堪能していってね？💖',
+    captionZh: '主人……僅限今晚的特別服侍，要好好享受喔？💖',
+    tts: 'ご主人様、今夜だけのお給仕、ちゃんと堪能してね？',
+    intimate: true
+  },
+  {
+    id: 'pov_42_skyline_black_lace',
+    titleZh: '摩天夜景・半褪襯衫與黑蕾絲回眸',
+    image: 'assets/pov_photos/pov_42_skyline_black_lace.webp',
+    captionJa: '街の明かりより、今はあなたの手の温度の方が欲しいの……こっちに来て。',
+    captionZh: '比起窗外的都市燈火，現在我更想要你掌心的溫度……過來這邊吧。',
+    tts: '今はあなたの手の温度の方が欲しいの。こっちに来て。',
+    intimate: true
+  },
+  {
+    id: 'pov_43_sheer_curtain_night',
+    titleZh: '夜色薄紗・輕掀白紗的純淨低語',
+    image: 'assets/pov_photos/pov_43_sheer_curtain_night.webp',
+    captionJa: 'カーテンの向こうには、二人だけの世界……今夜は私だけを見ててね。',
+    captionZh: '紗簾的這一側，是只屬於我們兩人的世界……今晚只准看著我喔。',
+    tts: '今夜は私だけを見ててね。二人だけの世界よ。',
+    intimate: true
+  },
+  {
+    id: 'pov_44_vanity_mirror_lipstick',
+    titleZh: '暖光梳妝鏡・裹浴巾補妝的鏡中對視',
+    image: 'assets/pov_photos/pov_44_vanity_mirror_lipstick.webp',
+    captionJa: 'この口紅の色、どうかな？……あとで消えちゃうかもしれないけどね💋',
+    captionZh: '這個唇膏顏色好不好看？……雖然待會兒可能會被親掉就是了💋',
+    tts: 'この口紅の色、どうかな？あとで消えちゃうかもしれないけどね。',
     intimate: true
   }
 ];
@@ -5228,9 +5386,19 @@ function isAmbientIdleEnabled() {
   return localStorage.getItem(V22_STORAGE_KEYS.AMBIENT) !== '0';
 }
 
+let lastAmbientSceneIdx = -1;
+
 function getCurrentAffectionLevel() {
   try {
-    const score = (memoryState && typeof memoryState.affection === 'number') ? memoryState.affection : 68;
+    if (memoryState && memoryState.levelInfo && typeof memoryState.levelInfo.level === 'number') {
+      return memoryState.levelInfo.level;
+    }
+    const score = (memoryState && typeof memoryState.affectionScore === 'number')
+      ? memoryState.affectionScore
+      : ((memoryState && typeof memoryState.affection === 'number') ? memoryState.affection : 68);
+    if (typeof getAffectionLevelInfo === 'function') {
+      return getAffectionLevelInfo(score).level || 1;
+    }
     const stage = AFFECTION_STAGES.find(s => score >= s.min && score <= s.max) || AFFECTION_STAGES[0];
     return stage.level || 1;
   } catch (e) {
@@ -5238,14 +5406,65 @@ function getCurrentAffectionLevel() {
   }
 }
 
-function getMergedPovPhotos() {
-  const base = (povData && Array.isArray(povData.photos)) ? povData.photos : [];
-  const seen = new Set(base.map(p => p.id));
-  const merged = [...base];
-  NEW_POV_PHOTOS.forEach(np => {
-    if (!seen.has(np.id)) merged.push(np);
+function normalizePovItem(p) {
+  const titleStr = p.title || p.titleZh || p.titleJa || '情侶 POV 自拍';
+  const imgUrl = p.imageUrl || p.image;
+  const cap = p.caption || ((p.captionJa && p.captionZh) ? `${p.captionJa}\n（${p.captionZh}）` : (p.captionJa || p.captionZh || ''));
+  return {
+    ...p,
+    title: titleStr,
+    imageUrl: imgUrl,
+    caption: cap,
+    intimate: Boolean(p.intimate || PROMOTED_INTIMATE_POV_IDS.has(p.id))
+  };
+}
+
+function getMergedPovPhotos(customBase = null) {
+  const base = Array.isArray(customBase) ? customBase : ((povData && Array.isArray(povData.photos)) ? povData.photos : []);
+  const byId = new Map();
+  base.forEach(p => {
+    if (!p || !p.id || DEPRECATED_DUPLICATE_POV_IDS.has(p.id)) return;
+    byId.set(p.id, normalizePovItem(p));
   });
-  return merged;
+  NEW_POV_PHOTOS.forEach(np => {
+    if (!np || !np.id || DEPRECATED_DUPLICATE_POV_IDS.has(np.id)) return;
+    const prev = byId.get(np.id);
+    byId.set(np.id, normalizePovItem(prev ? { ...prev, ...np } : np));
+  });
+  return Array.from(byId.values());
+}
+
+function getAmbientSceneMode() {
+  return localStorage.getItem(V22_STORAGE_KEYS.AMBIENT_SCENE) || 'auto_time';
+}
+
+function getAmbientIdleDelayMs() {
+  const sec = parseInt(localStorage.getItem(V22_STORAGE_KEYS.AMBIENT_DELAY) || '15', 10);
+  if (sec === 5 || sec === 15 || sec === 30) return sec * 1000;
+  return 15000;
+}
+
+function resolveAmbientScene(overrideMode = null) {
+  const mode = overrideMode || getAmbientSceneMode();
+  if (mode === 'random') {
+    let idx = Math.floor(Math.random() * AMBIENT_SCENES.length);
+    if (AMBIENT_SCENES.length > 1 && idx === lastAmbientSceneIdx) {
+      idx = (idx + 1) % AMBIENT_SCENES.length;
+    }
+    lastAmbientSceneIdx = idx;
+    return AMBIENT_SCENES[idx];
+  }
+  if (mode === 'auto_time') {
+    const h = new Date().getHours();
+    let targetId = 'beach';
+    if (h >= 5 && h < 10) targetId = 'morning_kitchen';
+    else if (h >= 10 && h < 16) targetId = 'beach';
+    else if (h >= 16 && h < 19) targetId = 'school_street';
+    else if (h >= 19 && h < 22) targetId = (h % 2 === 0) ? 'swing_night' : 'starry_sailor';
+    else targetId = 'night_sweater';
+    return AMBIENT_SCENES.find(s => s.id === targetId) || AMBIENT_SCENES[0];
+  }
+  return AMBIENT_SCENES.find(s => s.id === mode) || AMBIENT_SCENES[0];
 }
 
 function setSfwMode(enabled, silent = false) {
@@ -5283,14 +5502,24 @@ function setSfwMode(enabled, silent = false) {
 function syncV22SettingsToUI() {
   const chkSfw = document.getElementById('cfg-sfw-mode');
   const chkAmb = document.getElementById('cfg-ambient-idle');
+  const selScene = document.getElementById('cfg-ambient-scene');
+  const selDelay = document.getElementById('cfg-ambient-delay');
+  const box = document.getElementById('ambient-settings-box');
   if (chkSfw) chkSfw.checked = isSfwMode();
   if (chkAmb) chkAmb.checked = isAmbientIdleEnabled();
+  if (selScene) selScene.value = getAmbientSceneMode();
+  if (selDelay) selDelay.value = String(Math.round(getAmbientIdleDelayMs() / 1000));
+  if (box) box.style.opacity = isAmbientIdleEnabled() ? '1' : '0.45';
 }
 
 function saveV22SettingsFromUI() {
   const chkSfw = document.getElementById('cfg-sfw-mode');
   const chkAmb = document.getElementById('cfg-ambient-idle');
+  const selScene = document.getElementById('cfg-ambient-scene');
+  const selDelay = document.getElementById('cfg-ambient-delay');
   if (chkSfw) setSfwMode(chkSfw.checked, true);
+  if (selScene) localStorage.setItem(V22_STORAGE_KEYS.AMBIENT_SCENE, selScene.value || 'auto_time');
+  if (selDelay) localStorage.setItem(V22_STORAGE_KEYS.AMBIENT_DELAY, selDelay.value || '15');
   if (chkAmb) {
     localStorage.setItem(V22_STORAGE_KEYS.AMBIENT, chkAmb.checked ? '1' : '0');
     if (!chkAmb.checked) stopAmbientIdle();
@@ -5298,24 +5527,40 @@ function saveV22SettingsFromUI() {
   }
 }
 
-function startAmbientIdle() {
-  if (currentConfig && currentConfig.currentCostume === 'work_ol') { stopAmbientIdle(); return; } // 秘書 OL 自然霧面版不被沙灘待機影片蓋住，保留眨眼/轉頭動態
-  if (!isAmbientIdleEnabled() || currentLiveMovie || isSaxPerforming) return;
-  const anyModalOpen = document.querySelector('.modal-overlay:not(.hidden)');
-  if (anyModalOpen) return;
+function startAmbientIdle(isManualPreview = false) {
+  const curCostumeObj = COSTUMES.find(c => c.id === (currentConfig && currentConfig.currentCostume));
+  const isDynamicCostume = (currentConfig && currentConfig.currentCostume === 'work_ol')
+    || (curCostumeObj && curCostumeObj.videoIdle);
+  if (!isManualPreview && isDynamicCostume) { stopAmbientIdle(); return; }
+  if (!isManualPreview && (!isAmbientIdleEnabled() || currentLiveMovie || isSaxPerforming)) return;
+  if (!isManualPreview) {
+    const anyModalOpen = document.querySelector('.modal-overlay:not(.hidden)');
+    if (anyModalOpen) return;
+  }
+
   const vid = document.getElementById('ambient-idle-video');
   const pill = document.getElementById('live-ambient-pill');
   if (!vid) return;
 
-  if (!vid.getAttribute('src')) {
-    vid.src = 'assets/videos/ambient_beach_idle.mp4';
+  const selSceneEl = document.getElementById('cfg-ambient-scene');
+  const overrideMode = isManualPreview && selSceneEl ? selSceneEl.value : null;
+  const scene = resolveAmbientScene(overrideMode);
+  if (vid.getAttribute('src') !== scene.videoUrl) {
+    vid.src = scene.videoUrl;
   }
   vid.muted = true;
   vid.loop = true;
   vid.preload = 'auto';
+  vid.currentTime = 0;
   vid.classList.remove('hidden');
   vid.classList.add('active');
-  if (pill) pill.classList.remove('hidden');
+  if (isManualPreview) {
+    document.body.classList.add('ambient-previewing');
+  }
+  if (pill) {
+    pill.textContent = `✨ Live · ${scene.shortLabel}`;
+    pill.classList.remove('hidden');
+  }
   isAmbientIdlePlaying = true;
   vid.play().catch(() => {
     stopAmbientIdle();
@@ -5323,6 +5568,7 @@ function startAmbientIdle() {
 }
 
 function stopAmbientIdle() {
+  document.body.classList.remove('ambient-previewing');
   const vid = document.getElementById('ambient-idle-video');
   const pill = document.getElementById('live-ambient-pill');
   if (vid) {
@@ -5337,11 +5583,12 @@ function stopAmbientIdle() {
 function resetAmbientIdleTimer() {
   stopAmbientIdle();
   if (ambientIdleTimer) clearTimeout(ambientIdleTimer);
-  if (currentConfig && currentConfig.currentCostume === 'work_ol') return;
+  const curCostumeObj = COSTUMES.find(c => c.id === (currentConfig && currentConfig.currentCostume));
+  if ((currentConfig && currentConfig.currentCostume === 'work_ol') || (curCostumeObj && curCostumeObj.videoIdle)) return;
   if (!isAmbientIdleEnabled()) return;
   ambientIdleTimer = setTimeout(() => {
-    startAmbientIdle();
-  }, 5000);
+    startAmbientIdle(false);
+  }, getAmbientIdleDelayMs());
 }
 
 function playLiveMovie(movie) {
@@ -5360,6 +5607,10 @@ function playLiveMovie(movie) {
   stopSaxPerformance(false);
   stopLipSync();
   if (persistentVoiceAudio) persistentVoiceAudio.pause();
+  const stateVid = document.getElementById('state-video');
+  if (stateVid && !stateVid.paused) {
+    try { stateVid.pause(); } catch (e) {}
+  }
 
   const vid = document.getElementById('live-video-layer');
   const ctrls = document.getElementById('live-video-controls');
@@ -5401,6 +5652,12 @@ function stopLiveMovie() {
   if (ctrls) ctrls.classList.add('hidden');
   currentLiveMovie = null;
   if (typeof duckBgm === 'function') duckBgm(false);
+  const stateVid = document.getElementById('state-video');
+  const curCostumeObj = COSTUMES.find(c => c.id === (currentConfig && currentConfig.currentCostume));
+  if (stateVid && curCostumeObj && curCostumeObj.videoIdle) {
+    stateVid.muted = !curCostumeObj.videoSound;
+    stateVid.play().catch(() => { stateVid.muted = true; stateVid.play().catch(() => {}); });
+  }
   resetAmbientIdleTimer();
 }
 
@@ -5448,9 +5705,20 @@ function renderPovGalleryAndPromptsV22() {
   const sfw = isSfwMode();
   const lv = getCurrentAffectionLevel();
 
+  const sfwPhotos = allPhotos.filter(p => !p.intimate);
+  const intimatePhotos = allPhotos.filter(p => p.intimate);
+  const visibleMovies = LIVE_MOVIES.filter(m => !(sfw && m.intimate));
+
+  // 動態更新分頁按鈕上的數量顯示
+  const tabGallery = document.querySelector('.pov-tab-btn[data-povtab="gallery"]');
+  const tabMovies = document.querySelector('.pov-tab-btn[data-povtab="movies"]');
+  const tabIntimate = document.querySelector('.pov-tab-btn[data-povtab="intimate"]');
+  if (tabGallery) tabGallery.textContent = `📸 情侶寫真 (${sfwPhotos.length})`;
+  if (tabMovies) tabMovies.textContent = `🎬 心動劇場 (${visibleMovies.length})`;
+  if (tabIntimate) tabIntimate.textContent = sfw ? '🌙 深夜私密 (已隱藏)' : `🌙 深夜私密 (${intimatePhotos.length})`;
+
   if (activePovTab === 'movies') {
-    LIVE_MOVIES.forEach(movie => {
-      if (sfw && movie.intimate) return;
+    visibleMovies.forEach(movie => {
       const locked = lv < (movie.unlockLevel || 1);
       const card = document.createElement('div');
       card.className = `movie-card${locked ? ' locked' : ''}`;
@@ -5485,7 +5753,6 @@ function renderPovGalleryAndPromptsV22() {
       banner.classList.remove('hidden');
       banner.textContent = `🌙 深夜私密寫真需好感度 Lv.3（戀人未滿的曖昧）以上解鎖，目前為 Lv.${lv}。多跟まどか聊天互動吧！`;
     }
-    const intimatePhotos = allPhotos.filter(p => p.intimate);
     intimatePhotos.forEach(photo => {
       const locked = lv < 3;
       const titleStr = photo.title || photo.titleZh || '深夜私密寫真';
@@ -5523,7 +5790,6 @@ function renderPovGalleryAndPromptsV22() {
   }
 
   // Default: 'gallery' (SFW 情侶寫真)
-  const sfwPhotos = allPhotos.filter(p => !p.intimate);
   sfwPhotos.forEach(photo => {
     const card = document.createElement('div');
     card.className = 'pov-card';
@@ -5592,14 +5858,37 @@ function initV22Features() {
   if (btnDismiss) btnDismiss.addEventListener('click', stopWakeupVideo);
   if (btnSnooze) btnSnooze.addEventListener('click', stopWakeupVideo);
 
-  // 5. Ambient Idle Listeners
+  // 5. Ambient Idle Listeners & Preview Button
+  const chkAmb = document.getElementById('cfg-ambient-idle');
+  if (chkAmb) {
+    chkAmb.addEventListener('change', () => {
+      const box = document.getElementById('ambient-settings-box');
+      if (box) box.style.opacity = chkAmb.checked ? '1' : '0.45';
+    });
+  }
+  const btnPreviewAmb = document.getElementById('btn-preview-ambient');
+  if (btnPreviewAmb) {
+    btnPreviewAmb.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const selScene = document.getElementById('cfg-ambient-scene');
+      const selDelay = document.getElementById('cfg-ambient-delay');
+      if (selScene) localStorage.setItem(V22_STORAGE_KEYS.AMBIENT_SCENE, selScene.value || 'auto_time');
+      if (selDelay) localStorage.setItem(V22_STORAGE_KEYS.AMBIENT_DELAY, selDelay.value || '15');
+      if (chkAmb) {
+        chkAmb.checked = true;
+        localStorage.setItem(V22_STORAGE_KEYS.AMBIENT, '1');
+      }
+      if (settingsModal) settingsModal.classList.add('hidden');
+      startAmbientIdle(true);
+    });
+  }
   ['pointerdown', 'keydown', 'input', 'focus'].forEach(evt => {
     document.addEventListener(evt, resetAmbientIdleTimer, { passive: true });
   });
   resetAmbientIdleTimer();
 }
 
-// v60 視覺視口與手機鍵盤高度鎖定（防止 Android Chrome 聚焦輸入框時自動放大與捲入空白暗紫區，並保持動態人物可見）
+// v61 視覺視口與手機鍵盤高度鎖定（防止 Chrome / Safari 聚焦輸入框時自動放大與橫向偏移，並保持動態人物可見）
 var _maxVh = 0;
 var _inputFocused = false;
 function isTextEntryEl(el) {
@@ -5617,11 +5906,12 @@ function fitAppScale() {
   if (!_inputFocused && vh > _maxVh) _maxVh = vh;
   if (_maxVh === 0) _maxVh = Math.max(vh, window.innerHeight || 0);
   if (document.body.style.zoom) document.body.style.zoom = '';
+  if (document.documentElement.style.zoom) document.documentElement.style.zoom = '';
   document.documentElement.style.setProperty('--app-h', Math.round(vh) + 'px');
   document.documentElement.style.setProperty('--app-top', Math.round(vTop) + 'px');
   var kbOpen = (_maxVh - vh) > 100 || (_inputFocused && vh < 560);
   document.body.classList.toggle('keyboard-open', kbOpen);
-  if (window.scrollX !== 0 || window.scrollY !== 0) {
+  if (window.scrollX !== 0 || window.scrollY !== 0 || (vv && (vv.offsetLeft !== 0 || vv.offsetTop !== 0))) {
     window.scrollTo(0, 0);
   }
 }
