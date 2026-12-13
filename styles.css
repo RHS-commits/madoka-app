@@ -3411,3 +3411,230 @@ body.keyboard-open #character-avatar{width:min(460px,96vw,42dvh)!important;}
 #character-avatar{animation:madokaBreathe 5.5s ease-in-out infinite!important;}
 #character-avatar.state-listening,#character-avatar.state-thinking,#character-avatar.state-speaking,#character-avatar.state-happy,#character-avatar.look-away{transform:none!important;animation:madokaBreathe 5.5s ease-in-out infinite!important;}
 body.costume-video #character-avatar{animation:none!important;}
+
+
+/* ============================================================
+   v60 全面修正：手機鍵盤不放大/不跳空白且保留動態人物、
+   桌面 430px 欄不溢出、設定備份卡片美化、Koma 停止雙重呼吸
+   ============================================================ */
+html:not(.electron-env),
+html:not(.electron-env) body {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: manipulation !important;
+}
+
+html:not(.electron-env) .app-container {
+  position: fixed !important;
+  top: var(--app-top, 0px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 430px !important;
+  min-height: 0 !important;
+  height: var(--app-h, 100dvh) !important;
+  max-height: var(--app-h, 100dvh) !important;
+  padding: max(6px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  gap: 6px !important;
+}
+
+/* 防止焦點縮放：輸入控制項一律 >= 16px */
+input, textarea, select {
+  font-size: 16px !important;
+}
+
+/* 非 Electron 環境隱藏視窗控制鈕並統一 430px 頂部欄尺寸 */
+html:not(.electron-env) #btn-minimize,
+html:not(.electron-env) #btn-close {
+  display: none !important;
+}
+
+html:not(.electron-env) .top-controls {
+  padding: 5px 8px !important;
+  gap: 6px !important;
+  max-width: 100% !important;
+}
+
+html:not(.electron-env) .action-buttons {
+  gap: 2px !important;
+}
+
+html:not(.electron-env) .ctrl-btn {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+html:not(.electron-env) .ctrl-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+/* 對話氣泡徽章不垂直擠壓 + 雙語完整呈現 */
+html:not(.electron-env) .vn-affection-track {
+  display: none !important;
+}
+
+html:not(.electron-env) .bubble-header {
+  flex-wrap: wrap !important;
+  gap: 4px 6px !important;
+  margin-bottom: 5px !important;
+}
+
+html:not(.electron-env) .bubble-header-left,
+html:not(.electron-env) .bubble-header-right {
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+
+.affection-pill-badge,
+.couple-mode-pill-badge,
+.costume-tag-badge,
+.speaking-indicator {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+html:not(.electron-env) .speech-bubble {
+  padding: 10px 13px !important;
+  margin-top: 0 !important;
+  flex: 0 1 auto !important;
+  max-height: 24dvh !important;
+  overflow-y: auto !important;
+}
+
+html:not(.electron-env) .bubble-text {
+  font-size: 15px !important;
+  line-height: 1.48 !important;
+  max-height: 132px !important;
+}
+
+/* KomaRig 綁骨舞台取消 CSS 雙重呼吸浮動 */
+body.costume-video #character-avatar,
+body.costume-koma #character-avatar,
+body.costume-koma #character-avatar.state-listening,
+body.costume-koma #character-avatar.state-thinking,
+body.costume-koma #character-avatar.state-speaking,
+body.costume-koma #character-avatar.state-happy,
+body.costume-koma #character-avatar.look-away {
+  animation: none !important;
+}
+
+/* 版本標籤改為錨定於 .app-container 內，且 z-index 低於 Modal 遮罩 */
+#app-version-badge {
+  position: absolute !important;
+  top: 52px !important;
+  right: 14px !important;
+  bottom: auto !important;
+  z-index: 15 !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+  pointer-events: none !important;
+}
+
+/* 手機鍵盤彈出狀態：收合快捷列 + 等比例保留上方動態人物完整可見 */
+body.keyboard-open .app-container {
+  padding-top: max(4px, env(safe-area-inset-top)) !important;
+  padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
+  gap: 4px !important;
+}
+
+body.keyboard-open .top-controls {
+  padding: 3px 8px !important;
+}
+
+body.keyboard-open #quick-actions-bar {
+  display: none !important;
+}
+
+body.keyboard-open #app-version-badge {
+  display: none !important;
+}
+
+body.keyboard-open .speech-bubble {
+  padding: 5px 10px !important;
+  max-height: 68px !important;
+  overflow-y: auto !important;
+}
+
+body.keyboard-open .bubble-header {
+  display: none !important;
+}
+
+body.keyboard-open .bubble-text {
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  max-height: 54px !important;
+}
+
+body.keyboard-open .character-wrapper {
+  flex: 1 1 0 !important;
+  min-height: 110px !important;
+  max-height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+
+body.keyboard-open #character-avatar {
+  height: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  max-width: 92% !important;
+  aspect-ratio: 3 / 4 !important;
+  animation: none !important;
+}
+
+body.keyboard-open .interaction-dock {
+  gap: 0 !important;
+}
+
+body.keyboard-open .input-bar {
+  height: 42px !important;
+}
+
+/* 設定頁備份與還原卡片 */
+.backup-section {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.backup-section-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vn-gold, #d3b58c);
+  margin-bottom: 10px;
+}
+
+.backup-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.backup-btn-row .btn-primary {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 13px !important;
+  border-radius: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.backup-section .settings-note {
+  margin: 8px 0 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.65);
+}

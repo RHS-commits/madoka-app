@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=430, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <title>鮎川まどか 桌面伴侶</title>
   
   <!-- PWA & Mobile Web App 專屬設定 (支援 iOS/Android 加入手機主畫面) -->
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/avatar_portrait.png?v=17">
   <meta name="mobile-web-app-capable" content="yes">
 
-  <link rel="stylesheet" href="styles.css?v=59">
+  <link rel="stylesheet" href="styles.css?v=60">
 </head>
 <body>
   <div id="app" class="app-container">
@@ -226,11 +226,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <h3>⚙️ 桌面精靈設定</h3>
-          <button id="btn-export-backup" class="btn-primary">匯出資料備份</button>
-<button id="btn-import-backup" class="btn-primary">匯入資料備份</button>
-<input id="backup-file-input" type="file" accept="application/json" hidden>
-<p class="settings-note">備份包含對話、好感度、設定與 API Key，請把備份檔當密碼保管、不要外傳。</p>
-<button id="btn-close-modal" class="modal-close-btn">✕</button>
+          <button id="btn-close-modal" class="modal-close-btn">✕</button>
         </div>
         <div class="modal-body">
           <div class="form-group">
@@ -302,6 +298,15 @@
               <input type="checkbox" id="cfg-sfw-mode">
               <span>🔒 純淨安全模式 / Boss Key (隱藏深夜私密寫真與親密變體)</span>
             </label>
+          </div>
+          <div class="backup-section">
+            <div class="backup-section-title">💾 對話記憶與設定備份</div>
+            <div class="backup-btn-row">
+              <button id="btn-export-backup" type="button" class="btn-primary">📤 匯出資料備份</button>
+              <button id="btn-import-backup" type="button" class="btn-primary">📥 匯入資料備份</button>
+            </div>
+            <input id="backup-file-input" type="file" accept="application/json" hidden>
+            <p class="settings-note">備份包含對話、好感度、設定與 API Key，請把備份檔當密碼保管、不要外傳。</p>
           </div>
         </div>
         <div class="modal-footer">
@@ -525,6 +530,7 @@
         </div>
       </div>
     </div>
+    <div id="app-version-badge">v60</div>
   </div>
 
   <script>
@@ -549,9 +555,8 @@
       });
     }
   </script>
-  <div id="app-version-badge" style="position:fixed;right:8px;bottom:96px;z-index:9999;font-size:10px;color:rgba(255,255,255,0.55);pointer-events:none;">v59</div>
-  <script src="koma-stage.js?v=59"></script>
-  <script src="renderer.js?v=59"></script>
+  <script src="koma-stage.js?v=60"></script>
+  <script src="renderer.js?v=60"></script>
 <!-- deploy-trigger-v36 -->
 </body>
 </html>
